@@ -9,7 +9,11 @@ if TYPE_CHECKING:
 
 NAME = re.compile(r"`([^`]+)`|\b(\w+)\(|\b(\w*_\w+)\b")  # `x`, read_csv(, memory_limit
 ADDRESS = re.compile(r"(?:[a-z][a-z0-9+.-]*://|www\.)[^\s'\"`)]+", re.I)  # also s3://, gs://
-UNSAFE = re.compile(r"https?://|www\.|</?[a-z][^>]*>|\]\(|(?<!\w)@\w", re.I)  # web address, HTML, link, @name
+UNSAFE = re.compile(  # web address, HTML or comment, Markdown link, @name, GitHub issue or commit reference
+    r"https?://|www\.|<!|</?[a-z][^>]*>|\]\(|(?<!\w)@\w"
+    r"|(?<![\w`])#\d|\bGH-\d|\w/[\w.-]+(?:#\d|@[0-9a-f]{7})",
+    re.I,
+)
 
 
 def plain(text: str) -> str:
@@ -35,7 +39,7 @@ def check_claim(claim: "Claim", shown: list["Hit"], question: str) -> list[str]:
         if name and name not in known:
             problems.append(f"{name!r} is not in excerpt {claim.excerpt}")
     if UNSAFE.search(claim.text):  # the quote may hold an address, because it is exact documentation text
-        problems.append("write the claim without web addresses, links, HTML or @names")
+        problems.append("write the claim without web addresses, links, HTML, @names or issue numbers")
     return problems
 
 
