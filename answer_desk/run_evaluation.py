@@ -156,7 +156,7 @@ def run_cases(name: str, cases: list[dict], make_record: Callable[[dict], dict])
     old = load_results().get(name, {})
     resume = old.get("model") == model and not old.get("complete")
     done = {a["id"]: a for a in old["answers"] if a["status"] != "model_unavailable"} if resume else {}
-    marks = old.get("earlier_marks", {}) if resume else marked_answers(old.get("answers", []))
+    marks = old.get("earlier_marks", {}) | marked_answers(old.get("answers", []))  # also after a stopped run
     run = stamp(model) | {"complete": False, "earlier_marks": marks, "answers": list(done.values())}
     for case in cases:
         if case["id"] in done:
@@ -170,9 +170,8 @@ def run_cases(name: str, cases: list[dict], make_record: Callable[[dict], dict])
     run["answers"].sort(key=lambda a: [c["id"] for c in cases].index(a["id"]))
     run["cost_usd"] = round(sum(a["trace"].get("cost_usd", 0) for a in run["answers"]), 6)
     run["complete"] = all(a["status"] != "model_unavailable" for a in run["answers"])
-    del run["earlier_marks"]
-    if not run["complete"]:
-        run["earlier_marks"] = marks
+    if run["complete"]:
+        del run["earlier_marks"]
     save_run(name, run)
     return run
 

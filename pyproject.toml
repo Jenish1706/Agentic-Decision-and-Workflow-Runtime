@@ -8,7 +8,7 @@ dependencies = ["fastapi", "httpx", "numpy", "fastembed"]
 
 [project.optional-dependencies]
 desk = ["streamlit", "mcp>=2.1.1,<3"]
-dev = ["pytest", "ruff", "uvicorn", "duckdb==2.0.1"]
+dev = ["pytest", "ruff", "uvicorn"]
 
 [tool.vercel]
 entrypoint = "answer_desk.public_api:app"
