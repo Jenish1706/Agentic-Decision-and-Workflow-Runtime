@@ -1,0 +1,15 @@
+{
+ "search": {
+  "model": "BAAI/bge-small-en-v1.5",
+  "date": "2026-12-31",
+  "index_version": "97f371fe6835efdd22d58b182de65fc694fd53ce",
+  "pages": 361,
+  "chunks": 3117,
+  "page_links": 1283,
+  "questions": 75,
+  "first": 42,
+  "top3": 66,
+  "top5": 72,
+  "cost_usd": 0.0
+ }
+}
