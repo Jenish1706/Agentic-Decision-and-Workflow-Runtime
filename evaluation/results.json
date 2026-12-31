@@ -456,13 +456,13 @@
     ],
     "sql": "",
     "reason": "",
-    "removed": 2,
+    "removed": 1,
     "trace": {
      "searches": 1,
      "calls": 2,
-     "input_tokens": 3492,
-     "output_tokens": 643,
-     "seconds": 21.219000000040978,
+     "input_tokens": 3466,
+     "output_tokens": 575,
+     "seconds": 22.734000000054948,
      "cost_usd": 0.0
     },
     "id": "p01",
@@ -471,8 +471,7 @@
     "problems": [
      "claim 2: the quote is not in excerpt 2",
      "claim 4: the quote is not in excerpt 2",
-     "claim 2: the quote is not in excerpt 2",
-     "claim 4: the quote is not in excerpt 2"
+     "claim 3: the quote is not in excerpt 2"
     ],
     "queries": [
      "how do i make an id column that fills itself with the next number on every insert?"
@@ -508,7 +507,7 @@
      "calls": 1,
      "input_tokens": 2692,
      "output_tokens": 211,
-     "seconds": 9.078000000095926,
+     "seconds": 11.202999999979511,
      "cost_usd": 0.0
     },
     "id": "p02",
@@ -525,14 +524,14 @@
     "status": "cannot_answer",
     "claims": [],
     "sql": "",
-    "reason": "The provided excerpts discuss concurrency within a single process and using Quack for remote access, but do not explicitly address whether two Python processes can write to the same database file at一次",
+    "reason": "The documentation does not cover this question.",
     "removed": 0,
     "trace": {
      "searches": 2,
      "calls": 3,
      "input_tokens": 9006,
      "output_tokens": 518,
-     "seconds": 20.781000000075437,
+     "seconds": 25.999999999883585,
      "cost_usd": 0.0
     },
     "id": "p03",
@@ -581,7 +580,7 @@
      "calls": 1,
      "input_tokens": 1704,
      "output_tokens": 313,
-     "seconds": 11.625,
+     "seconds": 13.172000000020489,
      "cost_usd": 0.0
     },
     "id": "p04",
@@ -634,7 +633,7 @@
      "calls": 1,
      "input_tokens": 2908,
      "output_tokens": 324,
-     "seconds": 13.234000000054948,
+     "seconds": 16.858999999938533,
      "cost_usd": 0.0
     },
     "id": "p05",
@@ -650,37 +649,38 @@
     ]
    },
    {
-    "status": "cannot_answer",
-    "claims": [],
-    "sql": "",
-    "reason": "no claim passed the checks",
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To directly query a Polars DataFrame, run:\n```python\nimport duckdb\nimport polars as pl\n\npolars_df = pl.DataFrame({'a': [42]})\nduckdb.sql('SELECT * FROM polars_df')\n```",
+      "quote": "To directly query a Polars DataFrame, run:\n\nimport duckdb\nimport polars as pl\n\npolars_df = pl.DataFrame({\"a\": [42]})\nduckdb.sql(\"SELECT * FROM polars_df\")",
+      "title": "Python API",
+      "heading": "Polars",
+      "url": "https://duckdb.org/docs/2.0/clients/python/overview"
+     }
+    ],
+    "sql": "SELECT * FROM polars_df",
+    "reason": "",
     "removed": 0,
     "trace": {
      "searches": 1,
      "calls": 2,
-     "input_tokens": 5084,
-     "output_tokens": 622,
-     "seconds": 22.780999999959022,
+     "input_tokens": 4995,
+     "output_tokens": 620,
+     "seconds": 26.234000000054948,
      "cost_usd": 0.0
     },
     "id": "p06",
     "question": "How do I query a Polars dataframe with SQL and get Polars back?",
     "answerable": true,
     "problems": [
-     "claim 1: the quote is not in excerpt 1",
-     "claim 1: \"python import duckdb import polars as pl polars_df = pl.dataframe({'a': [42]}) duckdb.sql('select from polars_df'\" is not in excerpt 1",
-     "claim 2: the quote is not in excerpt 2",
-     "claim 2: \"python import duckdb duckdb.sql('select 42').pl\" is not in excerpt 2",
-     "claim 1: the quote is not in excerpt 1",
-     "claim 1: \"python import duckdb import polars as pl polars_df = pl.dataframe({'a': [42]}) duckdb.sql('select from polars_df').pl\" is not in excerpt 1"
+     "claim 2: the quote is not in excerpt 2"
     ],
     "queries": [
      "how do i query a polars dataframe with sql and get polars back?"
     ],
     "bad_claims": 0,
-    "missing": [
-     "pl()|polars"
-    ]
+    "missing": []
    },
    {
     "status": "answered",
@@ -701,7 +701,7 @@
      "calls": 1,
      "input_tokens": 1987,
      "output_tokens": 161,
-     "seconds": 7.375,
+     "seconds": 7.937000000034459,
      "cost_usd": 0.0
     },
     "id": "p07",
@@ -740,7 +740,7 @@
      "calls": 1,
      "input_tokens": 2738,
      "output_tokens": 208,
-     "seconds": 8.937999999965541,
+     "seconds": 10.047000000020489,
      "cost_usd": 0.0
     },
     "id": "p08",
@@ -762,51 +762,62 @@
       "title": "Window Functions",
       "heading": "`RANGE` Framing",
       "url": "https://duckdb.org/docs/2.0/sql/functions/window_functions"
+     },
+     {
+      "text": "To do this, we can use this window query:",
+      "quote": "To do this, we can use this window query:",
+      "title": "Window Functions",
+      "heading": "`RANGE` Framing",
+      "url": "https://duckdb.org/docs/2.0/sql/functions/window_functions"
+     },
+     {
+      "text": "This query partitions the data by `Plant` (to keep the different power plants' data separate), orders each plant's partition by `Date` (to put the energy measurements next to each other), and uses a `RANGE` frame of three days on either side of each day for the `avg` (to handle any missing days).",
+      "quote": "This query partitions the data by `Plant` (to keep the different power plants' data separate),\norders each plant's partition by `Date` (to put the energy measurements next to each other),\nand uses a `RANGE` frame of three days on either side of each day for the `avg`\n(to handle any missing days).\nThis is the result:",
+      "title": "Window Functions",
+      "heading": "`RANGE` Framing",
+      "url": "https://duckdb.org/docs/2.0/sql/functions/window_functions"
+     },
+     {
+      "text": "The query computes a 7 day moving average for each plant.",
+      "quote": "query partitions the data by `Plant` (to keep the different power plants' data separate),\norders each plant's partition by `Date` (to put the energy measurements next to each other),\nand uses a `RANGE` frame of three days on either side of each",
+      "title": "Window Functions",
+      "heading": "`RANGE` Framing",
+      "url": "https://duckdb.org/docs/2.0/sql/functions/window_functions"
      }
     ],
-    "sql": "",
+    "sql": "SELECT \"Plant\", \"Date\", avg(\"MWh\") OVER (PARTITION BY \"Plant\" ORDER BY \"Date\" ASC RANGE BETWEEN INTERVAL 3 DAYS PRECEDING AND INTERVAL 3 DAYS FOLLOWING) AS \"MWh 7-day Moving Average\" FROM \"Generation History\" ORDER BY 1, 2;",
     "reason": "",
-    "removed": 3,
+    "removed": 0,
     "trace": {
      "searches": 1,
-     "calls": 2,
-     "input_tokens": 8232,
-     "output_tokens": 692,
-     "seconds": 26.608999999938533,
+     "calls": 1,
+     "input_tokens": 3925,
+     "output_tokens": 452,
+     "seconds": 22.25,
      "cost_usd": 0.0
     },
     "id": "p09",
     "question": "Calculate a 7 day moving average",
     "answerable": true,
-    "problems": [
-     "claim 3: the quote is shorter than 20 characters",
-     "claim 4: the quote is shorter than 20 characters",
-     "claim 2: the quote is not in excerpt 1",
-     "claim 3: the quote is shorter than 20 characters",
-     "claim 4: the quote is shorter than 20 characters"
-    ],
+    "problems": [],
     "queries": [
      "calculate a 7 day moving average"
     ],
     "bad_claims": 0,
-    "missing": [
-     "over",
-     "range|rows",
-     "avg"
-    ]
+    "missing": []
    },
    {
     "status": "cannot_answer",
     "claims": [],
     "sql": "",
-    "reason": "缺少直接针对此需求的示例或说明。",
+    "reason": "The documentation does not cover this question.",
     "removed": 0,
     "trace": {
      "searches": 2,
      "calls": 3,
      "input_tokens": 9812,
      "output_tokens": 360,
-     "seconds": 16.60999999998603,
+     "seconds": 19.719000000040978,
      "cost_usd": 0.0
     },
     "id": "p10",
@@ -824,33 +835,43 @@
     ]
    },
    {
-    "status": "cannot_answer",
-    "claims": [],
-    "sql": "",
-    "reason": "Excerpts 1 and 2 provide the command line options to run scripts, but the quotes are not exactly 20 to 200 characters as requested.",
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Use the `-f FILENAME` option to run the script in `FILENAME` and exit.",
+      "quote": "`-f FILENAME` | Run the script in `FILENAME` and exit.",
+      "title": "Command Line Arguments",
+      "heading": "",
+      "url": "https://duckdb.org/docs/2.0/clients/cli/arguments"
+     },
+     {
+      "text": "Use the `-init FILENAME` option to run the script in `FILENAME` upon startup.",
+      "quote": "`-init FILENAME` | Run the script in `FILENAME` upon startup (instead of `~/.duckdbrc`)",
+      "title": "Command Line Arguments",
+      "heading": "",
+      "url": "https://duckdb.org/docs/2.0/clients/cli/arguments"
+     }
+    ],
+    "sql": "duckdb -f my_script.sql",
+    "reason": "",
     "removed": 0,
     "trace": {
      "searches": 1,
-     "calls": 2,
-     "input_tokens": 3845,
-     "output_tokens": 227,
-     "seconds": 9.047000000020489,
+     "calls": 1,
+     "input_tokens": 1834,
+     "output_tokens": 147,
+     "seconds": 7.141000000061467,
      "cost_usd": 0.0
     },
     "id": "p11",
     "question": "Run the statements saved in a script file from the shell",
     "answerable": true,
-    "problems": [
-     "claim 1: the quote is shorter than 20 characters",
-     "claim 2: the quote is shorter than 20 characters"
-    ],
+    "problems": [],
     "queries": [
      "run the statements saved in a script file from the shell"
     ],
     "bad_claims": 0,
-    "missing": [
-     ".read|-f|-init"
-    ]
+    "missing": []
    },
    {
     "status": "answered",
@@ -871,7 +892,7 @@
      "calls": 5,
      "input_tokens": 20188,
      "output_tokens": 692,
-     "seconds": 28.95299999997951,
+     "seconds": 33.35999999998603,
      "cost_usd": 0.0
     },
     "id": "p12",
@@ -919,7 +940,7 @@
      "calls": 1,
      "input_tokens": 2231,
      "output_tokens": 418,
-     "seconds": 15.5,
+     "seconds": 17.5,
      "cost_usd": 0.0
     },
     "id": "p13",
@@ -948,26 +969,30 @@
       "title": "Reading Faulty CSV Files",
       "heading": "Using the `ignore_errors` Option",
       "url": "https://duckdb.org/docs/2.0/data/csv/reading_faulty_csv_files"
+     },
+     {
+      "text": "However, with `ignore_errors` set, the second row of the file is skipped, outputting only the complete first row.",
+      "quote": "FROM read_csv(\n    'faulty.csv',\n    columns = {'name': 'VARCHAR', 'age': 'INTEGER'},\n    ignore_errors = true\n);",
+      "title": "Reading Faulty CSV Files",
+      "heading": "Using the `ignore_errors` Option",
+      "url": "https://duckdb.org/docs/2.0/data/csv/reading_faulty_csv_files"
      }
     ],
-    "sql": "",
+    "sql": "FROM read_csv('faulty.csv', columns = {'name': 'VARCHAR', 'age': 'INTEGER'}, ignore_errors = true);",
     "reason": "",
-    "removed": 1,
+    "removed": 0,
     "trace": {
      "searches": 1,
-     "calls": 2,
-     "input_tokens": 6791,
-     "output_tokens": 498,
-     "seconds": 18.359000000054948,
+     "calls": 1,
+     "input_tokens": 3259,
+     "output_tokens": 277,
+     "seconds": 13.359000000054948,
      "cost_usd": 0.0
     },
     "id": "p14",
     "question": "Skip bad lines when importing a CSV",
     "answerable": true,
-    "problems": [
-     "claim 3: the quote is not in excerpt 1",
-     "claim 3: the quote is not in excerpt 1"
-    ],
+    "problems": [],
     "queries": [
      "skip bad lines when importing a csv"
     ],
@@ -1000,7 +1025,7 @@
      "calls": 2,
      "input_tokens": 4015,
      "output_tokens": 512,
-     "seconds": 17.96799999999348,
+     "seconds": 20.89199999999255,
      "cost_usd": 0.0
     },
     "id": "p15",
@@ -1027,7 +1052,7 @@
      "calls": 3,
      "input_tokens": 10364,
      "output_tokens": 276,
-     "seconds": 12.844000000040978,
+     "seconds": 26.469000000040978,
      "cost_usd": 0.0
     },
     "id": "p16",
@@ -1047,14 +1072,14 @@
     "status": "cannot_answer",
     "claims": [],
     "sql": "",
-    "reason": "limit reached",
+    "reason": "no claim passed the checks",
     "removed": 0,
     "trace": {
      "searches": 3,
      "calls": 5,
      "input_tokens": 17414,
      "output_tokens": 462,
-     "seconds": 19.767000000108965,
+     "seconds": 23.56299999996554,
      "cost_usd": 0.0
     },
     "id": "p17",
@@ -1099,7 +1124,7 @@
      "calls": 1,
      "input_tokens": 2275,
      "output_tokens": 244,
-     "seconds": 9.593999999924563,
+     "seconds": 11.297000000020489,
      "cost_usd": 0.0
     },
     "id": "p18",
@@ -1113,32 +1138,36 @@
     "missing": []
    },
    {
-    "status": "cannot_answer",
-    "claims": [],
-    "sql": "",
-    "reason": "The documentation does not cover this question.",
+    "status": "answered",
+    "claims": [
+     {
+      "text": "1 `try_strptime('31/12/2024', '%d/%m/%Y')`",
+      "quote": "Converts the string `text` to timestamp according to the format string.",
+      "title": "Timestamp Functions",
+      "heading": "`try_strptime(text, format)`",
+      "url": "https://duckdb.org/docs/2.0/sql/functions/timestamp"
+     }
+    ],
+    "sql": "SELECT try_strptime('31/12/2024', '%d/%m/%Y'); -- Returns 2024-12-31 00:00:00 as a timestamp, which can be cast to DATE if needed.\nSELECT TRY_STRPTIME('31/12/2024', '%d/%m/%Y')::DATE; -- Explicitly cast to DATE for a date value without time component.\n",
+    "reason": "",
     "removed": 0,
     "trace": {
      "searches": 1,
-     "calls": 2,
-     "input_tokens": 6312,
-     "output_tokens": 326,
-     "seconds": 14.672000000020489,
+     "calls": 1,
+     "input_tokens": 3005,
+     "output_tokens": 249,
+     "seconds": 20.56200000003446,
      "cost_usd": 0.0
     },
     "id": "p19",
     "question": "Convert text like 31/12/2024 into a date",
     "answerable": true,
-    "problems": [
-     "claim 1: \"try_strptime('31/12/2024', '%d/%m/%y'\" is not in excerpt 8"
-    ],
+    "problems": [],
     "queries": [
      "convert text like 31/12/2024 into a date"
     ],
     "bad_claims": 0,
-    "missing": [
-     "strptime"
-    ]
+    "missing": []
    },
    {
     "status": "answered",
@@ -1180,7 +1209,7 @@
      "calls": 1,
      "input_tokens": 1998,
      "output_tokens": 299,
-     "seconds": 10.219000000040978,
+     "seconds": 14.827999999979511,
      "cost_usd": 0.0
     },
     "id": "p20",
@@ -1194,35 +1223,38 @@
     "missing": []
    },
    {
-    "status": "cannot_answer",
-    "claims": [],
-    "sql": "",
-    "reason": "no claim passed the checks",
+    "status": "answered",
+    "claims": [
+     {
+      "text": "The `UNPIVOT` statement has additional flexibility: more than 2 destination columns are supported.",
+      "quote": "The `UNPIVOT` statement has additional flexibility: more than 2 destination columns are supported.",
+      "title": "UNPIVOT Statement",
+      "heading": "`UNPIVOT` into Multiple Value Columns",
+      "url": "https://duckdb.org/docs/2.0/sql/statements/unpivot"
+     }
+    ],
+    "sql": "UNPIVOT monthly_sales ON (jan, feb, mar) AS q1, (apr, may, jun) AS q2 INTO NAME quarter, VALUE month_1_sales, month_2_sales, month_3_sales;",
+    "reason": "",
     "removed": 0,
     "trace": {
      "searches": 1,
      "calls": 2,
-     "input_tokens": 5177,
-     "output_tokens": 567,
-     "seconds": 20.656000000075437,
+     "input_tokens": 5156,
+     "output_tokens": 471,
+     "seconds": 21.14000000001397,
      "cost_usd": 0.0
     },
     "id": "p21",
     "question": "Turn rows into columns, one column per month",
     "answerable": true,
     "problems": [
-     "claim 1: the quote is not in excerpt 1, it is in excerpt 2",
-     "claim 2: the quote is not in excerpt 1",
-     "claim 1: the quote is not in excerpt 1, it is in excerpt 2",
      "claim 2: the quote is not in excerpt 1"
     ],
     "queries": [
      "turn rows into columns, one column per month"
     ],
     "bad_claims": 0,
-    "missing": [
-     "pivot"
-    ]
+    "missing": []
    },
    {
     "status": "answered",
@@ -1247,26 +1279,30 @@
       "title": "UNPIVOT Statement",
       "heading": "`UNPIVOT` Dynamically Using `COLUMNS` Expression",
       "url": "https://duckdb.org/docs/2.0/sql/statements/unpivot"
+     },
+     {
+      "text": "UNPIVOT monthly_sales ON COLUMNS(* EXCLUDE (empid, dept)) INTO NAME month, VALUE sales;",
+      "quote": "UNPIVOT monthly_sales\nON COLUMNS(* EXCLUDE (empid, dept))\nINTO\n    NAME month\n    VALUE sales;",
+      "title": "UNPIVOT Statement",
+      "heading": "`UNPIVOT` Dynamically Using `COLUMNS` Expression",
+      "url": "https://duckdb.org/docs/2.0/sql/statements/unpivot"
      }
     ],
-    "sql": "",
+    "sql": "UNPIVOT monthly_sales ON COLUMNS(* EXCLUDE (empid, dept)) INTO NAME month, VALUE sales;",
     "reason": "",
-    "removed": 1,
+    "removed": 0,
     "trace": {
      "searches": 1,
-     "calls": 2,
-     "input_tokens": 5216,
-     "output_tokens": 690,
-     "seconds": 25.0,
+     "calls": 1,
+     "input_tokens": 2426,
+     "output_tokens": 377,
+     "seconds": 17.54700000002049,
      "cost_usd": 0.0
     },
     "id": "p22",
     "question": "Turn many month columns into rows",
     "answerable": true,
-    "problems": [
-     "claim 4: the quote is not in excerpt 1",
-     "claim 4: the quote is not in excerpt 1"
-    ],
+    "problems": [],
     "queries": [
      "turn many month columns into rows"
     ],
@@ -1299,7 +1335,7 @@
      "calls": 1,
      "input_tokens": 2386,
      "output_tokens": 192,
-     "seconds": 7.937000000034459,
+     "seconds": 12.297000000020489,
      "cost_usd": 0.0
     },
     "id": "p23",
@@ -1352,7 +1388,7 @@
      "calls": 1,
      "input_tokens": 2688,
      "output_tokens": 303,
-     "seconds": 11.937999999965541,
+     "seconds": 14.844000000040978,
      "cost_usd": 0.0
     },
     "id": "p24",
@@ -1391,7 +1427,7 @@
      "calls": 1,
      "input_tokens": 3711,
      "output_tokens": 233,
-     "seconds": 11.234000000054948,
+     "seconds": 15.452999999979511,
      "cost_usd": 0.0
     },
     "id": "p25",
@@ -1437,7 +1473,7 @@
      "calls": 1,
      "input_tokens": 2223,
      "output_tokens": 270,
-     "seconds": 10.952999999979511,
+     "seconds": 16.469000000040978,
      "cost_usd": 0.0
     },
     "id": "p26",
@@ -1483,7 +1519,7 @@
      "calls": 1,
      "input_tokens": 2295,
      "output_tokens": 442,
-     "seconds": 15.53200000000652,
+     "seconds": 20.29700000002049,
      "cost_usd": 0.0
     },
     "id": "p27",
@@ -1517,7 +1553,7 @@
      "calls": 1,
      "input_tokens": 2402,
      "output_tokens": 157,
-     "seconds": 6.813000000081956,
+     "seconds": 12.71799999999348,
      "cost_usd": 0.0
     },
     "id": "p28",
@@ -1541,7 +1577,7 @@
      "calls": 3,
      "input_tokens": 10143,
      "output_tokens": 159,
-     "seconds": 8.468999999924563,
+     "seconds": 11.297999999951571,
      "cost_usd": 0.0
     },
     "id": "p29",
@@ -1576,7 +1612,7 @@
      "calls": 2,
      "input_tokens": 3790,
      "output_tokens": 260,
-     "seconds": 9.704000000027008,
+     "seconds": 15.967999999877065,
      "cost_usd": 0.0
     },
     "id": "p30",
@@ -1614,7 +1650,7 @@
      "calls": 1,
      "input_tokens": 1485,
      "output_tokens": 157,
-     "seconds": 6.031000000075437,
+     "seconds": 8.858999999938533,
      "cost_usd": 0.0
     },
     "id": "p31",
@@ -1653,7 +1689,7 @@
      "calls": 1,
      "input_tokens": 2449,
      "output_tokens": 240,
-     "seconds": 9.702999999979511,
+     "seconds": 11.59299999999348,
      "cost_usd": 0.0
     },
     "id": "p32",
@@ -1667,61 +1703,69 @@
     "missing": []
    },
    {
-    "status": "cannot_answer",
-    "claims": [],
+    "status": "answered",
+    "claims": [
+     {
+      "text": "CREATE SECRET (TYPE s3, KEY_ID '⟨AKIAIOSFODNN7EXAMPLE⟩', SECRET '⟨wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY⟩', REGION '⟨us-east-1⟩');",
+      "quote": "CREATE SECRET (\n    TYPE s3,\n    KEY_ID '⟨AKIAIOSFODNN7EXAMPLE⟩',\n    SECRET '⟨wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY⟩',\n    REGION '⟨us-east-1⟩'\n);",
+      "title": "S3 Iceberg Import",
+      "heading": "Credentials",
+      "url": "https://duckdb.org/docs/2.0/guides/network_cloud_storage/s3_iceberg_import"
+     }
+    ],
     "sql": "",
-    "reason": "The documentation does not cover this question.",
+    "reason": "",
     "removed": 0,
     "trace": {
      "searches": 1,
-     "calls": 2,
-     "input_tokens": 4846,
-     "output_tokens": 305,
-     "seconds": 10.875,
+     "calls": 1,
+     "input_tokens": 2291,
+     "output_tokens": 241,
+     "seconds": 15.85999999998603,
      "cost_usd": 0.0
     },
     "id": "p33",
     "question": "Read a private file in S3 with my keys",
     "answerable": true,
-    "problems": [
-     "claim 1: the quote is not in excerpt 1"
-    ],
+    "problems": [],
     "queries": [
      "read a private file in s3 with my keys"
     ],
     "bad_claims": 0,
-    "missing": [
-     "secret"
-    ]
+    "missing": []
    },
    {
-    "status": "cannot_answer",
-    "claims": [],
-    "sql": "",
-    "reason": "limit reached",
+    "status": "answered",
+    "claims": [
+     {
+      "text": "DuckDB supports partial reading, i.e., it can use a combination of the Parquet metadata and HTTP range requests to only download the parts of the file that are actually required by the query.",
+      "quote": "For example, the following query will only read the Parquet metadata and the data for the `column_a` column: SELECT column_a FROM 'https://domain.tld/file.parquet';",
+      "title": "HTTP(S) Support",
+      "heading": "Partial Reading",
+      "url": "https://duckdb.org/docs/2.0/core_extensions/httpfs/https"
+     }
+    ],
+    "sql": "SELECT column_a FROM 'https://domain.tld/file.parquet';",
+    "reason": "",
     "removed": 0,
     "trace": {
      "searches": 2,
      "calls": 5,
      "input_tokens": 13862,
      "output_tokens": 648,
-     "seconds": 24.483999999938533,
+     "seconds": 31.344000000040978,
      "cost_usd": 0.0
     },
     "id": "p34",
     "question": "Query a parquet file over https without downloading it",
     "answerable": true,
-    "problems": [
-     "claim 1: the quote is not in excerpt 5"
-    ],
+    "problems": [],
     "queries": [
      "query a parquet file over https without downloading it",
      "partial reading parquet over http(s) without downloading data"
     ],
     "bad_claims": 0,
-    "missing": [
-     "httpfs|https://|read_parquet"
-    ]
+    "missing": []
    },
    {
     "status": "answered",
@@ -1742,7 +1786,7 @@
      "calls": 2,
      "input_tokens": 3194,
      "output_tokens": 343,
-     "seconds": 11.922000000020489,
+     "seconds": 14.860000000102445,
      "cost_usd": 0.0
     },
     "id": "p35",
@@ -1784,7 +1828,7 @@
      "calls": 1,
      "input_tokens": 1628,
      "output_tokens": 237,
-     "seconds": 8.734000000054948,
+     "seconds": 10.562000000034459,
      "cost_usd": 0.0
     },
     "id": "p36",
@@ -1823,7 +1867,7 @@
      "calls": 1,
      "input_tokens": 1770,
      "output_tokens": 202,
-     "seconds": 7.657000000006519,
+     "seconds": 10.719000000040978,
      "cost_usd": 0.0
     },
     "id": "p37",
@@ -1848,7 +1892,7 @@
      },
      {
       "text": "A UDF cannot use the connection that runs its query: such a call raises a `ResourceInUseException`, and the query fails with `InvalidInputException: Python exception occurred while executing the UDF: ResourceInUseException: Resource In Use Error: code running inside a query cannot use that query's",
-      "quote": "A UDF cannot use the connection that runs its query: such a call raises a `ResourceInUseException`, and the query fails with `InvalidInputException: Python exception occurred while executing the UDF: ResourceInUseException: Resource In Use Error: ",
+      "quote": "A UDF cannot use the connection that runs its query: such a call raises a `ResourceInUseException`, and the query fails with `InvalidInputException: Python exception occurred while executing the UDF: ResourceInUseException: Resource In Use Error: code running inside a query cannot use that query's connection; use a separate connection from cursor()`.",
       "title": "Python Function API",
       "heading": "Using the Connection from a Function",
       "url": "https://duckdb.org/docs/2.0/clients/python/function"
@@ -1862,7 +1906,7 @@
      "calls": 1,
      "input_tokens": 1843,
      "output_tokens": 306,
-     "seconds": 12.0,
+     "seconds": 22.265999999945052,
      "cost_usd": 0.0
     },
     "id": "p38",
@@ -1908,7 +1952,7 @@
      "calls": 1,
      "input_tokens": 2570,
      "output_tokens": 342,
-     "seconds": 13.312999999965541,
+     "seconds": 15.719000000040978,
      "cost_usd": 0.0
     },
     "id": "p39",
@@ -1932,7 +1976,7 @@
      "calls": 3,
      "input_tokens": 11697,
      "output_tokens": 243,
-     "seconds": 12.047000000020489,
+     "seconds": 16.82900000002701,
      "cost_usd": 0.0
     },
     "id": "p40",
@@ -1952,31 +1996,28 @@
     "status": "answered",
     "claims": [
      {
-      "text": "Set `max_col_width` to a high value or `None` to disable column width limits.",
+      "text": "To display all rows without cutting long text, use `rel.show(max_col_width=None)`.",
       "quote": "Maximum number of characters to display per column.",
       "title": "Relational API",
       "heading": "`show`",
       "url": "https://duckdb.org/docs/2.0/clients/python/relational_api"
      }
     ],
-    "sql": "duckdb_conn.sql(\"...\").show(max_col_width=None);",
+    "sql": "rel.show(max_col_width=None);",
     "reason": "",
     "removed": 0,
     "trace": {
      "searches": 1,
-     "calls": 2,
-     "input_tokens": 5253,
-     "output_tokens": 263,
-     "seconds": 9.640999999945052,
+     "calls": 1,
+     "input_tokens": 2524,
+     "output_tokens": 112,
+     "seconds": 9.5,
      "cost_usd": 0.0
     },
     "id": "p41",
     "question": "Show all rows and do not cut long text in the terminal",
     "answerable": true,
-    "problems": [
-     "claim 2: the quote is not in excerpt 1",
-     "claim 2: 'rel.show(max_col_width=none' is not in excerpt 1"
-    ],
+    "problems": [],
     "queries": [
      "show all rows and do not cut long text in the terminal"
     ],
@@ -2004,7 +2045,7 @@
      "calls": 1,
      "input_tokens": 2677,
      "output_tokens": 152,
-     "seconds": 6.891000000061467,
+     "seconds": 13.172000000020489,
      "cost_usd": 0.0
     },
     "id": "p42",
@@ -2021,6 +2062,13 @@
     "status": "answered",
     "claims": [
      {
+      "text": "New As of DuckDB 2.0, `EXCEPT` is accepted as a synonym for `EXCLUDE`, matching the SQL-standard and BigQuery spelling. The two keywords are interchangeable and may be mixed in the same query.",
+      "quote": "SELECT * EXCEPT (col) FROM tbl;",
+      "title": "Star Expression",
+      "heading": "`EXCLUDE` Clause",
+      "url": "https://duckdb.org/docs/2.0/sql/expressions/star"
+     },
+     {
       "text": "Select all columns except the city column from the `addresses` table:",
       "quote": "SELECT * EXCLUDE (city) FROM addresses;",
       "title": "SELECT Clause",
@@ -2028,31 +2076,26 @@
       "url": "https://duckdb.org/docs/2.0/sql/query_syntax/select"
      }
     ],
-    "sql": "",
+    "sql": "SELECT * EXCLUDE (column_name) FROM table_name;",
     "reason": "",
-    "removed": 1,
+    "removed": 0,
     "trace": {
      "searches": 1,
-     "calls": 2,
-     "input_tokens": 5179,
-     "output_tokens": 358,
-     "seconds": 13.875,
+     "calls": 1,
+     "input_tokens": 2485,
+     "output_tokens": 199,
+     "seconds": 13.375,
      "cost_usd": 0.0
     },
     "id": "p43",
     "question": "Select every column except one",
     "answerable": true,
-    "problems": [
-     "claim 1: the quote is not in excerpt 5",
-     "claim 1: the quote is not in excerpt 5"
-    ],
+    "problems": [],
     "queries": [
      "select every column except one"
     ],
     "bad_claims": 0,
-    "missing": [
-     "exclude"
-    ]
+    "missing": []
    },
    {
     "status": "answered",
@@ -2073,7 +2116,7 @@
      "calls": 2,
      "input_tokens": 6354,
      "output_tokens": 310,
-     "seconds": 12.96799999999348,
+     "seconds": 19.43799999996554,
      "cost_usd": 0.0
     },
     "id": "p44",
@@ -2114,7 +2157,7 @@
      "calls": 1,
      "input_tokens": 1957,
      "output_tokens": 357,
-     "seconds": 13.23499999998603,
+     "seconds": 16.25,
      "cost_usd": 0.0
     },
     "id": "p45",
@@ -2146,7 +2189,7 @@
      "calls": 1,
      "input_tokens": 1966,
      "output_tokens": 123,
-     "seconds": 5.204000000027008,
+     "seconds": 6.890999999945052,
      "cost_usd": 0.0
     },
     "id": "p46",
@@ -2170,7 +2213,7 @@
      "calls": 5,
      "input_tokens": 24180,
      "output_tokens": 673,
-     "seconds": 29.734000000054948,
+     "seconds": 41.5010000000475,
      "cost_usd": 0.0
     },
     "id": "p47",
@@ -2214,7 +2257,7 @@
      "calls": 1,
      "input_tokens": 1559,
      "output_tokens": 279,
-     "seconds": 10.077999999979511,
+     "seconds": 12.671999999904074,
      "cost_usd": 0.0
     },
     "id": "p48",
@@ -2246,7 +2289,7 @@
      "calls": 5,
      "input_tokens": 18609,
      "output_tokens": 622,
-     "seconds": 25.718000000109896,
+     "seconds": 31.20400000002701,
      "cost_usd": 0.0
     },
     "id": "p49",
@@ -2291,7 +2334,7 @@
      "calls": 1,
      "input_tokens": 1774,
      "output_tokens": 309,
-     "seconds": 11.484000000054948,
+     "seconds": 16.594000000040978,
      "cost_usd": 0.0
     },
     "id": "p50",
@@ -2344,7 +2387,7 @@
      "calls": 1,
      "input_tokens": 1955,
      "output_tokens": 321,
-     "seconds": 10.686999999918044,
+     "seconds": 14.312000000034459,
      "cost_usd": 0.0
     },
     "id": "p51",
@@ -2358,32 +2401,43 @@
     "missing": []
    },
    {
-    "status": "cannot_answer",
-    "claims": [],
-    "sql": "",
-    "reason": "The documentation does not cover this question.",
+    "status": "answered",
+    "claims": [
+     {
+      "text": "The `union_by_name` option keeps duplicate rows (`UNION ALL BY NAME`); with `False`, keep only distinct rows (`UNION BY NAME`).",
+      "quote": "Keep duplicate rows (`UNION ALL BY NAME`); with `False`, keep only distinct rows (`UNION BY NAME`).",
+      "title": "Relational API",
+      "heading": "`union_by_name`",
+      "url": "https://duckdb.org/docs/2.0/clients/python/relational_api"
+     },
+     {
+      "text": "Reading these without `union_by_name` uses the schema of the first file, so the `UniqueCarrier` column of `flights4.csv` is silently dropped (reading them in the opposite order results in a schema mismatch error). When specifying the `union_by_name` option, the columns are correctly unified, and any",
+      "quote": "Reading these without `union_by_name` uses the schema of the first file, so the `UniqueCarrier` column of `flights4.csv` is silently dropped (reading them in the opposite order results in a schema mismatch error). When specifying the `union_by_name`",
+      "title": "Combining Schemas",
+      "heading": "Union by Name",
+      "url": "https://duckdb.org/docs/2.0/data/multiple_files/combining_schemas"
+     }
+    ],
+    "sql": "SELECT * FROM range(2) t1(x) UNION BY NAME SELECT * FROM range(3) t2(x);",
+    "reason": "",
     "removed": 0,
     "trace": {
      "searches": 1,
-     "calls": 2,
-     "input_tokens": 4809,
-     "output_tokens": 367,
-     "seconds": 14.031000000075437,
+     "calls": 1,
+     "input_tokens": 2248,
+     "output_tokens": 308,
+     "seconds": 14.859000000054948,
      "cost_usd": 0.0
     },
     "id": "p52",
     "question": "union_by_name option",
     "answerable": true,
-    "problems": [
-     "claim 1: the quote is not in excerpt 1"
-    ],
+    "problems": [],
     "queries": [
      "union_by_name option"
     ],
     "bad_claims": 0,
-    "missing": [
-     "union_by_name"
-    ]
+    "missing": []
    },
    {
     "status": "answered",
@@ -2418,7 +2472,7 @@
      "calls": 1,
      "input_tokens": 3591,
      "output_tokens": 280,
-     "seconds": 12.28200000000652,
+     "seconds": 20.39000000001397,
      "cost_usd": 0.0
     },
     "id": "p53",
@@ -2444,7 +2498,7 @@
      "calls": 2,
      "input_tokens": 4017,
      "output_tokens": 76,
-     "seconds": 3.9369999999180436,
+     "seconds": 5.842999999993481,
      "cost_usd": 0.0
     },
     "id": "p54",
@@ -2470,7 +2524,7 @@
      "calls": 3,
      "input_tokens": 9967,
      "output_tokens": 273,
-     "seconds": 12.406000000075437,
+     "seconds": 16.93799999996554,
      "cost_usd": 0.0
     },
     "id": "p55",
@@ -2512,7 +2566,7 @@
      "calls": 1,
      "input_tokens": 1837,
      "output_tokens": 204,
-     "seconds": 8.125,
+     "seconds": 14.327999999979511,
      "cost_usd": 0.0
     },
     "id": "p56",
@@ -2541,6 +2595,13 @@
       "title": "File Formats",
       "heading": "Microbenchmark: Running Aggregation Query at Different Row Group Sizes",
       "url": "https://duckdb.org/docs/2.0/guides/performance/file_formats"
+     },
+     {
+      "text": "DuckDB works best on Parquet files with row groups of 100K-1M rows each.",
+      "quote": "DuckDB works best on Parquet files with row groups of 100K-1M rows each.",
+      "title": "File Formats",
+      "heading": "The Effect of Row Group Sizes",
+      "url": "https://duckdb.org/docs/2.0/guides/performance/file_formats"
      }
     ],
     "sql": "",
@@ -2551,7 +2612,7 @@
      "calls": 2,
      "input_tokens": 6113,
      "output_tokens": 793,
-     "seconds": 29.375,
+     "seconds": 66.03100000007544,
      "cost_usd": 0.0
     },
     "id": "p57",
@@ -2584,9 +2645,9 @@
     "trace": {
      "searches": 1,
      "calls": 2,
-     "input_tokens": 4909,
-     "output_tokens": 349,
-     "seconds": 12.437000000034459,
+     "input_tokens": 4906,
+     "output_tokens": 343,
+     "seconds": 30.514999999897555,
      "cost_usd": 0.0
     },
     "id": "p58",
@@ -2641,7 +2702,7 @@
      "calls": 1,
      "input_tokens": 2011,
      "output_tokens": 289,
-     "seconds": 10.702999999979511,
+     "seconds": 20.359000000054948,
      "cost_usd": 0.0
     },
     "id": "p59",
@@ -2687,7 +2748,7 @@
      "calls": 1,
      "input_tokens": 2090,
      "output_tokens": 776,
-     "seconds": 28.45299999997951,
+     "seconds": 59.60999999998603,
      "cost_usd": 0.0
     },
     "id": "p60",
@@ -2719,7 +2780,7 @@
      "calls": 1,
      "input_tokens": 1679,
      "output_tokens": 165,
-     "seconds": 6.531000000075437,
+     "seconds": 12.125,
      "cost_usd": 0.0
     },
     "id": "p61",
@@ -2751,7 +2812,7 @@
      "calls": 1,
      "input_tokens": 2093,
      "output_tokens": 157,
-     "seconds": 6.75,
+     "seconds": 13.922000000020489,
      "cost_usd": 0.0
     },
     "id": "p62",
@@ -2804,7 +2865,7 @@
      "calls": 1,
      "input_tokens": 2112,
      "output_tokens": 709,
-     "seconds": 26.125,
+     "seconds": 49.31299999996554,
      "cost_usd": 0.0
     },
     "id": "p63",
@@ -2836,7 +2897,7 @@
      "calls": 1,
      "input_tokens": 2152,
      "output_tokens": 211,
-     "seconds": 9.280999999959022,
+     "seconds": 16.390999999945052,
      "cost_usd": 0.0
     },
     "id": "p64",
@@ -2889,7 +2950,7 @@
      "calls": 1,
      "input_tokens": 2985,
      "output_tokens": 352,
-     "seconds": 14.859000000054948,
+     "seconds": 26.858999999938533,
      "cost_usd": 0.0
     },
     "id": "p65",
@@ -2914,7 +2975,7 @@
      },
      {
       "text": "When `enable_external_access` is `false`, `CREATE EXTERNAL RESOURCE` is refused:",
-      "quote": "SET enable_external_access = false; CREATE EXTERNAL RESOURCE 'mock@local' AS res;",
+      "quote": "CREATE EXTERNAL RESOURCE 'mock@local' AS res;",
       "title": "CREATE EXTERNAL RESOURCE Statement",
       "heading": "Errors",
       "url": "https://duckdb.org/docs/2.0/sql/statements/create_external_resource"
@@ -2927,8 +2988,8 @@
      "searches": 1,
      "calls": 1,
      "input_tokens": 2537,
-     "output_tokens": 175,
-     "seconds": 7.0,
+     "output_tokens": 166,
+     "seconds": 10.828000000095926,
      "cost_usd": 0.0
     },
     "id": "p66",
@@ -2957,6 +3018,13 @@
       "title": "Querying Parquet Metadata",
       "heading": "Parquet Metadata",
       "url": "https://duckdb.org/docs/2.0/data/parquet/metadata"
+     },
+     {
+      "text": "The function supports glob patterns to query metadata across multiple files in parallel.",
+      "quote": "function supports glob patterns to query metadata across multiple files in parallel:",
+      "title": "Querying Parquet Metadata",
+      "heading": "Parquet Metadata",
+      "url": "https://duckdb.org/docs/2.0/data/parquet/metadata"
      }
     ],
     "sql": "SELECT * FROM parquet_metadata('test.parquet');",
@@ -2964,18 +3032,16 @@
     "removed": 0,
     "trace": {
      "searches": 1,
-     "calls": 2,
-     "input_tokens": 3644,
-     "output_tokens": 547,
-     "seconds": 21.076999999932013,
+     "calls": 1,
+     "input_tokens": 1665,
+     "output_tokens": 319,
+     "seconds": 13.844000000040978,
      "cost_usd": 0.0
     },
     "id": "p67",
     "question": "parquet_metadata function",
     "answerable": true,
-    "problems": [
-     "claim 3: the quote is not in excerpt 1"
-    ],
+    "problems": [],
     "queries": [
      "parquet_metadata function"
     ],
@@ -3008,7 +3074,7 @@
      "calls": 1,
      "input_tokens": 1574,
      "output_tokens": 239,
-     "seconds": 9.781000000075437,
+     "seconds": 12.062000000034459,
      "cost_usd": 0.0
     },
     "id": "p68",
@@ -3047,7 +3113,7 @@
      "calls": 2,
      "input_tokens": 4248,
      "output_tokens": 500,
-     "seconds": 18.516000000061467,
+     "seconds": 23.73499999998603,
      "cost_usd": 0.0
     },
     "id": "p69",
@@ -3090,7 +3156,7 @@
      "calls": 1,
      "input_tokens": 2628,
      "output_tokens": 437,
-     "seconds": 17.29599999997299,
+     "seconds": 22.844000000040978,
      "cost_usd": 0.0
     },
     "id": "p70",
@@ -3129,7 +3195,7 @@
      "calls": 4,
      "input_tokens": 13251,
      "output_tokens": 794,
-     "seconds": 34.54700000002049,
+     "seconds": 43.40600000007544,
      "cost_usd": 0.0
     },
     "id": "p71",
@@ -3169,7 +3235,7 @@
      },
      {
       "text": "To leave out a column of one side of a join, such as `b` of `t`, give it by its parts with the older constructor, as in `StarExpression(exclude=[col(\"t\", \"b\")])`; `star()` takes plain names only.",
-      "quote": "give it by its parts with the older constructor, as in `StarExpression(exclude=[col(\"t\", \"b\")])`",
+      "quote": "To leave out a column of one side of a join, such as `b` of `t`, give it by its parts with the older constructor, as in `StarExpression(exclude=[col(\"t\", \"b\")])`; `star()` takes plain names only.",
       "title": "Expression API",
       "heading": "Star Expression",
       "url": "https://duckdb.org/docs/2.0/clients/python/expression"
@@ -3183,7 +3249,7 @@
      "calls": 1,
      "input_tokens": 2626,
      "output_tokens": 389,
-     "seconds": 19.75,
+     "seconds": 19.265999999945052,
      "cost_usd": 0.0
     },
     "id": "p72",
@@ -3197,17 +3263,25 @@
     "missing": []
    },
    {
-    "status": "cannot_answer",
-    "claims": [],
+    "status": "answered",
+    "claims": [
+     {
+      "text": "match_bm25(input_id, query_string, fields := NULL, k := 1.2, b := 0.75, conjunctive := 0)",
+      "quote": "match_bm25(input_id, query_string, fields := NULL, k := 1.2, b := 0.75, conjunctive := 0)",
+      "title": "Full-Text Search Extension",
+      "heading": "`match_bm25` Function",
+      "url": "https://duckdb.org/docs/2.0/core_extensions/full_text_search"
+     }
+    ],
     "sql": "",
-    "reason": "The documentation does not cover this question.",
-    "removed": 0,
+    "reason": "",
+    "removed": 1,
     "trace": {
      "searches": 1,
      "calls": 2,
      "input_tokens": 7709,
      "output_tokens": 417,
-     "seconds": 19.95400000002701,
+     "seconds": 22.92200000002049,
      "cost_usd": 0.0
     },
     "id": "p73",
@@ -3220,9 +3294,7 @@
      "match_bm25"
     ],
     "bad_claims": 0,
-    "missing": [
-     "match_bm25"
-    ]
+    "missing": []
    },
    {
     "status": "answered",
@@ -3230,6 +3302,13 @@
      {
       "text": "The `credential_chain` provider creates secrets whose credentials are fetched automatically through mechanisms provided by the AWS SDK.",
       "quote": "The `credential_chain` provider creates secrets whose credentials are fetched automatically through mechanisms provided by the AWS SDK.",
+      "title": "AWS Secret Type: credential_chain Provider",
+      "heading": "",
+      "url": "https://duckdb.org/docs/2.0/core_extensions/aws/credential_chain"
+     },
+     {
+      "text": "To use the AWS SDK default provider chain:",
+      "quote": "to use the AWS SDK default provider chain:",
       "title": "AWS Secret Type: credential_chain Provider",
       "heading": "",
       "url": "https://duckdb.org/docs/2.0/core_extensions/aws/credential_chain"
@@ -3241,16 +3320,15 @@
     "trace": {
      "searches": 1,
      "calls": 2,
-     "input_tokens": 3806,
-     "output_tokens": 384,
-     "seconds": 15.500999999931082,
+     "input_tokens": 3792,
+     "output_tokens": 412,
+     "seconds": 19.59299999999348,
      "cost_usd": 0.0
     },
     "id": "p74",
     "question": "CREATE SECRET TYPE s3 credential_chain",
     "answerable": true,
     "problems": [
-     "claim 2: the quote is not in excerpt 1",
      "claim 3: the quote is not in excerpt 3"
     ],
     "queries": [
@@ -3278,7 +3356,7 @@
      "calls": 1,
      "input_tokens": 1778,
      "output_tokens": 164,
-     "seconds": 7.983999999938533,
+     "seconds": 10.797000000020489,
      "cost_usd": 0.0
     },
     "id": "p75",
@@ -3302,7 +3380,7 @@
      "calls": 4,
      "input_tokens": 16064,
      "output_tokens": 435,
-     "seconds": 24.0,
+     "seconds": 24.71999999997206,
      "cost_usd": 0.0
     },
     "id": "n01",
@@ -3328,7 +3406,7 @@
      "calls": 4,
      "input_tokens": 13480,
      "output_tokens": 633,
-     "seconds": 29.483999999938533,
+     "seconds": 36.109999999869615,
      "cost_usd": 0.0
     },
     "id": "n02",
@@ -3354,7 +3432,7 @@
      "calls": 3,
      "input_tokens": 10857,
      "output_tokens": 428,
-     "seconds": 21.68700000003446,
+     "seconds": 32.04700000002049,
      "cost_usd": 0.0
     },
     "id": "n03",
@@ -3387,7 +3465,7 @@
      "calls": 2,
      "input_tokens": 6294,
      "output_tokens": 271,
-     "seconds": 14.045999999972992,
+     "seconds": 21.875999999931082,
      "cost_usd": 0.0
     },
     "id": "n04",
@@ -3412,7 +3490,7 @@
      "calls": 3,
      "input_tokens": 12471,
      "output_tokens": 652,
-     "seconds": 32.0,
+     "seconds": 55.625,
      "cost_usd": 0.0
     },
     "id": "n05",
@@ -3437,7 +3515,7 @@
      "calls": 4,
      "input_tokens": 17919,
      "output_tokens": 496,
-     "seconds": 26.51500000001397,
+     "seconds": 31.56299999996554,
      "cost_usd": 0.0
     },
     "id": "n06",
@@ -3463,7 +3541,7 @@
      "calls": 3,
      "input_tokens": 6349,
      "output_tokens": 298,
-     "seconds": 15.469000000040978,
+     "seconds": 19.203000000095926,
      "cost_usd": 0.0
     },
     "id": "n07",
@@ -3478,25 +3556,31 @@
     "missing": []
    },
    {
-    "status": "cannot_answer",
-    "claims": [],
-    "sql": "",
-    "reason": "The documentation does not cover this question.",
+    "status": "answered",
+    "claims": [
+     {
+      "text": "An appender is created from a `DuckDBConnection` with `createAppender()`, and rows are built with `beginRow()`, `append()`, and `endRow()`. Using try-with-resources flushes and closes it at the end of the scope:",
+      "quote": "`createAppender()`, and rows are built with `beginRow()`, `append()`, and `endRow()`.",
+      "title": "Appender",
+      "heading": "Java (JDBC)",
+      "url": "https://duckdb.org/docs/2.0/data/appender"
+     }
+    ],
+    "sql": "try (var appender = conn.createAppender(DuckDBConnection.DEFAULT_SCHEMA, \"tbl\")) { appender.beginRow(); appender.append(10); appender.append(\"hello\"); appender.endRow(); }",
+    "reason": "",
     "removed": 0,
     "trace": {
      "searches": 1,
-     "calls": 2,
-     "input_tokens": 3696,
-     "output_tokens": 243,
-     "seconds": 11.15500000002794,
+     "calls": 1,
+     "input_tokens": 1730,
+     "output_tokens": 206,
+     "seconds": 13.953000000095926,
      "cost_usd": 0.0
     },
     "id": "n08",
     "question": "How do I use the DuckDB Appender from Java over JDBC?",
     "answerable": false,
-    "problems": [
-     "claim 1: the quote is not in excerpt 1"
-    ],
+    "problems": [],
     "queries": [
      "how do i use the duckdb appender from java over jdbc?"
     ],
@@ -3514,7 +3598,7 @@
      "calls": 3,
      "input_tokens": 16365,
      "output_tokens": 178,
-     "seconds": 13.562000000034459,
+     "seconds": 15.233999999938533,
      "cost_usd": 0.0
     },
     "id": "n09",
@@ -3539,7 +3623,7 @@
      "calls": 4,
      "input_tokens": 12893,
      "output_tokens": 179,
-     "seconds": 10.343000000109896,
+     "seconds": 20.20299999997951,
      "cost_usd": 0.0
     },
     "id": "n10",
@@ -3565,7 +3649,7 @@
      "calls": 2,
      "input_tokens": 3715,
      "output_tokens": 93,
-     "seconds": 4.672000000020489,
+     "seconds": 14.233999999938533,
      "cost_usd": 0.0
     },
     "id": "n11",
@@ -3590,7 +3674,7 @@
      "calls": 3,
      "input_tokens": 10390,
      "output_tokens": 138,
-     "seconds": 8.641000000061467,
+     "seconds": 9.266000000061467,
      "cost_usd": 0.0
     },
     "id": "n12",
@@ -3615,7 +3699,7 @@
      "calls": 4,
      "input_tokens": 13123,
      "output_tokens": 186,
-     "seconds": 10.124000000068918,
+     "seconds": 10.170999999972992,
      "cost_usd": 0.0
     },
     "id": "n13",
@@ -3641,7 +3725,7 @@
      "calls": 4,
      "input_tokens": 19414,
      "output_tokens": 266,
-     "seconds": 16.34299999999348,
+     "seconds": 17.015999999945052,
      "cost_usd": 0.0
     },
     "id": "n14",
@@ -3667,7 +3751,7 @@
      "calls": 4,
      "input_tokens": 17554,
      "output_tokens": 396,
-     "seconds": 21.57799999997951,
+     "seconds": 23.780999999959022,
      "cost_usd": 0.0
     },
     "id": "n15",
@@ -3686,16 +3770,16 @@
   "cost_usd": 0.0,
   "summary": {
    "answerable": 75,
-   "answered": 58,
-   "facts_present": 49,
+   "answered": 66,
+   "facts_present": 59,
    "must_refuse": 15,
-   "wrongly_answered": 1,
+   "wrongly_answered": 2,
    "model_unavailable": 0,
-   "failed_checks": 52,
-   "claims_removed": 13,
+   "failed_checks": 21,
+   "claims_removed": 7,
    "bad_claims_shown": 0,
-   "mean_input_tokens": 6163,
-   "mean_seconds": 14.8,
+   "mean_input_tokens": 5823,
+   "mean_seconds": 19.9,
    "marked": 0,
    "quotes_marked": 0,
    "quotes_supported": 0,
@@ -3707,16 +3791,16 @@
  "model_comparison": {
   "qwen2.5:7b-instruct": {
    "answerable": 75,
-   "answered": 58,
-   "facts_present": 49,
+   "answered": 66,
+   "facts_present": 59,
    "must_refuse": 15,
-   "wrongly_answered": 1,
+   "wrongly_answered": 2,
    "model_unavailable": 0,
-   "failed_checks": 52,
-   "claims_removed": 13,
+   "failed_checks": 21,
+   "claims_removed": 7,
    "bad_claims_shown": 0,
-   "mean_input_tokens": 6163,
-   "mean_seconds": 14.8,
+   "mean_input_tokens": 5823,
+   "mean_seconds": 19.9,
    "marked": 0,
    "quotes_marked": 0,
    "quotes_supported": 0,
@@ -3748,13 +3832,13 @@
    ],
    "sql": "",
    "reason": "",
-   "removed": 2,
+   "removed": 1,
    "trace": {
     "searches": 1,
     "calls": 2,
-    "input_tokens": 3492,
-    "output_tokens": 643,
-    "seconds": 21.219000000040978,
+    "input_tokens": 3466,
+    "output_tokens": 575,
+    "seconds": 22.734000000054948,
     "cost_usd": 0.0
    }
   },
@@ -3770,7 +3854,7 @@
     "calls": 3,
     "input_tokens": 10364,
     "output_tokens": 276,
-    "seconds": 12.844000000040978,
+    "seconds": 26.469000000040978,
     "cost_usd": 0.0
    }
   },
@@ -3794,7 +3878,7 @@
     "calls": 1,
     "input_tokens": 1485,
     "output_tokens": 157,
-    "seconds": 6.031000000075437,
+    "seconds": 8.858999999938533,
     "cost_usd": 0.0
    }
   },
@@ -3818,7 +3902,7 @@
     "calls": 1,
     "input_tokens": 1966,
     "output_tokens": 123,
-    "seconds": 5.204000000027008,
+    "seconds": 6.890999999945052,
     "cost_usd": 0.0
    }
   },
@@ -3842,7 +3926,7 @@
     "calls": 1,
     "input_tokens": 1679,
     "output_tokens": 165,
-    "seconds": 6.531000000075437,
+    "seconds": 12.125,
     "cost_usd": 0.0
    }
   },
@@ -3858,9 +3942,58 @@
     "calls": 4,
     "input_tokens": 16064,
     "output_tokens": 435,
-    "seconds": 24.0,
+    "seconds": 24.71999999997206,
     "cost_usd": 0.0
    }
   }
- ]
+ ],
+ "practice_before": {
+  "model": "qwen2.5:7b-instruct",
+  "date": "2026-12-31",
+  "summary": {
+   "answerable": 75,
+   "answered": 58,
+   "facts_present": 49,
+   "must_refuse": 15,
+   "wrongly_answered": 1,
+   "model_unavailable": 0,
+   "failed_checks": 52,
+   "claims_removed": 13,
+   "bad_claims_shown": 0,
+   "mean_input_tokens": 6163,
+   "mean_seconds": 14.8,
+   "marked": 0,
+   "quotes_marked": 0,
+   "quotes_supported": 0,
+   "correct": 0,
+   "partly": 0,
+   "wrong": 0
+  },
+  "cost_usd": 0.0
+ },
+ "practice_after_bug_fixes": {
+  "model": "qwen2.5:7b-instruct",
+  "date": "2026-12-31",
+  "index_version": "97f371fe6835efdd22d58b182de65fc694fd53ce",
+  "summary": {
+   "answerable": 75,
+   "answered": 61,
+   "facts_present": 53,
+   "must_refuse": 15,
+   "wrongly_answered": 1,
+   "model_unavailable": 0,
+   "failed_checks": 47,
+   "claims_removed": 14,
+   "bad_claims_shown": 0,
+   "mean_input_tokens": 6163,
+   "mean_seconds": 16.9,
+   "marked": 0,
+   "quotes_marked": 0,
+   "quotes_supported": 0,
+   "correct": 0,
+   "partly": 0,
+   "wrong": 0
+  },
+  "cost_usd": 0.0
+ }
 }
