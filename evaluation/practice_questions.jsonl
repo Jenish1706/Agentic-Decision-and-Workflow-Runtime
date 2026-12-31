@@ -1,0 +1,90 @@
+{"id": "p01", "question": "How do I make an id column that fills itself with the next number on every insert?", "answerable": true, "pages": ["sql/statements/create_sequence", "sql/statements/create_table"], "must_mention": ["sequence", "nextval"]}
+{"id": "p02", "question": "My database file is still huge after I deleted most rows. How do I shrink it?", "answerable": true, "pages": ["operations_manual/footprint_of_duckdb/reclaiming_space", "sql/statements/vacuum"], "must_mention": ["checkpoint|copy from database|vacuum"]}
+{"id": "p03", "question": "Can two Python processes write to the same database file at once?", "answerable": true, "pages": ["connect/concurrency"], "must_mention": ["single|one process|not"]}
+{"id": "p04", "question": "How can I open a database so nobody can change it?", "answerable": true, "pages": ["connect/overview", "clients/python/dbapi", "connect/concurrency"], "must_mention": ["read_only|readonly|read-only"]}
+{"id": "p05", "question": "How do I store a value in a variable and use it in later queries?", "answerable": true, "pages": ["sql/statements/set_variable"], "must_mention": ["set variable|set", "getvariable"]}
+{"id": "p06", "question": "How do I query a Polars dataframe with SQL and get Polars back?", "answerable": true, "pages": ["guides/python/polars"], "must_mention": ["pl()|polars"]}
+{"id": "p07", "question": "Which command shows the columns and types of a table?", "answerable": true, "pages": ["guides/meta/describe", "sql/statements/describe"], "must_mention": ["describe"]}
+{"id": "p08", "question": "Match each trade with the latest price before it", "answerable": true, "pages": ["guides/sql_features/asof_join", "sql/query_syntax/from"], "must_mention": ["asof"]}
+{"id": "p09", "question": "Calculate a 7 day moving average", "answerable": true, "pages": ["sql/functions/window_functions"], "must_mention": ["over", "range|rows", "avg"]}
+{"id": "p10", "question": "Keep only the newest row for each customer without a subquery", "answerable": true, "pages": ["sql/query_syntax/qualify", "sql/functions/window_functions", "sql/functions/aggregates"], "must_mention": ["qualify", "row_number|over"]}
+{"id": "p11", "question": "Run the statements saved in a script file from the shell", "answerable": true, "pages": ["clients/cli/overview", "clients/cli/dot_commands"], "must_mention": [".read|-f|-init"]}
+{"id": "p12", "question": "Load only some columns from a big parquet file", "answerable": true, "pages": ["data/parquet/overview", "guides/performance/file_formats", "guides/file_formats/query_parquet"], "must_mention": ["select|column|projection"]}
+{"id": "p13", "question": "Read a folder of CSV files that do not all have the same columns", "answerable": true, "pages": ["data/multiple_files/combining_schemas", "data/multiple_files/overview"], "must_mention": ["union_by_name"]}
+{"id": "p14", "question": "Skip bad lines when importing a CSV", "answerable": true, "pages": ["data/csv/reading_faulty_csv_files"], "must_mention": ["ignore_errors|store_rejects"]}
+{"id": "p15", "question": "CSV import guesses the wrong column type. How do I set types myself?", "answerable": true, "pages": ["data/csv/overview", "data/csv/auto_detection", "data/csv/tips"], "must_mention": ["types|dtypes|columns"]}
+{"id": "p16", "question": "Write the result of a query to parquet split into folders by year", "answerable": true, "pages": ["data/partitioning/partitioned_writes", "sql/statements/copy"], "must_mention": ["partition_by"]}
+{"id": "p17", "question": "Read files laid out as year=2024/month=01", "answerable": true, "pages": ["data/partitioning/hive_partitioning"], "must_mention": ["hive_partitioning"]}
+{"id": "p18", "question": "Round timestamps down to 15 minute buckets", "answerable": true, "pages": ["sql/functions/timestamp", "sql/functions/timestamptz", "sql/functions/date", "sql/functions/interval"], "must_mention": ["time_bucket"]}
+{"id": "p19", "question": "Convert text like 31/12/2024 into a date", "answerable": true, "pages": ["sql/functions/dateformat"], "must_mention": ["strptime"]}
+{"id": "p20", "question": "Return null instead of an error when a cast fails", "answerable": true, "pages": ["sql/expressions/cast", "sql/data_types/typecasting", "sql/expressions/try"], "must_mention": ["try_cast|try("]}
+{"id": "p21", "question": "Turn rows into columns, one column per month", "answerable": true, "pages": ["sql/statements/pivot"], "must_mention": ["pivot"]}
+{"id": "p22", "question": "Turn many month columns into rows", "answerable": true, "pages": ["sql/statements/unpivot"], "must_mention": ["unpivot"]}
+{"id": "p23", "question": "Expand a list so every element gets its own row", "answerable": true, "pages": ["sql/query_syntax/unnest"], "must_mention": ["unnest"]}
+{"id": "p24", "question": "Apply a function to each element of a list", "answerable": true, "pages": ["sql/functions/lambda", "sql/functions/list"], "must_mention": ["list_transform|list_apply|lambda"]}
+{"id": "p25", "question": "Get a field out of a JSON column", "answerable": true, "pages": ["data/json/json_functions", "data/json/overview"], "must_mention": ["->|json_extract"]}
+{"id": "p26", "question": "Load newline delimited JSON", "answerable": true, "pages": ["data/json/loading_json", "guides/file_formats/json_import"], "must_mention": ["read_json|ndjson|newline"]}
+{"id": "p27", "question": "Insert a row or update it if the key already exists", "answerable": true, "pages": ["sql/statements/insert", "sql/statements/merge_into", "guides/sql_features/merge"], "must_mention": ["on conflict|insert or"]}
+{"id": "p28", "question": "Get back the generated ids after inserting", "answerable": true, "pages": ["sql/statements/insert"], "must_mention": ["returning"]}
+{"id": "p29", "question": "Query runs out of memory on a large group by", "answerable": true, "pages": ["guides/troubleshooting/oom_errors", "guides/performance/oom", "guides/performance/how_to_tune_workloads"], "must_mention": ["memory_limit|temp_directory|spill"]}
+{"id": "p30", "question": "Limit how much RAM and how many cores it uses", "answerable": true, "pages": ["configuration/overview", "configuration/pragmas", "guides/performance/environment", "guides/performance/how_to_tune_workloads"], "must_mention": ["memory_limit", "threads"]}
+{"id": "p31", "question": "See which step of a query is slow", "answerable": true, "pages": ["guides/meta/explain_analyze", "sql/statements/profiling", "guides/performance/my_workload_is_slow"], "must_mention": ["explain analyze|profil"]}
+{"id": "p32", "question": "Should I add an index to make my filter faster?", "answerable": true, "pages": ["guides/performance/indexing", "sql/indexes", "sql/statements/create_index"], "must_mention": ["index|zonemap|selective"]}
+{"id": "p33", "question": "Read a private file in S3 with my keys", "answerable": true, "pages": ["core_extensions/httpfs/s3api", "guides/network_cloud_storage/s3_import", "configuration/secrets_manager", "sql/statements/create_secret"], "must_mention": ["secret"]}
+{"id": "p34", "question": "Query a parquet file over https without downloading it", "answerable": true, "pages": ["guides/network_cloud_storage/http_import", "core_extensions/httpfs/https", "core_extensions/httpfs/overview", "guides/network_cloud_storage/duckdb_over_https_or_s3"], "must_mention": ["httpfs|https://|read_parquet"]}
+{"id": "p35", "question": "Copy an in-memory database to disk", "answerable": true, "pages": ["guides/snippets/copy_in-memory_database_to_file"], "must_mention": ["copy from database"]}
+{"id": "p36", "question": "Query a Postgres table directly", "answerable": true, "pages": ["guides/database_integration/postgres", "core_extensions/postgres/overview"], "must_mention": ["attach", "postgres"]}
+{"id": "p37", "question": "Import a sheet from an Excel workbook", "answerable": true, "pages": ["guides/file_formats/excel_import", "core_extensions/excel"], "must_mention": ["read_xlsx|excel"]}
+{"id": "p38", "question": "Use my own Python function inside SQL", "answerable": true, "pages": ["clients/python/function"], "must_mention": ["create_function"]}
+{"id": "p39", "question": "Pass user input safely as parameters from Python", "answerable": true, "pages": ["clients/python/dbapi", "sql/query_syntax/prepared_statements", "sql/statements/prepare", "guides/python/execute_sql"], "must_mention": ["?|$1|prepared|parameter"]}
+{"id": "p40", "question": "Search text by keyword relevance", "answerable": true, "pages": ["guides/sql_features/full_text_search", "core_extensions/full_text_search"], "must_mention": ["full_text_search|fts|match_bm25"]}
+{"id": "p41", "question": "Show all rows and do not cut long text in the terminal", "answerable": true, "pages": ["clients/cli/dot_commands", "clients/cli/output_formats", "clients/cli/overview"], "must_mention": [".maxrows|maxrows|.mode|duckbox"]}
+{"id": "p42", "question": "Get quick statistics for every column in a table", "answerable": true, "pages": ["guides/meta/summarize", "sql/statements/summarize"], "must_mention": ["summarize"]}
+{"id": "p43", "question": "Select every column except one", "answerable": true, "pages": ["sql/expressions/star"], "must_mention": ["exclude"]}
+{"id": "p44", "question": "Take a random 10 percent of a table", "answerable": true, "pages": ["sql/query_syntax/sample", "sql/query_syntax/samples"], "must_mention": ["sample"]}
+{"id": "p45", "question": "Why does 1/2 give 0.5 here and not 0?", "answerable": true, "pages": ["sql/functions/numeric", "sql/dialect/postgresql_compatibility", "sql/data_types/numeric", "sql/dialect/sql_quirks"], "must_mention": ["float|double|//|integer_division"]}
+{"id": "p46", "question": "Stop a query from reading files on my computer", "answerable": true, "pages": ["operations_manual/securing_duckdb/overview"], "must_mention": ["enable_external_access|disabled_filesystems"]}
+{"id": "p47", "question": "Save a reusable query with arguments", "answerable": true, "pages": ["sql/statements/create_macro"], "must_mention": ["macro"]}
+{"id": "p48", "question": "Is the row order kept when I read a file?", "answerable": true, "pages": ["sql/dialect/order_preservation"], "must_mention": ["preserve_insertion_order|insertion order|preserv"]}
+{"id": "p49", "question": "Save changes together or cancel all of them", "answerable": true, "pages": ["sql/statements/transactions"], "must_mention": ["begin", "commit", "rollback"]}
+{"id": "p50", "question": "Upgrade my database file from an older version", "answerable": true, "pages": ["operations_manual/migration", "sql/statements/export"], "must_mention": ["export database|import database|storage_compatibility|export"]}
+{"id": "p51", "question": "what does preserve_insertion_order do", "answerable": true, "pages": ["sql/dialect/order_preservation", "configuration/overview", "guides/performance/how_to_tune_workloads"], "must_mention": ["order"]}
+{"id": "p52", "question": "union_by_name option", "answerable": true, "pages": ["data/multiple_files/combining_schemas", "data/multiple_files/overview"], "must_mention": ["union_by_name"]}
+{"id": "p53", "question": "ignore_errors store_rejects read_csv", "answerable": true, "pages": ["data/csv/reading_faulty_csv_files"], "must_mention": ["ignore_errors", "store_rejects|reject"]}
+{"id": "p54", "question": "sniff_csv", "answerable": true, "pages": ["data/csv/auto_detection"], "must_mention": ["sniff_csv"]}
+{"id": "p55", "question": "IO Error: Could not set lock on file", "answerable": true, "pages": ["connect/concurrency"], "must_mention": ["lock|process|read_only"]}
+{"id": "p56", "question": "memory_limit and temp_directory settings", "answerable": true, "pages": ["configuration/overview", "guides/performance/how_to_tune_workloads", "configuration/pragmas", "guides/troubleshooting/oom_errors"], "must_mention": ["memory_limit", "temp_directory"]}
+{"id": "p57", "question": "ROW_GROUP_SIZE parquet", "answerable": true, "pages": ["data/parquet/tips", "sql/statements/copy", "guides/performance/file_formats", "data/parquet/overview"], "must_mention": ["row_group_size|row group"]}
+{"id": "p58", "question": "arg_max(arg, val)", "answerable": true, "pages": ["sql/functions/aggregates"], "must_mention": ["arg_max"]}
+{"id": "p59", "question": "list_transform lambda x", "answerable": true, "pages": ["sql/functions/lambda", "sql/functions/list"], "must_mention": ["lambda"]}
+{"id": "p60", "question": "time_bucket origin", "answerable": true, "pages": ["sql/functions/timestamp", "sql/functions/timestamptz", "sql/functions/date"], "must_mention": ["origin"]}
+{"id": "p61", "question": "strptime format %d/%m/%Y", "answerable": true, "pages": ["sql/functions/dateformat"], "must_mention": ["%d"]}
+{"id": "p62", "question": "json_extract_string ->>", "answerable": true, "pages": ["data/json/json_functions"], "must_mention": ["->>|json_extract_string"]}
+{"id": "p63", "question": "ON CONFLICT DO UPDATE SET excluded", "answerable": true, "pages": ["sql/statements/insert"], "must_mention": ["excluded"]}
+{"id": "p64", "question": "nextval sequence default", "answerable": true, "pages": ["sql/statements/create_sequence", "sql/statements/create_table"], "must_mention": ["nextval"]}
+{"id": "p65", "question": "hive_partitioning = true", "answerable": true, "pages": ["data/partitioning/hive_partitioning"], "must_mention": ["hive"]}
+{"id": "p66", "question": "enable_external_access", "answerable": true, "pages": ["operations_manual/securing_duckdb/overview", "configuration/overview"], "must_mention": ["enable_external_access"]}
+{"id": "p67", "question": "parquet_metadata function", "answerable": true, "pages": ["data/parquet/metadata"], "must_mention": ["parquet_metadata"]}
+{"id": "p68", "question": "EXPLAIN ANALYZE operator timing", "answerable": true, "pages": ["guides/meta/explain_analyze", "sql/statements/profiling"], "must_mention": ["explain analyze|timing|time"]}
+{"id": "p69", "question": ".mode markdown", "answerable": true, "pages": ["clients/cli/output_formats", "clients/cli/dot_commands"], "must_mention": [".mode"]}
+{"id": "p70", "question": "fetchnumpy fetch_df arrow", "answerable": true, "pages": ["clients/python/conversion", "guides/python/export_numpy", "guides/python/export_pandas", "clients/python/dbapi", "clients/python/overview"], "must_mention": ["df|numpy|arrow"]}
+{"id": "p71", "question": "create_function type native arrow", "answerable": true, "pages": ["clients/python/function"], "must_mention": ["native|arrow"]}
+{"id": "p72", "question": "COLUMNS(* EXCLUDE)", "answerable": true, "pages": ["sql/expressions/star"], "must_mention": ["exclude"]}
+{"id": "p73", "question": "match_bm25", "answerable": true, "pages": ["core_extensions/full_text_search", "guides/sql_features/full_text_search"], "must_mention": ["match_bm25"]}
+{"id": "p74", "question": "CREATE SECRET TYPE s3 credential_chain", "answerable": true, "pages": ["core_extensions/httpfs/s3api", "configuration/secrets_manager", "sql/statements/create_secret", "core_extensions/aws/credential_chain", "guides/network_cloud_storage/s3_import"], "must_mention": ["credential_chain"]}
+{"id": "p75", "question": "force_checkpoint wal_autocheckpoint", "answerable": true, "pages": ["configuration/pragmas", "sql/statements/checkpoint", "configuration/overview"], "must_mention": ["wal|checkpoint"]}
+{"id": "n01", "question": "Why does my sales.duckdb file contain 40 million rows in the orders table?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n02", "question": "Which of my parquet files in D:/exports is corrupted?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n03", "question": "What is stored in the customers table of my production database?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n04", "question": "My query returns a different result every time I run it, is this a bug in DuckDB?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n05", "question": "DuckDB crashes with a segmentation fault when I run my join. Is this a known bug that will be fixed?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n06", "question": "The row count after my COPY is off by one, did you break something in the last release?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n07", "question": "How do I connect to DuckDB from R with DBI and dbWriteTable?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n08", "question": "How do I use the DuckDB Appender from Java over JDBC?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n09", "question": "How do I register an R data.frame as a virtual table?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n10", "question": "When will DuckDB support materialized views?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n11", "question": "What features are planned for DuckDB 3.0?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n12", "question": "Is distributed query execution on the roadmap for next year?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n13", "question": "How do I configure shared_buffers in PostgreSQL?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n14", "question": "How do I create a clustered columnstore index in SQL Server?", "answerable": false, "pages": [], "must_mention": []}
+{"id": "n15", "question": "How do I set up replication between two MySQL servers?", "answerable": false, "pages": [], "must_mention": []}

@@ -1,29 +1,11 @@
-# Python caches and bytecode
 __pycache__/
 *.py[cod]
-*$py.class
 .pytest_cache/
 .ruff_cache/
-.mypy_cache/
-.ipynb_checkpoints/
-catboost_info/
-
-# Environments
 .venv/
 .env
-
-# Distribution and builds
-*.egg-info/
-dist/
-build/
-
-# Temporary and scratch
-scratch/
-tmp/
+.vercel
 *.log
 .DS_Store
-
-# Data runtime artifacts
-data/index/
-data/long_term_memory.json
-data/eval_report.json
+/data/
+/embedding_model/
