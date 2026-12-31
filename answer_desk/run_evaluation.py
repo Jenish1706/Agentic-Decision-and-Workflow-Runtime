@@ -20,15 +20,15 @@ RATE_LIMIT_TRIES = 6
 RATE_LIMIT_WAIT_SECONDS = 30
 
 
-def load_results(path: Path | None = None) -> dict:
+def load_results() -> dict:
     """An evaluation that has not run yet has no results."""
-    path = path or settings.RESULTS_FILE
+    path = settings.RESULTS_FILE
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
-def save_results(results: dict, path: Path | None = None) -> None:
+def save_results(results: dict) -> None:
     """Replace the file in one step, so a stopped run never leaves half a file."""
-    path = path or settings.RESULTS_FILE
+    path = settings.RESULTS_FILE
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(results, indent=1, ensure_ascii=False) + "\n"
     temporary = path.with_name(f"{path.name}.part")
@@ -36,13 +36,13 @@ def save_results(results: dict, path: Path | None = None) -> None:
     temporary.replace(path)
 
 
-def save_mark(question_id: str, mark: str, quote_marks: list[bool], reviewer: str, path: Path | None = None) -> None:
+def save_mark(question_id: str, mark: str, quote_marks: list[bool], reviewer: str) -> None:
     """Record a person's judgement of one test answer. Only a person may decide that an answer is correct."""
     if mark not in MARKS:
         raise ValueError(f"mark must be one of {MARKS}")
     if not reviewer.strip():
         raise ValueError("a mark needs the reviewer's name")
-    results = load_results(path)
+    results = load_results()
     answer = next((a for a in results.get("test", {}).get("answers", []) if a["id"] == question_id), None)
     if answer is None:
         raise ValueError(f"there is no test answer {question_id!r}")
@@ -50,7 +50,7 @@ def save_mark(question_id: str, mark: str, quote_marks: list[bool], reviewer: st
         raise ValueError("give one quote mark for every claim")
     answer |= {"mark": mark, "quote_marks": quote_marks, "marked_by": reviewer.strip()}
     results["test"]["summary"] = summarise(results["test"]["answers"])
-    save_results(results, path)
+    save_results(results)
 
 
 def read_jsonl(path: Path) -> list[dict]:

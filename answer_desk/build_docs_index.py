@@ -164,7 +164,7 @@ def save_index(chunks: list[dict], links: dict, vectors: np.ndarray, folder: Pat
     np.save(folder / "vectors.npy", vectors.astype(np.float16))
 
 
-def build_index(folder: Path = settings.INDEX_DIR) -> dict[str, int]:
+def build_index() -> dict[str, int]:
     """Download, clean, split and embed the documentation. Returns counts to compare with the plan."""
     with httpx.Client(timeout=settings.DOWNLOAD_SECONDS) as client:
         pages = list_pages(client)
@@ -174,7 +174,7 @@ def build_index(folder: Path = settings.INDEX_DIR) -> dict[str, int]:
     embedder = load_embedder(download_embedding_model())
     texts = [f"{c['title']} > {c['heading']}\n{c['text']}"[: settings.EMBEDDED_CHARS] for c in chunks]
     vectors = unit_rows(np.array(list(embedder.embed(texts, batch_size=32)), dtype=np.float32))
-    save_index(chunks, links, vectors, folder)
+    save_index(chunks, links, vectors, settings.INDEX_DIR)
     return {
         "pages": len(pages),
         "chunks": len(chunks),

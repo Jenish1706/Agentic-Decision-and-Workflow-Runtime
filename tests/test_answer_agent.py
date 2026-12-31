@@ -250,6 +250,7 @@ def test_a_broken_retry_header_does_not_crash(server):
     busy = httpx.Response(429, headers={"Retry-After": "nan"})
     server[0].extend([busy, chat_reply(GOOD_STEP)])
     assert ask_model([], Step).data.action == "search"
+    assert language_model.retry_wait(httpx.Response(429, headers={"Retry-After": "600"})) == 10
 
 
 def test_addresses_are_found_in_capitals_and_with_other_schemes():
