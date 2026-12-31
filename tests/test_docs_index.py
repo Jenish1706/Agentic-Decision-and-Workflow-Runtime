@@ -67,7 +67,7 @@ def test_a_half_downloaded_model_counts_as_missing(tmp_path):
     assert not model_is_complete(tmp_path)
 
 
-def test_index_counts_match_the_plan():
+def test_index_counts_match_the_measured_ones():
     saved = chunks()
     links = json.loads((settings.INDEX_DIR / "page_links.json").read_text(encoding="utf-8"))
     vectors = np.load(settings.INDEX_DIR / "vectors.npy")

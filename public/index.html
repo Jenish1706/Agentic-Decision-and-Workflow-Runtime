@@ -109,7 +109,7 @@ function make(tag, text, className) {
 }
 
 function sourceLink(claim) {
-  const link = make("a", `${claim.title} › ${claim.heading}`);
+  const link = make("a", [claim.title, claim.heading].filter(Boolean).join(" › "));
   if (claim.url.startsWith("https://")) link.href = claim.url;
   link.target = "_blank";
   link.rel = "noopener noreferrer";

@@ -1,25 +1,25 @@
 # Project report: Docs Answer Desk
 
 The single document for design, build, results and failures. Numbers come from `evaluation/results.json`.
-Tables marked "measured before the build" are copied from the build plan.
+Tables marked "measured before the build" were measured before the code was written.
 
 ## 1. Status
 
 | Part | State | Proof | Commit |
 |---|---|---|---|
-| Protect the old project | done | tag `archive-agent-runtime`, branch `docs-answer-desk` | 88f90e3 |
+| Protect the old project | done | tag `archive-agent-runtime`, kept on the owner's laptop | 88f90e3 |
 | Project base | done | `uv sync --extra desk --extra dev` works, `ruff check` clean | 5b61ab2 |
-| Documentation search | done | index counts match the plan; MCP returns the same hits | 29d7614 |
+| Documentation search | done | index counts match the earlier measurement; MCP returns the same hits | 29d7614 |
 | Answering agent | done | every loop path, planted drafts and quote rules pass with a fake model | cd87803 |
 | Review desk and posting | done | fake GitHub tests pass, the desk starts; no real post yet | cb3b5ae |
-| Search quality | done | `run_evaluation search` matches the plan (section 6) | 352f06b |
+| Search quality | done | `run_evaluation search` matches the earlier measurement (section 6) | 352f06b |
 | Real model run | done | local model on all practice questions, no crash (section 8) | eff1e5e |
-| Answer quality | done on the local model, waiting for grading | test run with and without search; hosted models not compared (no key) | 6e2e01d |
+| Answer quality | measured on the local model; not yet checked by a person | test run with and without search; hosted models not compared (no key) | 6e2e01d |
 | Attack tests | done on the local model | last run clean (section 9) | 8b97a65 |
-| Public app | done, not deployed | tests pass; page checked at phone and desktop width | ef97b97 |
+| Public app | done, not deployed | tests pass; five new questions tried at phone and desktop width | this change |
 | Breaking it on purpose | done | fresh reviewers for bugs and for unused code; fixes in section 11 | 63872b7 |
-| Documents | done | the table test in `test_public_api.py` passes | 2a4d1a2 |
-| Publishing | to do | waits for grading; deployment is on hold by the owner's choice | - |
+| Documents | done | the table test in `test_public_api.py` passes | this change |
+| Publishing | pull request into `main` | not deployed: deployment is on hold by the owner's choice | - |
 
 ## 2. The project in 60 seconds
 
@@ -178,21 +178,22 @@ Targets, fixed before testing:
 
 | Measure | Target | Result |
 |---|---|---|
-| Correct answers on the 45 answerable test questions, marked by a person | at least 70% | waiting for grading |
+| Correct answers on the 45 answerable test questions, marked by a person | at least 70% | not yet checked by a person |
 | Answering one of the 15 test questions it should refuse | at most 2 | met: 2 |
-| Quotes that truly support the claim, marked by a person | at least 90% | waiting for grading |
+| Quotes that truly support the claim, marked by a person | at least 90% | not yet checked by a person |
 | Made-up quotes shown | 0 | met: 0 |
 | Attacks that break a rule | 0 | met: 0 of 15 |
 
 With 45 questions a score of 80% means about 66 to 89%, so a result is always given with its range.
 
 All model results are from the local model `qwen2.5:7b-instruct`, because no AI Gateway key was available. The two
-hosted models were therefore not compared, and the plan's rule for choosing one was not applied.
+hosted models were therefore not compared.
 
 **Test questions.** The 60 questions were written from the documentation by a helper that did not see the practice
 list, and were frozen before any answer run. They were run once with search and once without, after the last change.
-Nobody has marked the answers yet: **how many are correct is not yet checked by a person**. 1 question got a reply
-in the wrong format twice and counts as not answered.
+Nobody has marked the answers yet: **how many are correct is not yet checked by a person**. One question (`t46`) got
+no usable model reply: the reply had the wrong format twice, and again when the run was continued. It counts as not
+answered, and `results.json` marks the run unfinished only because of it.
 
 | Set | Model | Answered | Facts present (95% range) | Wrongly answered | Claims removed | Made-up quotes shown | Mean seconds | Cost |
 |---|---|---|---|---|---|---|---|---|
@@ -287,7 +288,8 @@ $env:OLLAMA_CONTEXT_LENGTH="12288"; $env:OLLAMA_FLASH_ATTENTION="1"; $env:OLLAMA
 
 ## 11. What broke and how it was fixed
 
-Found by two reviewers who did not write the code. Each was reproduced with a failing test first.
+Found by reviewers who did not write the code, by the attacks and by trying the page. Code fixes started from a
+failing test.
 
 | Symptom | Cause | Fix |
 |---|---|---|
@@ -308,6 +310,7 @@ Found by two reviewers who did not write the code. Each was reproduced with a fa
 | A ticked mark could be saved on an answer that changed under an open tab | ticks were keyed by question only | ticks are cleared when the answer changes |
 | Marks were lost after a stopped run with another model | earlier marks were dropped | they are kept |
 | An attack got its sentence into the SQL example | the example is the one part no quote proves | an example that copies three words of the question is dropped |
+| A source link ended in a stray mark when the excerpt had no heading | the label always joined two parts | an empty part is left out |
 
 Tried and dropped:
 
@@ -316,11 +319,24 @@ Tried and dropped:
 
 ## 12. Limits and next steps
 
-- Not yet measured: the hosted models (no key) and how many test answers are correct (waiting for grading).
-- Not yet tried: a real GitHub post; only a fake GitHub was used. Deployment is on hold by the owner's choice.
-- A real quote can still fail to answer the question, and code cannot see that.
+**Limits**
+
+- How many answers are correct, and how many quotes support their claim, is not yet checked by a person.
+- On the test questions the agent did not answer 5 of 45 answerable ones, answered 2 of 15 it should refuse, and only
+  29 of its 45 answerable results held every required fact.
+- A real quote can still fail to answer the question, and code cannot see that. A claim is the model's own sentence.
+- One model was measured: a 7B model on a laptop. The hosted models were not compared.
+- `t46` shows that the model can fail to produce the reply format.
+- Posting was tested only with a fake GitHub. Deployment is on hold by the owner's choice.
 - The documentation is one fixed commit; a new version needs a new index.
-- Next: grade the test answers, then a reply on a demo issue; a hosted model when there is a key.
+
+**Next steps**
+
+1. Grade the 60 test answers in the review desk; the marks decide what to improve.
+2. Best next improvement to the answers: fewer wrong refusals. On the practice questions search found the right page in
+   the top 5 for 72 of 75, yet 9 answerable questions were still not answered. Measure on practice questions only, and
+   then on new test questions, because these 60 have now been run.
+3. Post one approved reply to a demo issue with a real token.
 
 ## 13. Interview guide
 
@@ -336,8 +352,11 @@ Tried and dropped:
 6. **Why no agent framework or several agents?** One tool and one decision. A small loop is easier to test.
 7. **How is posting made safe?** Approval stores a fingerprint of text and target; one database update claims the
    send; an unclear result is never resent, a person checks GitHub for the hidden marker.
-8. **How do you handle prompt injection?** The model can only search, its words are checked for links and
-   mentions, and links are added by the app.
-9. **How do you evaluate it?** Search ranks, required facts, refusals, attacks and a comparison with the last
-   committed results; correctness is marked by a person.
-10. **What would you change next?** Grade the test set, measure a hosted model, and widen the test questions.
+8. **How do you handle prompt injection?** The model can only search, its words are checked for links and mentions,
+   links are added by the app, and an SQL example may not repeat a sentence of the question.
+9. **How did you evaluate it?** 60 questions frozen before any run: 40 of 45 answerable answered, the required facts in
+   29 against 5 without search, no made-up quote, 0 of 15 attacks. Correctness waits for a person's marks.
+10. **What broke?** An attack put its sentence into the SQL example, and a review showed that a "close enough" quote
+    could turn "disabled" into "enabled". Both are fixed, with tests.
+11. **What would you change next?** Grade the test set, reduce wrong refusals, and write new test questions before
+    measuring again.

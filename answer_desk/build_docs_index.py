@@ -165,7 +165,7 @@ def save_index(chunks: list[dict], links: dict, vectors: np.ndarray, folder: Pat
 
 
 def build_index() -> dict[str, int]:
-    """Download, clean, split and embed the documentation. Returns counts to compare with the plan."""
+    """Download, clean, split and embed the documentation. Returns counts that a rebuild can be checked against."""
     with httpx.Client(timeout=settings.DOWNLOAD_SECONDS) as client:
         pages = list_pages(client)
         with ThreadPoolExecutor(max_workers=8) as pool:
