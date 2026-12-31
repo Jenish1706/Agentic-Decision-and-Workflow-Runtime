@@ -45,6 +45,7 @@ CHUNKS_SEARCHED = 60
 CHUNKS_PER_PAGE = (2, 2, 2, 1, 1)  # pages 1 to 3 give two excerpts, pages 4 and 5 give one
 
 MAX_CALLS = 5
+QUOTE_MIN_CHARS = 20
 
 OLLAMA_URL = "http://127.0.0.1:11434/v1"
 OLLAMA_MODEL = "qwen2.5:7b-instruct"

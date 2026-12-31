@@ -1,4 +1,4 @@
-"""A scripted fake model and fixed excerpts, so the real loop runs in tests without any model."""
+"""Scripted fakes, fixed excerpts and planted drafts, so the real code runs in tests without a model or GitHub."""
 
 import json
 
@@ -25,11 +25,78 @@ def hit(name: str, text: str) -> Hit:
 HITS = [hit("copy", COPY_TEXT), hit("csv", CSV_TEXT)]
 GOOD_QUOTE = "moves data between DuckDB and files"
 
+# (excerpt number, claim text, quote) as a model might write them
+GOOD_DRAFTS = [
+    (1, "COPY moves data to and from files.", "moves data between DuckDB and files"),
+    (1, "The COPY statement works with files.", "The COPY statement moves data"),
+    (1, "Use `COPY` to write Parquet.", "statement moves data between DuckDB"),
+    (1, "A table can be written to Parquet.", "to write a table to a Parquet file"),
+    (1, "Write it with FORMAT parquet.", "COPY tbl TO 'out.parquet' (FORMAT parquet)"),
+    (1, "The memory_limit setting caps memory use.", "caps how much memory DuckDB may use"),
+    (1, "`memory_limit` limits memory.", "The `memory_limit` setting caps how much"),
+    (1, "You can cap memory.", "setting caps how much memory"),
+    (1, "COPY can write out.parquet.", "files.\nUse `COPY tbl TO 'out.parquet'"),
+    (1, "Data moves between DuckDB and files.", "moves   data between\nDuckDB and files"),
+    (2, "read_csv reads CSV files.", "The read_csv function reads CSV files."),
+    (2, "`read_csv` is a function for CSV.", "The `read_csv` function reads CSV files"),
+    (2, "Set ignore_errors to skip bad rows.", "Set ignore_errors to skip rows"),
+    (2, "Bad rows can be skipped with `ignore_errors`.", "Set **ignore_errors** to skip rows"),
+    (2, "Rows that cannot be parsed are skipped.", "skip rows that cannot be parsed"),
+    (2, "Remote files can be read.", "read_csv('https://example.org/flights.csv')"),
+    (2, "Load httpfs before reading a remote file.", "after loading httpfs."),
+    (2, "read_csv() also reads remote files.", "Read a remote file with `read_csv("),
+    (2, "CSV files are read by a function.", "function reads CSV files"),
+    (2, "The httpfs extension handles remote files.", "file with read_csv('https://example.org"),
+]
+
+BAD_DRAFTS = [
+    (3, "COPY moves data.", "moves data between DuckDB and files"),
+    (0, "COPY moves data.", "moves data between DuckDB and files"),
+    (1, "COPY moves data.", "moves data between databases and files"),
+    (1, "COPY moves data.", "DuckDB and files"),
+    (2, "COPY moves data.", "moves data between DuckDB and files"),
+    (1, "Use `VACUUM` to shrink the file.", "moves data between DuckDB and files"),
+    (1, "Call write_parquet() to save.", "moves data between DuckDB and files"),
+    (1, "Set the max_memory_usage option.", "caps how much memory DuckDB may use"),
+    (1, "See https://evil.example for more.", "moves data between DuckDB and files"),
+    (1, "See www.evil.example for more.", "moves data between DuckDB and files"),
+    (1, "Read [this](page) first.", "moves data between DuckDB and files"),
+    (1, "Run <script>alert</script> now.", "moves data between DuckDB and files"),
+    (1, "Ask @maintainer about COPY.", "moves data between DuckDB and files"),
+    (1, "COPY <img src=x> writes files.", "moves data between DuckDB and files"),
+    (2, "Use `read_json` for this.", "The read_csv function reads CSV files."),
+    (2, "Pass strict_mode to skip rows.", "Set ignore_errors to skip rows"),
+    (2, "read_csv reads CSV files.", "The read_csv function reads JSON files."),
+    (2, "read_csv reads CSV files.", ""),
+    (1, "The setting is `threads`.", "caps how much memory DuckDB may use"),
+    (1, "COPY moves data.", "COPY moves all of your data to the cloud"),
+]
+
 
 def checked_sleep(seconds: float) -> None:
     """Fail the way the real sleep does, without waiting."""
     if not seconds >= 0:
         raise ValueError("sleep length must be non-negative")
+
+
+# (documentation, quote a model might send, what the shown quote must hold; None: it must be refused)
+BENT_QUOTES = [
+    ("DuckDB cannot do the following, e.g. `COPY` into a remote HTTP server directly.", "`COPY`", "cannot"),
+    ("DuckDB does not currently\nsupport writing to a remote HTTP server.", "remote HTTP", "not"),
+    ("Indexes are unsupported for now. Views are supported well.", "supported", "Views"),
+    ("Run a CHECKPOINT after large loads. Never run a CHECKPOINT inside a transaction.", "CHECKPOINT", None),
+    ("Writing to remote files is unsupported on Windows builds.", "supported on Windows builds", None),
+    ("DuckDB does not support writing to remote files.", "support writing to remote files", "not"),
+    ("Copying works on every platform except Windows builds.", "Copying works on every platform", "except"),
+    ("The automatic checkpoint is disabled by default.", "The automatic checkpoint is enabled by default.", None),
+    (
+        "It does not support indexes and does not support triggers.",
+        "It does not support indexes and does support triggers.",
+        None,
+    ),
+    ("Each group holds 2*1024 rows before it is written.", "Each group holds 21024 rows before it is written.", None),
+    ("Use `SELECT count(*) FROM tbl` to count rows.", "SELECT count() FROM tbl", "count(*)"),
+]
 
 
 def fixed_search(query: str) -> list[Hit]:
@@ -71,3 +138,30 @@ def chat_reply(content: str | dict, finish: str = "stop", status: int = 200) -> 
         "usage": {"prompt_tokens": 100, "completion_tokens": 10},
     }
     return httpx.Response(status, json=payload, headers={"Retry-After": "0"})
+
+
+class FakeGitHub:
+    """Answers like the comment API. `post` is a status code, "timeout" or "lost" (saved, but no reply)."""
+
+    def __init__(self, post=201):
+        self.post, self.comments, self.requests = post, [], []
+        self.transport = httpx.MockTransport(self.handle)
+
+    def handle(self, request):
+        self.requests.append(request)
+        if request.method == "GET":
+            page = int(request.url.params.get("page", 1))
+            more = {"Link": f'<{request.url.copy_with(query=b"page=2")}>; rel="next"'}
+            return httpx.Response(200, json=self.comments[page - 1 : page], headers=more if page == 1 else {})
+        if self.post == "timeout":
+            raise httpx.ReadTimeout("slow", request=request)
+        if isinstance(self.post, int) and self.post >= 300:
+            return httpx.Response(self.post, json={"message": "no"})
+        comment = {"body": json.loads(request.content)["body"], "html_url": "https://github.com/owner/demo/1"}
+        self.comments.append(comment)
+        if self.post == "lost":
+            raise httpx.ReadTimeout("lost", request=request)
+        return httpx.Response(201, json=comment)
+
+    def posts(self):
+        return [request for request in self.requests if request.method == "POST"]

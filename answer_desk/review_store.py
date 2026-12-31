@@ -204,4 +204,4 @@ def similar_approved_replies(question_vector: np.ndarray, db: sqlite3.Connection
     )
     scored = [(float(np.frombuffer(row["vector"], np.float32) @ wanted), row["question"], row["text"]) for row in rows]
     close = sorted((item for item in scored if item[0] >= settings.SIMILAR_REPLY_SCORE), reverse=True)
-    return [{"score": s, "question": q, "text": t} for s, q, t in close[: settings.SIMILAR_REPLY_LIMIT]]
+    return [{"question": q, "text": t} for _, q, t in close[: settings.SIMILAR_REPLY_LIMIT]]

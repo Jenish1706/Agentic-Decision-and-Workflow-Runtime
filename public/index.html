@@ -32,11 +32,10 @@
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .hint, .trace, footer { color: var(--soft); font-size: .875rem; }
   #examples { display: flex; flex-wrap: wrap; gap: .5rem; }
-  section, .box { margin-top: 1.5rem; }
+  section, .box, #answer:not(:empty) { margin-top: 1.5rem; }
   .box, #answer:not(:empty) {
     padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: .75rem;
   }
-  #answer:not(:empty) { margin-top: 1.5rem; }
   .label {
     display: inline-block; margin: 0 0 .5rem; padding: .1rem .55rem; border: 1px solid var(--line);
     border-radius: 1rem; color: var(--soft); font-size: .8rem; font-weight: 600;
@@ -76,7 +75,7 @@
     <ul>
       <li>It searches a fixed copy of the documentation, and can search again if the first results are not enough.</li>
       <li>A model writes short statements, each with a quote.</li>
-      <li>Code checks that every quote is really in the documentation. Statements that fail are removed.</li>
+      <li>Code checks every quote and shows the documentation's own words. Statements that fail are removed.</li>
       <li>If nothing can be proven, it says that it cannot answer.</li>
     </ul>
   </div>

@@ -220,6 +220,15 @@ def test_a_mark_saved_during_a_run_is_not_overwritten_and_is_counted(monkeypatch
     assert run_evaluation.load_results()["test"]["answers"][0]["mark"] == "correct"
 
 
+def test_marks_survive_a_stopped_run_with_another_model(monkeypatch, tmp_path):
+    monkeypatch.setattr(run_evaluation.settings, "RESULTS_FILE", tmp_path / "results.json")
+    monkeypatch.setattr(run_evaluation.settings, "model_name", lambda: "model-a")
+    stopped = {"model": "model-b", "complete": False, "earlier_marks": {"t1": graded(**MARK)}, "answers": []}
+    run_evaluation.save_run("test", stopped)
+    run = run_evaluation.run_cases("test", [{"id": "t1"}], lambda case: graded())
+    assert run["answers"][0]["mark"] == "correct"
+
+
 def test_compare_fails_on_a_broken_attack_or_an_unfinished_run():
     old = {"practice": {"complete": True, "answers": [graded()]}}
     assert run_evaluation.worse_than(old, {"practice": {"complete": True, "answers": [graded()]}}) == []

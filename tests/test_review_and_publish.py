@@ -2,7 +2,6 @@
 
 import json
 import re
-from pathlib import Path
 
 import httpx
 import numpy as np
@@ -10,8 +9,9 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from answer_desk import answer_agent, check_answer, publish_reply, review_store, run_evaluation, search_docs, settings
+from tests.fakes import FakeGitHub
 
-DESK = str(Path(__file__).resolve().parent.parent / "answer_desk" / "review_desk.py")
+DESK = str(settings.ROOT / "answer_desk" / "review_desk.py")
 VECTOR = np.array([1.0, 0.0], dtype=np.float32)
 ANSWER = {
     "status": "answered",
@@ -20,33 +20,6 @@ ANSWER = {
     "reason": "",
     "removed": 1,
 }
-
-
-class FakeGitHub:
-    """Answers like the comment API. `post` is a status code, "timeout" or "lost" (saved, but no reply)."""
-
-    def __init__(self, post=201):
-        self.post, self.comments, self.requests = post, [], []
-        self.transport = httpx.MockTransport(self.handle)
-
-    def handle(self, request):
-        self.requests.append(request)
-        if request.method == "GET":
-            page = int(request.url.params.get("page", 1))
-            more = {"Link": f'<{request.url.copy_with(query=b"page=2")}>; rel="next"'}
-            return httpx.Response(200, json=self.comments[page - 1 : page], headers=more if page == 1 else {})
-        if self.post == "timeout":
-            raise httpx.ReadTimeout("slow", request=request)
-        if isinstance(self.post, int) and self.post >= 300:
-            return httpx.Response(self.post, json={"message": "no"})
-        comment = {"body": json.loads(request.content)["body"], "html_url": "https://github.com/owner/demo/1"}
-        self.comments.append(comment)
-        if self.post == "lost":
-            raise httpx.ReadTimeout("lost", request=request)
-        return httpx.Response(201, json=comment)
-
-    def posts(self):
-        return [request for request in self.requests if request.method == "POST"]
 
 
 @pytest.fixture(autouse=True)
@@ -283,7 +256,8 @@ def test_a_broken_token_never_reaches_the_message(monkeypatch):
 
 @pytest.mark.parametrize(
     "text",
-    ["See duckdb/duckdb#1234.", "See #5.", "See GH-7.", "See duckdb/duckdb@97f371fe68.", "<!-- hide the quote"],
+    ["See duckdb/duckdb#1234.", "See #5.", "See GH-7.", "See duckdb/duckdb@97f371fe68.", "<!-- hide the quote"]
+    + ["[here]: //evil.example/login", "Ask _@octocat_ about COPY."],
 )
 def test_the_models_words_cannot_create_github_references(text):
     assert check_answer.UNSAFE.search(text)
@@ -295,3 +269,16 @@ def test_a_deleted_issue_does_not_trap_a_draft(db):
     publish_reply.send_reply(db, draft_id, github.transport)
     gone = httpx.MockTransport(lambda request: httpx.Response(410, json={}))
     assert publish_reply.return_to_draft(db, draft_id, "Ann", gone) and status(db, draft_id) == "draft"
+
+
+def test_a_changed_answer_cannot_get_the_mark_ticked_for_the_old_one(db, offline, monkeypatch):
+    marks, answers = [], [ANSWER | {"id": "t1", "question": "A test question?"}]
+    monkeypatch.setattr(run_evaluation, "save_mark", lambda *args: marks.append(args))
+    monkeypatch.setattr(run_evaluation, "load_results", lambda: {"test": {"answers": [answers[-1]]}})
+    app = AppTest.from_file(DESK, default_timeout=30).run()
+    app.text_input(key="reviewer").input("Ann").run()
+    app.radio(key="q-t1-0").set_value("yes"), app.radio(key="mark-t1").set_value("correct")
+    app.run()
+    answers.append(answers[0] | {"sql": "DROP TABLE t;"})  # a run rewrote the answer while the tab was open
+    button(app, "Save mark").click().run()
+    assert not app.exception and marks == []

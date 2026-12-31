@@ -226,6 +226,11 @@ def grade_tab(reviewer: str) -> None:
         "Test answer", list(answers), format_func=lambda i: f"{i}: {answers[i]['question'][:100]}", key="graded"
     )
     answer = answers[chosen]
+    seen, now = st.session_state.get(f"seen-{chosen}"), run_evaluation.shown_to_reader(answer)
+    if seen not in (None, now):  # ticks set for an earlier version of this answer must not count
+        for key in [k for k in st.session_state if str(k).startswith((f"q-{chosen}-", f"mark-{chosen}"))]:
+            del st.session_state[key]
+    st.session_state[f"seen-{chosen}"] = now
     st.text(answer["question"])
     st.text(f"Marked {answer['mark']} by {answer.get('marked_by', '?')}." if "mark" in answer else "Not marked yet.")
     supported = []
@@ -236,7 +241,7 @@ def grade_tab(reviewer: str) -> None:
     show_claims(answer | {"claims": []})  # the example, the reason of a refusal and the note about removed statements
     mark = st.radio("The answer is", run_evaluation.MARKS, index=None, horizontal=True, key=f"mark-{chosen}")
     ready = bool(reviewer.strip() and mark and None not in supported)
-    if st.button("Save mark", key=f"grade-{chosen}", disabled=not ready):
+    if st.button("Save mark", key=f"grade-{chosen}", disabled=not ready) and ready:
         quote_marks = [value == "yes" for value in supported]
         run_action(lambda: run_evaluation.save_mark(chosen, mark, quote_marks, reviewer) or "Mark saved.")
 

@@ -1,13 +1,13 @@
 """The search-again loop: the code holds the limits and checks, the model only picks the next action."""
 
 from collections.abc import Callable
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from functools import partial
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from answer_desk.check_answer import check_claim, has_unknown_address
+from answer_desk.check_answer import has_unknown_address, review_claim
 from answer_desk.language_model import ModelReply, ModelUnavailable, ask_model
 from answer_desk.search_docs import Hit, search_docs
 from answer_desk.settings import MAX_CALLS
@@ -113,16 +113,16 @@ def answer_question(question: str, search: Callable, ask: Callable) -> Answer:
         if step.action == "search":
             reply = run_search(step.query, search, shown, queries, call)
         else:
-            results = [check_claim(claim, shown, question) for claim in step.claims]
-            good = [claim for claim, found in zip(step.claims, results, strict=True) if not found]
-            failed = [f"claim {n}: {text}" for n, found in enumerate(results, 1) for text in found]
+            reviewed = [review_claim(claim, shown, question) for claim in step.claims]
+            good = [claim for claim, found in reviewed if not found]
+            failed = [f"claim {n}: {text}" for n, (_, found) in enumerate(reviewed, 1) for text in found]
             if not step.claims:
                 failed = ["there are no claims"]
             problems += failed
             if good and not failed:
                 return finish("answered", good, "" if has_unknown_address(step.sql, shown) else step.sql)
             if len(good) >= len(proven):
-                proven, lost = good, len(results) - len(good)
+                proven, lost = good, len(reviewed) - len(good)
             if repaired or call == MAX_CALLS:  # after one repair, keep only proven claims
                 return give_up("cannot_answer", "no claim passed the checks")
             repaired = True
@@ -188,15 +188,14 @@ def ask_with_trace(question: str, token: str | None = None, search: Callable = s
 def claim_as_dict(claim: Claim, shown: list[Hit]) -> dict:
     """The app, never the model, adds the title, heading and link of the quoted excerpt."""
     hit = shown[claim.excerpt - 1]
-    return asdict(hit) | {"text": claim.text, "quote": claim.quote}
+    return {"text": claim.text, "quote": claim.quote, "title": hit.title, "heading": hit.heading, "url": hit.url}
 
 
 def answer_as_dict(answer: Answer) -> dict:
     """The shape shown on the page and saved in drafts and results. It leaves out the excerpt texts."""
-    claims = [claim_as_dict(claim, answer.shown) for claim in answer.claims]
     return {
         "status": answer.status,
-        "claims": [{key: c[key] for key in ("text", "quote", "title", "heading", "url")} for c in claims],
+        "claims": [claim_as_dict(claim, answer.shown) for claim in answer.claims],
         "sql": answer.sql,
         "reason": answer.reason,
         "removed": answer.removed,
