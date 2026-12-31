@@ -36,8 +36,9 @@ class Index:
 
 
 @cache
-def load_index(folder: Path = settings.INDEX_DIR) -> Index:
+def load_index() -> Index:
     """Read the index once per process."""
+    folder = settings.INDEX_DIR
     chunks = json.loads((folder / "chunks.json").read_text(encoding="utf-8"))
     links = json.loads((folder / "page_links.json").read_text(encoding="utf-8"))
     vectors = np.load(folder / "vectors.npy").astype(np.float32)

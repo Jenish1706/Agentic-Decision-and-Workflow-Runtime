@@ -26,10 +26,10 @@ class ModelReply:
 class ModelUnavailable(Exception):
     """No usable reply. `status` is the HTTP code if there was one, `reply` holds what was still spent."""
 
-    def __init__(self, message: str, status: int | None = None, reply: ModelReply | None = None):
+    def __init__(self, message: str, status: int | None = None):
         super().__init__(message)
         self.status = status
-        self.reply = reply
+        self.reply: ModelReply | None = None
 
 
 def without_limits(schema: Any) -> Any:

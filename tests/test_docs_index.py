@@ -6,7 +6,7 @@ import re
 import numpy as np
 
 from answer_desk import settings
-from answer_desk.build_docs_index import MARKDOWN_LINK, clean_page, page_name, split_page
+from answer_desk.build_docs_index import MARKDOWN_LINK, clean_page, model_is_complete, page_name, split_page
 
 PAGE = """---
 layout: docu
@@ -58,6 +58,13 @@ def test_only_the_listed_parts_are_used():
     assert page_name("docs/2.0/sql/functions/reference/x.md") is None
     assert page_name("docs/2.0/clients/java.md") is None
     assert page_name("docs/1.0/sql/statements/copy.md") is None
+
+
+def test_a_half_downloaded_model_counts_as_missing(tmp_path):
+    for name in settings.EMBEDDING_FILES[:-1]:
+        (tmp_path / name).write_text("x", encoding="utf-8")
+    (tmp_path / f"{settings.EMBEDDING_FILES[-1]}.part").write_text("x", encoding="utf-8")
+    assert not model_is_complete(tmp_path)
 
 
 def test_index_counts_match_the_plan():

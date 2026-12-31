@@ -5,7 +5,6 @@ import json
 import secrets
 import sqlite3
 import time
-from pathlib import Path
 
 import numpy as np
 
@@ -25,9 +24,9 @@ CREATE TABLE IF NOT EXISTS posts (
 SELECT_DRAFTS = "SELECT drafts.*, posts.url, posts.error FROM drafts LEFT JOIN posts ON posts.draft_id = drafts.id"
 
 
-def connect(path: Path | None = None) -> sqlite3.Connection:
+def connect() -> sqlite3.Connection:
     """Open the desk database and create its tables on first use."""
-    path = path or settings.DATABASE_FILE
+    path = settings.DATABASE_FILE
     path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path)
     db.row_factory = sqlite3.Row
@@ -195,18 +194,13 @@ def return_to_draft(db: sqlite3.Connection, draft: dict, reviewer: str) -> None:
         record(db, draft["id"], name, "returned")
 
 
-def similar_approved_replies(
-    question_vector: np.ndarray,
-    db: sqlite3.Connection,
-    index_version: str = settings.DOCS_COMMIT,
-    exclude: str = "",
-) -> list[dict]:
+def similar_approved_replies(question_vector: np.ndarray, db: sqlite3.Connection, exclude: str = "") -> list[dict]:
     """Earlier approved replies to similar questions, for the person only and never for the model."""
     wanted = np.asarray(question_vector, dtype=np.float32)
     rows = db.execute(
         "SELECT question, text, vector FROM drafts WHERE status IN ('approved', 'sending', 'sent', 'unknown')"
         " AND index_version = ? AND id != ?",
-        (index_version, exclude),
+        (settings.DOCS_COMMIT, exclude),
     )
     scored = [(float(np.frombuffer(row["vector"], np.float32) @ wanted), row["question"], row["text"]) for row in rows]
     close = sorted((item for item in scored if item[0] >= settings.SIMILAR_REPLY_SCORE), reverse=True)

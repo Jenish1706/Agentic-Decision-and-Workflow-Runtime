@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
+from functools import partial
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -151,35 +152,32 @@ def new_trace() -> dict:
     return {"calls": 0, "input_tokens": 0, "output_tokens": 0, "seconds": 0.0, "cost_usd": 0.0}
 
 
+def counted_ask(trace: dict, messages: list[dict], schema: type[BaseModel], token: str | None = None) -> BaseModel:
+    """Ask the model and add what it cost to the trace, also when it fails."""
+    try:
+        reply = ask_model(messages, schema, token)
+    except ModelUnavailable as error:
+        add_to_trace(trace, error.reply)
+        trace["error_status"] = error.status
+        raise
+    add_to_trace(trace, reply)
+    return reply.data
+
+
 def ask_plain(question: str) -> tuple[str, dict]:
     """The same model with no documentation and no checks. An empty text means there was no reply."""
     trace = new_trace()
     messages = [{"role": "system", "content": PLAIN_PROMPT}, {"role": "user", "content": question}]
     try:
-        reply = ask_model(messages, PlainAnswer)
-    except ModelUnavailable as error:
-        add_to_trace(trace, error.reply)
-        trace["error_status"] = error.status
+        return counted_ask(trace, messages, PlainAnswer).answer, trace
+    except ModelUnavailable:
         return "", trace
-    add_to_trace(trace, reply)
-    return reply.data.answer, trace
 
 
 def ask_with_trace(question: str, token: str | None = None, search: Callable = search_docs) -> Answer:
     """Run one question with the real model and record its cost."""
     trace = new_trace()
-
-    def ask(messages: list[dict]) -> Step:
-        try:
-            reply = ask_model(messages, Step, token)
-        except ModelUnavailable as error:
-            add_to_trace(trace, error.reply)
-            trace["error_status"] = error.status
-            raise
-        add_to_trace(trace, reply)
-        return reply.data
-
-    answer = answer_question(question, search, ask)
+    answer = answer_question(question, search, partial(counted_ask, trace, schema=Step, token=token))
     answer.trace = trace
     return answer
 
