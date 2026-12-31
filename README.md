@@ -6,7 +6,7 @@ approves the exact text. Not connected to the DuckDB project. DuckDB is a tradem
 
 ![The public page with one answer, its quote and its source link](public/screenshot.png)
 
-**Live link:** not deployed yet.
+There is no live site: deployment is on hold. The project runs on your own machine.
 
 ## Five commands
 
