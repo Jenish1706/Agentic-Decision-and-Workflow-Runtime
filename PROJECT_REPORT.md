@@ -18,7 +18,7 @@ Tables marked "measured before the build" are copied from the build plan.
 | Attack tests | done on the local model | last run clean (section 9) | 8b97a65 |
 | Public app | done, not deployed | tests pass; page checked at phone and desktop width | ef97b97 |
 | Breaking it on purpose | done | fresh reviewers for bugs and for unused code; fixes in section 11 | 63872b7 |
-| Documents | done | the table test in `test_public_api.py` passes | a6f5f8d |
+| Documents | done | the table test in `test_public_api.py` passes | 2a4d1a2 |
 | Publishing | to do | waits for grading; deployment is on hold by the owner's choice | - |
 
 ## 2. The project in 60 seconds
