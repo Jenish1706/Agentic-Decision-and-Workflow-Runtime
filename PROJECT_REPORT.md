@@ -16,9 +16,9 @@ Tables marked "measured before the build" were measured before the code was writ
 | Real model run | done | local model on all practice questions, no crash (section 8) | eff1e5e |
 | Answer quality | measured on the local model; not yet checked by a person | test run with and without search; hosted models not compared (no key) | 6e2e01d |
 | Attack tests | done on the local model | last run clean (section 9) | 8b97a65 |
-| Public app | done, not deployed | tests pass; five new questions tried at phone and desktop width | this change |
+| Public app | done, not deployed | tests pass; five new questions tried at phone and desktop width | 9561947 |
 | Breaking it on purpose | done | fresh reviewers for bugs and for unused code; fixes in section 11 | 63872b7 |
-| Documents | done | the table test in `test_public_api.py` passes | this change |
+| Documents | done | the table test in `test_public_api.py` passes | 9561947 |
 | Publishing | pull request into `main` | not deployed: deployment is on hold by the owner's choice | - |
 
 ## 2. The project in 60 seconds
