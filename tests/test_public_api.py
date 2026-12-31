@@ -259,15 +259,24 @@ def likely_range(hits: int, total: int) -> str:
     return f"{round(100 * (middle - half))} to {round(100 * (middle + half))}%"
 
 
+RUNS = {
+    "practice_before": "practice, before this round",
+    "practice_after_bug_fixes": "practice, after the bug fixes",
+    "practice": "practice, final",
+    "test": "test",
+    "test_no_search": "test without search",
+}
+
+
 def result_rows(results: dict) -> list[str]:
     """The table rows that the documents must show for these results."""
     search = results["search"]
     rows = [f"| {search['questions']} | {search['first']} | {search['top3']} | {search['top5']} |"]
-    for name in ("practice", "test", "test_no_search"):
+    for name, label in RUNS.items():
         if "summary" in (run := results.get(name, {})):
             s = run["summary"]
             present = f"{s['facts_present']} of {s['answerable']} ({likely_range(s['facts_present'], s['answerable'])})"
-            cells = [name, run["model"], f"{s['answered']} of {s['answerable']}", present]
+            cells = [label, run["model"], f"{s['answered']} of {s['answerable']}", present]
             cells += [f"{s['wrongly_answered']} of {s['must_refuse']}", s["claims_removed"], s["bad_claims_shown"]]
             cells += [s["mean_seconds"], f"${run['cost_usd']:.4f}"]
             rows.append("| " + " | ".join(map(str, cells)) + " |")

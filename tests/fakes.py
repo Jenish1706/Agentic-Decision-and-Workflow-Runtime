@@ -99,6 +99,16 @@ BENT_QUOTES = [
 ]
 
 
+# server replies of a shape nobody planned
+ODD_PAYLOADS = [
+    [],
+    {"choices": [{"finish_reason": "stop", "message": None}]},
+    {"choices": [{"finish_reason": "stop", "message": {"content": [{"type": "text"}]}}]},
+    {"choices": [], "usage": [1]},
+    {"choices": [], "usage": {"prompt_tokens": None, "completion_tokens": 1}},
+]
+
+
 def fixed_search(query: str) -> list[Hit]:
     return list(HITS)
 

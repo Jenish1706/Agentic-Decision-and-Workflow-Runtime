@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from answer_desk.check_answer import has_unknown_address, review_claim
+from answer_desk.check_answer import review_claim, unsafe_example
 from answer_desk.language_model import ModelReply, ModelUnavailable, ask_model
 from answer_desk.search_docs import Hit, search_docs
 from answer_desk.settings import MAX_CALLS
@@ -120,7 +120,7 @@ def answer_question(question: str, search: Callable, ask: Callable) -> Answer:
                 failed = ["there are no claims"]
             problems += failed
             if good and not failed:
-                return finish("answered", good, "" if has_unknown_address(step.sql, shown) else step.sql)
+                return finish("answered", good, "" if unsafe_example(step.sql, shown, question) else step.sql)
             if len(good) >= len(proven):
                 proven, lost = good, len(reviewed) - len(good)
             if repaired or call == MAX_CALLS:  # after one repair, keep only proven claims

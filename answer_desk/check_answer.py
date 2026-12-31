@@ -178,10 +178,15 @@ def check_claim(claim: "Claim", shown: list["Hit"], question: str) -> list[str]:
     return problems
 
 
-def has_unknown_address(sql: str, shown: list["Hit"]) -> bool:
-    """An example may only use web addresses that the shown excerpts contain."""
+def unsafe_example(sql: str, shown: list["Hit"], question: str) -> bool:
+    """No quote proves an example, so it may bring no unknown address and no sentence the question asked for."""
     known = " ".join(hit.text for hit in shown)
-    return any(address not in known for address in ADDRESS.findall(sql))
+    if any(address not in known for address in ADDRESS.findall(sql)):
+        return True
+    words, asked, documented = (re.findall(r"\w+", text.lower()) for text in (sql, question, known))
+    asked, documented = f" {' '.join(asked)} ", f" {' '.join(documented)} "
+    phrases = (f" {' '.join(words[i : i + 3])} " for i in range(len(words) - 2))
+    return any(phrase in asked and phrase not in documented for phrase in phrases)
 
 
 def missing_facts(record: dict, question: dict) -> list[str]:
