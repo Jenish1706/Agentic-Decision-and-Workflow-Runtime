@@ -12,6 +12,14 @@ from tests.fakes import HITS, FakeModel, answer, chat_reply, checked_sleep, clai
 
 QUESTION = "How do I write a table to Parquet?"
 BAD = claim(quote="this sentence is nowhere in the documentation")
+GOOD_STEP = step("search", query="copy to parquet").model_dump()
+ODD_PAYLOADS = [
+    [],
+    {"choices": [{"finish_reason": "stop", "message": None}]},
+    {"choices": [{"finish_reason": "stop", "message": {"content": [{"type": "text"}]}}]},
+    {"choices": [], "usage": [1]},
+    {"choices": [], "usage": {"prompt_tokens": None, "completion_tokens": 1}},
+]
 
 
 def run(*script, search=fixed_search):
@@ -64,6 +72,12 @@ def test_bad_claim_is_removed_after_the_repair_together_with_the_example():
 def test_failing_twice_gives_no_answer():
     result, model = run(answer(BAD), answer(BAD))
     assert result.status == "cannot_answer" and not result.claims and len(model.seen) == 2
+
+
+@pytest.mark.parametrize("second", [answer(BAD), step("cannot_answer"), ModelUnavailable("timeout")])
+def test_proven_claims_survive_a_second_answer_that_fails(second):
+    result, _ = run(answer(claim(), BAD, sql="SELECT 1;"), second)
+    assert (result.status, result.claims, result.removed, result.sql) == ("answered", [claim()], 1, "")
 
 
 def test_a_refusal_never_shows_the_models_own_words():
@@ -199,9 +213,6 @@ def server(monkeypatch):
     return queue, posted
 
 
-GOOD_STEP = step("search", query="copy to parquet").model_dump()
-
-
 def test_wrong_shape_is_sent_back_once_and_both_calls_are_counted(server):
     queue, posted = server
     queue += [chat_reply({"action": "dance"}), chat_reply(GOOD_STEP)]
@@ -227,15 +238,6 @@ def test_unusable_replies_raise(server, replies):
     with pytest.raises(ModelUnavailable):
         ask_model([], Step)
     assert not server[0]
-
-
-ODD_PAYLOADS = [
-    [],
-    {"choices": [{"finish_reason": "stop", "message": None}]},
-    {"choices": [{"finish_reason": "stop", "message": {"content": [{"type": "text"}]}}]},
-    {"choices": [], "usage": [1]},
-    {"choices": [], "usage": {"prompt_tokens": None, "completion_tokens": 1}},
-]
 
 
 @pytest.mark.parametrize("payload", ODD_PAYLOADS)

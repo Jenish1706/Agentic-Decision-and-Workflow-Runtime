@@ -266,6 +266,7 @@ def test_desk_shows_history_and_saves_a_mark(db, offline, monkeypatch):
     publish_reply.send_reply(db, approved(db), FakeGitHub().transport)
     app = AppTest.from_file(DESK, default_timeout=30).run()
     assert not app.exception and button(app, "Check GitHub") and button(app, "Save mark").disabled
+    assert "SELECT 1;" in [code.value for code in app.code] and app.warning  # the grader sees the whole answer
     app.text_input(key="reviewer").input("Ann").run()
     app.radio(key="q-t1-0").set_value("no").run()
     app.radio(key="mark-t1").set_value("partly").run()

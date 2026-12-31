@@ -228,13 +228,12 @@ def grade_tab(reviewer: str) -> None:
     answer = answers[chosen]
     st.text(answer["question"])
     st.text(f"Marked {answer['mark']} by {answer.get('marked_by', '?')}." if "mark" in answer else "Not marked yet.")
-    if answer["status"] != "answered":
-        st.text(f"The agent did not answer: {answer['reason']}")
     supported = []
     for number, claim in enumerate(answer["claims"]):
         show_claims({"status": "answered", "claims": [claim]})
         label = f"Does quote {number + 1} support its claim?"
         supported.append(st.radio(label, ("yes", "no"), index=None, horizontal=True, key=f"q-{chosen}-{number}"))
+    show_claims(answer | {"claims": []})  # the example, the reason of a refusal and the note about removed statements
     mark = st.radio("The answer is", run_evaluation.MARKS, index=None, horizontal=True, key=f"mark-{chosen}")
     ready = bool(reviewer.strip() and mark and None not in supported)
     if st.button("Save mark", key=f"grade-{chosen}", disabled=not ready):
