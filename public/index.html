@@ -143,7 +143,7 @@ function showAnswer(data, label) {
     if (data.sql) box.append(make("p", "Example, not run"), make("pre", data.sql));
   } else if (data.status === "cannot_answer") {
     box.append(make("p", "I can't answer that from the documentation."));
-    box.append(make("p", `Explanation (not checked): ${data.reason}`, "hint"));
+    box.append(make("p", data.reason, "hint"));
   } else {
     box.append(make("p", data.reason));
   }

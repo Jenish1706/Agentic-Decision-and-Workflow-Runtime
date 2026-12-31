@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from answer_desk.check_answer import UNSAFE, check_claim, has_unknown_address
+from answer_desk.check_answer import check_claim, has_unknown_address
 from answer_desk.language_model import ModelReply, ModelUnavailable, ask_model
 from answer_desk.search_docs import Hit, search_docs
 from answer_desk.settings import MAX_CALLS
@@ -105,9 +105,8 @@ def answer_question(question: str, search: Callable, ask: Callable) -> Answer:
         except ModelUnavailable as error:
             return finish("model_unavailable", reason=str(error))
         messages.append({"role": "assistant", "content": step.model_dump_json()})
-        if step.action == "cannot_answer":
-            safe = step.reason.strip() and not UNSAFE.search(step.reason)
-            return finish("cannot_answer", reason=step.reason if safe else NOT_COVERED)
+        if step.action == "cannot_answer":  # the model's own words are unproven, so they are never shown
+            return finish("cannot_answer", reason=NOT_COVERED)
         if step.action == "search":
             reply = run_search(step.query, search, shown, queries, call)
         else:
