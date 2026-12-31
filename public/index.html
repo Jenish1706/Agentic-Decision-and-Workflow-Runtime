@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs Answer Desk</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light dark;
+    --back: #f7f7f5; --card: #fff; --text: #1c1c1a; --soft: #5c5c57; --line: #d9d9d3; --accent: #1d5fa8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --back: #161615; --card: #20201e; --text: #ececE8; --soft: #a7a7a0; --line: #3a3a36; --accent: #8abdf2; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--back); color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-wrap: anywhere;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; }
+  h1 { margin: 0; font-size: 1.6rem; }
+  h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+  p { margin: .4rem 0; }
+  a { color: var(--accent); }
+  label { display: block; margin-top: 1.25rem; font-weight: 600; }
+  textarea, button { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: .5rem; }
+  textarea { width: 100%; margin: .35rem 0 .5rem; padding: .65rem .75rem; background: var(--card); resize: vertical; }
+  button { padding: .5rem .9rem; background: var(--card); cursor: pointer; text-align: left; }
+  button[type="submit"] { background: var(--accent); border-color: var(--accent); color: var(--back); font-weight: 600; }
+  button:disabled { opacity: .6; cursor: wait; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .hint, .trace, footer { color: var(--soft); font-size: .875rem; }
+  #examples { display: flex; flex-wrap: wrap; gap: .5rem; }
+  section, .box, #answer:not(:empty) { margin-top: 1.5rem; }
+  .box, #answer:not(:empty) {
+    padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: .75rem;
+  }
+  .label {
+    display: inline-block; margin: 0 0 .5rem; padding: .1rem .55rem; border: 1px solid var(--line);
+    border-radius: 1rem; color: var(--soft); font-size: .8rem; font-weight: 600;
+  }
+  ol, ul { margin: .5rem 0; padding-left: 1.25rem; }
+  li { margin-bottom: .75rem; }
+  blockquote {
+    margin: .4rem 0; padding: .15rem 0 .15rem .75rem; border-left: 3px solid var(--line); color: var(--soft);
+    white-space: pre-wrap;
+  }
+  pre {
+    margin: .5rem 0; padding: .75rem; background: var(--back); border-radius: .5rem;
+    white-space: pre-wrap; font-size: .875rem;
+  }
+  footer { margin-top: 1.75rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Docs Answer Desk</h1>
+  <p>Answers questions for DuckDB 2.0 from its official documentation, with an exact quote for every statement.</p>
+
+  <form id="form">
+    <label for="question">Your question</label>
+    <textarea id="question" rows="3" required minlength="5" maxlength="1000"
+      placeholder="How do I read a CSV file?" aria-describedby="hint"></textarea>
+    <button type="submit" id="send">Ask</button>
+    <span class="hint" id="hint">Ctrl or ⌘ + Enter also sends. Do not paste secrets.</span>
+  </form>
+
+  <section id="examples-box" aria-labelledby="examples-title" hidden>
+    <h2 id="examples-title">Saved examples</h2>
+    <div id="examples"></div>
+  </section>
+
+  <div id="answer" aria-live="polite"></div>
+
+  <div class="box">
+    <h2>How it works</h2>
+    <ul>
+      <li>It searches a fixed copy of the documentation, and can search again if the first results are not enough.</li>
+      <li>A model writes short statements, each with a quote.</li>
+      <li>Code checks every quote and shows the documentation's own words. Statements that fail are removed.</li>
+      <li>If nothing can be proven, it says that it cannot answer.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h2>Limits</h2>
+    <ul>
+      <li>It covers SQL, the Python client, the command line, settings and extensions. Not other clients.</li>
+      <li>A real quote does not prove that the statement is right. Open the link and check.</li>
+      <li>No person has reviewed the answers shown here.</li>
+      <li>This app does not store or log the text of your question.</li>
+    </ul>
+  </div>
+
+  <footer>Not connected to the DuckDB project. DuckDB is a trademark of the DuckDB Foundation.</footer>
+</main>
+
+<script>
+"use strict";
+const byId = (id) => document.getElementById(id);
+const box = byId("answer");
+
+// All text goes in through textContent, so model output and documentation can never become markup.
+function make(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function sourceLink(claim) {
+  const link = make("a", [claim.title, claim.heading].filter(Boolean).join(" › "));
+  if (claim.url.startsWith("https://")) link.href = claim.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function claimList(claims) {
+  const list = make("ol");
+  for (const claim of claims) {
+    const item = make("li");
+    item.append(make("p", claim.text), make("blockquote", claim.quote), sourceLink(claim));
+    list.append(item);
+  }
+  return list;
+}
+
+function traceLine(trace) {
+  const searches = `${trace.searches} ${trace.searches === 1 ? "search" : "searches"}`;
+  const cost = trace.cost_usd || 0;
+  let price = "$0";
+  if (cost > 0) price = cost < 0.001 ? "under $0.001" : `$${cost.toFixed(3)}`;
+  return `${searches}, ${(trace.seconds || 0).toFixed(1)} s, ${price}`;
+}
+
+function showMessage(text) {
+  box.replaceChildren(make("p", text));
+}
+
+function showAnswer(data, label) {
+  box.replaceChildren(make("p", label, "label"));
+  if (data.status === "answered") {
+    box.append(claimList(data.claims));
+    if (data.sql) box.append(make("p", "Example, not run"), make("pre", data.sql));
+  } else if (data.status === "cannot_answer") {
+    box.append(make("p", "I can't answer that from the documentation."));
+    box.append(make("p", data.reason, "hint"));
+  } else {
+    box.append(make("p", data.reason));
+  }
+  if (data.removed) {
+    const note = "Some statements were removed because their quotes did not match, so this answer may be incomplete.";
+    box.append(make("p", note, "hint"));
+  }
+  if (data.trace) box.append(make("p", traceLine(data.trace), "trace"));
+}
+
+async function ask(question) {
+  const response = await fetch("/api/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (response.ok && data.status) return showAnswer(data, "Unreviewed draft");
+  const limited = response.status === 429 ? "Too many questions. Try again in a few minutes." : "";
+  showMessage(data.error || limited || "The request failed. The saved examples still work.");
+}
+
+function setBusy(busy) {
+  for (const button of document.querySelectorAll("button")) button.disabled = busy;
+  if (busy) showMessage("Searching the documentation…");
+}
+
+byId("form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (byId("send").disabled) return;
+  setBusy(true);
+  try {
+    await ask(byId("question").value.trim());
+  } catch (error) {
+    console.warn(error);
+    showMessage("Could not get an answer from the server. Check your connection and try again.");
+  } finally {
+    setBusy(false);
+  }
+});
+
+byId("question").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+    event.preventDefault();
+    byId("form").requestSubmit();
+  }
+});
+
+async function loadExamples() {
+  const response = await fetch("/api/examples");
+  const examples = response.ok ? await response.json() : [];
+  for (const example of examples) {
+    const button = make("button", example.question);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      byId("question").value = example.question;
+      showAnswer(example, "Unreviewed draft · saved example");
+    });
+    byId("examples").append(button);
+  }
+  byId("examples-box").hidden = examples.length === 0;
+}
+
+loadExamples().catch((error) => console.warn(error));
+</script>
+</body>
+</html>

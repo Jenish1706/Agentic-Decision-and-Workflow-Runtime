@@ -1,0 +1,1879 @@
+{
+"clients/cli/agent_mode": [
+"clients/cli/arguments",
+"clients/cli/dot_commands",
+"clients/cli/output_formats",
+"clients/cli/overview",
+"sql/statements/summarize"
+],
+"clients/cli/arguments": [
+"clients/cli/agent_mode",
+"clients/cli/dot_commands",
+"clients/cli/friendly_cli",
+"clients/cli/output_formats",
+"clients/cli/safe_mode",
+"configuration/secrets_manager",
+"core_extensions/ui",
+"operations_manual/securing_duckdb/securing_extensions"
+],
+"clients/cli/autocomplete": [
+"core_extensions/autocomplete"
+],
+"clients/cli/dot_commands": [
+"clients/cli/agent_mode",
+"clients/cli/arguments",
+"clients/cli/editing",
+"clients/cli/friendly_cli",
+"clients/cli/output_formats",
+"clients/cli/safe_mode",
+"clients/cli/syntax_highlighting",
+"sql/functions/pattern_matching",
+"sql/meta/duckdb_table_functions",
+"sql/meta/information_schema",
+"sql/statements/copy"
+],
+"clients/cli/friendly_cli": [
+"clients/cli/arguments",
+"sql/dialect/friendly_sql",
+"sql/statements/connect"
+],
+"clients/cli/output_formats": [
+"clients/cli/dot_commands"
+],
+"clients/cli/overview": [
+"clients/cli/arguments",
+"clients/cli/autocomplete",
+"clients/cli/dot_commands",
+"clients/cli/editing",
+"clients/cli/output_formats",
+"clients/cli/syntax_highlighting",
+"configuration/overview",
+"connect/concurrency",
+"connect/overview",
+"operations_manual/footprint_of_duckdb/files_created_by_duckdb",
+"sql/dialect/postgresql_compatibility",
+"sql/introduction",
+"sql/query_syntax/prepared_statements",
+"sql/statements/attach",
+"sql/statements/connect"
+],
+"clients/cli/safe_mode": [
+"clients/cli/arguments",
+"clients/cli/dot_commands",
+"clients/cli/overview",
+"configuration/overview",
+"operations_manual/securing_duckdb/overview"
+],
+"clients/cli/syntax_highlighting": [
+"clients/cli/dot_commands",
+"clients/cli/friendly_cli"
+],
+"clients/python/appender": [
+"clients/python/data_ingestion",
+"clients/python/dbapi",
+"clients/python/types",
+"configuration/overview",
+"data/appender",
+"sql/statements/insert",
+"sql/statements/merge_into"
+],
+"clients/python/conversion": [
+"clients/python/dbapi",
+"clients/python/expression",
+"clients/python/function",
+"clients/python/relational_api",
+"clients/python/types",
+"guides/overview",
+"sql/data_types/map",
+"sql/data_types/overview"
+],
+"clients/python/data_ingestion": [
+"clients/python/appender",
+"clients/python/relational_api",
+"core_extensions/httpfs/overview",
+"data/csv/overview",
+"data/parquet/overview",
+"guides/overview"
+],
+"clients/python/dbapi": [
+"clients/python/appender",
+"clients/python/conversion",
+"clients/python/data_ingestion",
+"clients/python/overview",
+"clients/python/relational_api",
+"configuration/overview",
+"sql/query_syntax/prepared_statements",
+"sql/statements/transactions"
+],
+"clients/python/expression": [
+"clients/python/conversion",
+"clients/python/relational_api",
+"sql/data_types/list",
+"sql/expressions/case",
+"sql/expressions/collations",
+"sql/expressions/in",
+"sql/expressions/overview",
+"sql/functions/lambda",
+"sql/functions/pattern_matching"
+],
+"clients/python/function": [
+"sql/functions/overview"
+],
+"clients/python/known_issues": [
+"data/io",
+"guides/meta/explain",
+"guides/python/ibis",
+"guides/python/jupyter"
+],
+"clients/python/migration": [
+"clients/python/conversion",
+"clients/python/dbapi",
+"clients/python/expression",
+"clients/python/overview",
+"clients/python/relational_api",
+"operations_manual/migration"
+],
+"clients/python/overview": [
+"clients/python/conversion",
+"clients/python/data_ingestion",
+"clients/python/function",
+"clients/python/migration",
+"clients/python/relational_api",
+"configuration/overview",
+"data/io",
+"operations_manual/securing_duckdb/securing_extensions",
+"sql/statements/copy",
+"sql/statements/insert",
+"sql/statements/update"
+],
+"clients/python/relational_api": [
+"data/csv/overview",
+"data/csv/reading_faulty_csv_files",
+"data/json/loading_json",
+"data/parquet/overview",
+"data/partitioning/hive_partitioning",
+"data/partitioning/partitioned_writes",
+"guides/meta/explain_analyze",
+"sql/functions/dateformat",
+"sql/query_syntax/from",
+"sql/query_syntax/samples",
+"sql/statements/copy",
+"sql/statements/pivot",
+"sql/statements/unpivot"
+],
+"clients/python/spark_api": [
+"clients/python/relational_api"
+],
+"clients/python/types": [
+"clients/python/conversion",
+"sql/data_types/overview",
+"sql/statements/create_type"
+],
+"configuration/overview": [
+"configuration/pragmas",
+"data/io",
+"operations_manual/logging/overview",
+"sql/functions/utility",
+"sql/meta/duckdb_table_functions",
+"sql/statements/create_secret",
+"sql/statements/set"
+],
+"configuration/pragmas": [
+"configuration/overview",
+"core_extensions/full_text_search",
+"guides/meta/describe",
+"sql/expressions/try",
+"sql/functions/aggregates",
+"sql/meta/duckdb_table_functions",
+"sql/statements/attach",
+"sql/statements/checkpoint",
+"sql/statements/profiling",
+"sql/statements/set"
+],
+"configuration/secrets_manager": [
+"core_extensions/aws/overview",
+"core_extensions/azure",
+"core_extensions/httpfs/https",
+"core_extensions/httpfs/hugging_face",
+"core_extensions/httpfs/s3api",
+"core_extensions/iceberg/catalogs",
+"core_extensions/mysql",
+"core_extensions/postgres/overview",
+"core_extensions/quack",
+"sql/meta/duckdb_table_functions",
+"sql/statements/create_secret"
+],
+"connect/concurrency": [
+"configuration/overview"
+],
+"connect/overview": [
+"operations_manual/migration",
+"sql/statements/connect"
+],
+"core_extensions/autocomplete": [
+"clients/cli/autocomplete",
+"clients/cli/overview"
+],
+"core_extensions/aws/credential_chain": [
+"configuration/overview",
+"core_extensions/aws/secret_type",
+"core_extensions/aws/settings",
+"core_extensions/httpfs/s3api",
+"core_extensions/iceberg/overview"
+],
+"core_extensions/aws/interact_with_aws_sdk": [
+"core_extensions/aws/secret_type",
+"core_extensions/aws/settings",
+"sql/statements/update_extensions"
+],
+"core_extensions/aws/legacy": [
+"configuration/secrets_manager",
+"core_extensions/aws/credential_chain",
+"core_extensions/aws/secret_type",
+"core_extensions/httpfs/s3api_legacy_authentication"
+],
+"core_extensions/aws/overview": [
+"configuration/secrets_manager",
+"core_extensions/aws/credential_chain",
+"core_extensions/aws/interact_with_aws_sdk",
+"core_extensions/aws/legacy",
+"core_extensions/aws/secret_type",
+"core_extensions/aws/settings",
+"core_extensions/glue",
+"core_extensions/httpfs/authentication",
+"core_extensions/httpfs/overview",
+"core_extensions/httpfs/s3api",
+"core_extensions/iceberg/overview",
+"core_extensions/postgres/overview",
+"guides/network_cloud_storage/aws_getting_started"
+],
+"core_extensions/aws/secret_type": [
+"configuration/overview",
+"configuration/secrets_manager",
+"core_extensions/aws/credential_chain",
+"core_extensions/aws/interact_with_aws_sdk",
+"core_extensions/aws/settings",
+"core_extensions/glue",
+"core_extensions/httpfs/authentication",
+"core_extensions/httpfs/s3api",
+"core_extensions/postgres/overview",
+"core_extensions/postgres/secrets",
+"guides/database_integration/rds_iam"
+],
+"core_extensions/aws/settings": [
+"configuration/overview",
+"core_extensions/aws/interact_with_aws_sdk",
+"core_extensions/aws/secret_type",
+"core_extensions/httpfs/overview"
+],
+"core_extensions/azure": [
+"configuration/overview",
+"configuration/secrets_manager",
+"core_extensions/httpfs/s3api",
+"operations_manual/logging/overview",
+"sql/functions/pattern_matching",
+"sql/statements/copy"
+],
+"core_extensions/delta": [
+"configuration/overview",
+"configuration/secrets_manager",
+"core_extensions/azure",
+"core_extensions/httpfs/s3api",
+"core_extensions/unity_catalog",
+"operations_manual/logging/overview",
+"sql/data_types/variant",
+"sql/statements/checkpoint",
+"sql/statements/merge_into"
+],
+"core_extensions/ducklake": [
+"sql/statements/attach"
+],
+"core_extensions/glue": [
+"configuration/overview",
+"configuration/secrets_manager",
+"core_extensions/avro",
+"core_extensions/aws/credential_chain",
+"core_extensions/iceberg/catalogs",
+"data/csv/overview",
+"data/json/overview",
+"data/parquet/overview",
+"guides/meta/explain",
+"operations_manual/logging/overview",
+"sql/data_types/variant",
+"sql/functions/dateformat",
+"sql/meta/duckdb_table_functions",
+"sql/statements/attach"
+],
+"core_extensions/httpfs/authentication": [
+"core_extensions/aws/credential_chain",
+"core_extensions/aws/legacy",
+"core_extensions/aws/overview",
+"core_extensions/aws/secret_type",
+"core_extensions/httpfs/overview",
+"core_extensions/httpfs/s3api",
+"core_extensions/httpfs/s3api_legacy_authentication",
+"sql/statements/create_secret"
+],
+"core_extensions/httpfs/https": [
+"configuration/overview",
+"configuration/pragmas",
+"configuration/secrets_manager",
+"data/parquet/overview"
+],
+"core_extensions/httpfs/hugging_face": [
+"configuration/secrets_manager",
+"data/multiple_files/overview",
+"sql/statements/create_secret",
+"sql/statements/create_table"
+],
+"core_extensions/httpfs/overview": [
+"core_extensions/httpfs/https",
+"core_extensions/httpfs/s3api",
+"sql/functions/pattern_matching"
+],
+"core_extensions/httpfs/s3api": [
+"configuration/overview",
+"core_extensions/aws/credential_chain",
+"core_extensions/aws/overview",
+"core_extensions/httpfs/authentication",
+"core_extensions/httpfs/https",
+"core_extensions/httpfs/s3api_legacy_authentication",
+"data/parquet/overview",
+"data/partitioning/hive_partitioning",
+"sql/functions/pattern_matching",
+"sql/statements/create_secret"
+],
+"core_extensions/httpfs/s3api_legacy_authentication": [
+"configuration/secrets_manager",
+"core_extensions/aws/overview",
+"core_extensions/httpfs/s3api",
+"sql/statements/create_secret"
+],
+"core_extensions/iceberg/catalogs": [
+"configuration/secrets_manager",
+"core_extensions/aws/credential_chain",
+"core_extensions/aws/overview",
+"core_extensions/iceberg/iceberg_options",
+"core_extensions/iceberg/overview",
+"core_extensions/iceberg/writing_to_iceberg",
+"sql/statements/attach"
+],
+"core_extensions/iceberg/iceberg_functions": [
+"core_extensions/ducklake",
+"core_extensions/iceberg/catalogs",
+"core_extensions/iceberg/iceberg_options",
+"core_extensions/iceberg/settings",
+"core_extensions/iceberg/writing_to_iceberg"
+],
+"core_extensions/iceberg/iceberg_options": [
+"core_extensions/iceberg/catalogs",
+"core_extensions/iceberg/iceberg_functions",
+"core_extensions/iceberg/settings"
+],
+"core_extensions/iceberg/overview": [
+"configuration/secrets_manager",
+"core_extensions/azure",
+"core_extensions/ducklake",
+"core_extensions/httpfs/overview",
+"core_extensions/iceberg/catalogs",
+"core_extensions/iceberg/iceberg_functions",
+"core_extensions/iceberg/iceberg_options",
+"core_extensions/iceberg/troubleshooting",
+"core_extensions/iceberg/writing_to_iceberg",
+"sql/statements/update_extensions"
+],
+"core_extensions/iceberg/settings": [
+"configuration/overview",
+"core_extensions/iceberg/iceberg_functions",
+"core_extensions/iceberg/iceberg_options",
+"operations_manual/logging/overview"
+],
+"core_extensions/iceberg/writing_to_iceberg": [
+"core_extensions/iceberg/catalogs",
+"core_extensions/iceberg/iceberg_functions",
+"sql/statements/alter_table",
+"sql/statements/create_schema",
+"sql/statements/create_table",
+"sql/statements/delete",
+"sql/statements/drop",
+"sql/statements/merge_into",
+"sql/statements/update"
+],
+"core_extensions/icu": [
+"sql/data_types/timestamp",
+"sql/data_types/timezones",
+"sql/expressions/collations",
+"sql/functions/timestamptz"
+],
+"core_extensions/lance": [
+"configuration/overview",
+"sql/statements/attach",
+"sql/statements/copy",
+"sql/statements/create_secret"
+],
+"core_extensions/legacy_parser": [
+"configuration/overview",
+"sql/peg_parser"
+],
+"core_extensions/mysql": [
+"configuration/overview",
+"configuration/secrets_manager",
+"sql/statements/attach",
+"sql/statements/connect",
+"sql/statements/copy"
+],
+"core_extensions/odbc/functions": [
+"clients/python/relational_api"
+],
+"core_extensions/odbc/overview": [
+"core_extensions/odbc/functions"
+],
+"core_extensions/overview": [
+"core_extensions/autocomplete",
+"core_extensions/avro",
+"core_extensions/aws/overview",
+"core_extensions/azure",
+"core_extensions/delta",
+"core_extensions/ducklake",
+"core_extensions/encodings",
+"core_extensions/excel",
+"core_extensions/full_text_search",
+"core_extensions/glue",
+"core_extensions/httpfs/overview",
+"core_extensions/iceberg/overview",
+"core_extensions/icu",
+"core_extensions/inet",
+"core_extensions/lance",
+"core_extensions/legacy_parser",
+"core_extensions/motherduck",
+"core_extensions/mysql",
+"core_extensions/odbc/overview",
+"core_extensions/postgres/overview",
+"core_extensions/quack",
+"core_extensions/sirius",
+"core_extensions/spatial/overview",
+"core_extensions/sqlite",
+"core_extensions/tpcds",
+"core_extensions/tpch",
+"core_extensions/ui",
+"core_extensions/unity_catalog",
+"core_extensions/vortex",
+"core_extensions/vss",
+"data/json/overview",
+"data/parquet/overview",
+"operations_manual/backup_extension_repositories"
+],
+"core_extensions/postgres/connection_pool": [
+"core_extensions/postgres/functions",
+"core_extensions/postgres/settings"
+],
+"core_extensions/postgres/overview": [
+"configuration/secrets_manager",
+"core_extensions/postgres/functions",
+"core_extensions/postgres/secrets",
+"core_extensions/postgres/settings",
+"sql/statements/attach",
+"sql/statements/connect",
+"sql/statements/copy"
+],
+"core_extensions/postgres/secrets": [
+"configuration/secrets_manager",
+"core_extensions/aws/credential_chain",
+"sql/statements/create_secret"
+],
+"core_extensions/postgres/settings": [
+"configuration/overview",
+"core_extensions/postgres/connection_pool",
+"core_extensions/postgres/functions",
+"core_extensions/postgres/overview"
+],
+"core_extensions/sirius": [
+"configuration/overview"
+],
+"core_extensions/spatial/gdal": [
+"core_extensions/spatial/functions"
+],
+"core_extensions/spatial/r-tree_indexes": [
+"core_extensions/spatial/overview",
+"core_extensions/spatial/settings"
+],
+"core_extensions/spatial/settings": [
+"configuration/overview",
+"core_extensions/spatial/functions",
+"core_extensions/spatial/gdal",
+"core_extensions/spatial/r-tree_indexes"
+],
+"core_extensions/sqlite": [
+"configuration/overview",
+"sql/statements/attach"
+],
+"core_extensions/ui": [
+"clients/cli/arguments",
+"clients/cli/overview",
+"configuration/overview"
+],
+"core_extensions/unity_catalog": [
+"configuration/secrets_manager",
+"core_extensions/azure",
+"core_extensions/delta",
+"core_extensions/httpfs/s3api",
+"operations_manual/logging/overview",
+"sql/statements/attach"
+],
+"core_extensions/vss": [
+"configuration/overview",
+"sql/functions/aggregates"
+],
+"data/appender": [
+"clients/python/appender",
+"sql/statements/transactions"
+],
+"data/csv/auto_detection": [
+"data/csv/overview",
+"guides/meta/describe",
+"sql/functions/dateformat",
+"sql/functions/utility",
+"sql/statements/copy"
+],
+"data/csv/overview": [
+"configuration/overview",
+"core_extensions/encodings",
+"data/csv/auto_detection",
+"data/csv/reading_faulty_csv_files",
+"data/csv/tips",
+"data/multiple_files/combining_schemas",
+"data/multiple_files/overview",
+"data/partitioning/hive_partitioning",
+"sql/dialect/order_preservation",
+"sql/functions/dateformat",
+"sql/query_syntax/from",
+"sql/statements/copy",
+"sql/statements/create_table"
+],
+"data/csv/reading_faulty_csv_files": [
+"data/csv/overview"
+],
+"data/csv/tips": [
+"sql/statements/copy",
+"sql/statements/insert"
+],
+"data/data_sources": [
+"core_extensions/avro",
+"core_extensions/aws/overview",
+"core_extensions/azure",
+"core_extensions/delta",
+"core_extensions/ducklake",
+"core_extensions/excel",
+"core_extensions/httpfs/https",
+"core_extensions/httpfs/s3api",
+"core_extensions/iceberg/overview",
+"core_extensions/lance",
+"core_extensions/mysql",
+"core_extensions/postgres/overview",
+"core_extensions/sqlite",
+"core_extensions/unity_catalog",
+"core_extensions/vortex",
+"data/csv/overview",
+"data/json/overview",
+"data/parquet/overview",
+"guides/file_formats/read_file",
+"guides/network_cloud_storage/cloudflare_r2_import"
+],
+"data/insert": [
+"sql/statements/insert"
+],
+"data/io": [
+"configuration/overview",
+"core_extensions/httpfs/https",
+"data/csv/overview",
+"data/parquet/overview"
+],
+"data/json/json_functions": [
+"data/json/creating_json",
+"data/json/overview",
+"sql/functions/lambda",
+"sql/query_syntax/from"
+],
+"data/json/loading_json": [
+"data/json/writing_json",
+"data/multiple_files/combining_schemas",
+"data/multiple_files/overview",
+"data/partitioning/hive_partitioning",
+"sql/functions/dateformat",
+"sql/statements/copy",
+"sql/statements/export"
+],
+"data/json/overview": [
+"data/json/installing_and_loading",
+"data/json/loading_json",
+"sql/data_types/array",
+"sql/data_types/list",
+"sql/dialect/postgresql_compatibility",
+"sql/statements/create_table"
+],
+"data/json/writing_json": [
+"data/json/loading_json",
+"sql/statements/copy"
+],
+"data/multiple_files/combining_schemas": [
+"sql/query_syntax/setops"
+],
+"data/multiple_files/overview": [
+"data/multiple_files/combining_schemas",
+"data/parquet/overview"
+],
+"data/overview": [
+"configuration/overview",
+"data/appender",
+"data/csv/overview",
+"data/data_sources",
+"data/insert",
+"data/json/overview",
+"data/parquet/overview",
+"sql/statements/copy",
+"sql/statements/create_table"
+],
+"data/parquet/encryption": [
+"core_extensions/tpch"
+],
+"data/parquet/metadata": [
+"data/json/json_functions",
+"sql/functions/blob"
+],
+"data/parquet/overview": [
+"configuration/overview",
+"data/multiple_files/combining_schemas",
+"data/multiple_files/overview",
+"data/parquet/encryption",
+"data/parquet/metadata",
+"data/partitioning/hive_partitioning",
+"guides/performance/file_formats",
+"sql/statements/copy",
+"sql/statements/export"
+],
+"data/parquet/tips": [
+"data/multiple_files/overview",
+"data/partitioning/hive_partitioning",
+"guides/performance/file_formats"
+],
+"data/partitioning/hive_partitioning": [
+"data/partitioning/partitioned_writes"
+],
+"data/partitioning/partitioned_writes": [
+"data/partitioning/hive_partitioning",
+"sql/functions/text",
+"sql/statements/copy"
+],
+"guides/data_viewers/youplot": [
+"sql/statements/copy"
+],
+"guides/database_integration/mysql": [
+"core_extensions/mysql",
+"sql/statements/connect"
+],
+"guides/database_integration/postgres": [
+"core_extensions/postgres/overview",
+"sql/statements/attach",
+"sql/statements/connect"
+],
+"guides/database_integration/rds_iam": [
+"core_extensions/aws/credential_chain",
+"core_extensions/aws/overview",
+"core_extensions/postgres/overview",
+"core_extensions/postgres/secrets"
+],
+"guides/database_integration/sqlite": [
+"core_extensions/sqlite",
+"sql/statements/attach"
+],
+"guides/file_formats/csv_export": [
+"sql/statements/copy"
+],
+"guides/file_formats/csv_import": [
+"data/csv/overview",
+"sql/query_syntax/from",
+"sql/statements/copy",
+"sql/statements/create_table"
+],
+"guides/file_formats/excel_export": [
+"core_extensions/excel",
+"guides/file_formats/excel_import",
+"sql/statements/copy"
+],
+"guides/file_formats/excel_import": [
+"core_extensions/excel",
+"guides/file_formats/excel_export",
+"sql/statements/copy"
+],
+"guides/file_formats/json_export": [
+"sql/statements/copy"
+],
+"guides/file_formats/json_import": [
+"data/json/loading_json",
+"data/json/overview",
+"sql/statements/copy"
+],
+"guides/file_formats/parquet_export": [
+"data/parquet/overview",
+"sql/statements/copy"
+],
+"guides/file_formats/parquet_import": [
+"data/parquet/overview",
+"sql/statements/copy",
+"sql/statements/create_table"
+],
+"guides/file_formats/query_parquet": [
+"data/parquet/overview"
+],
+"guides/file_formats/read_duckdb": [
+"data/csv/overview",
+"data/parquet/overview",
+"sql/functions/pattern_matching"
+],
+"guides/file_formats/read_file": [
+"data/partitioning/hive_partitioning"
+],
+"guides/glossary": [
+"guides/network_cloud_storage/http_import",
+"guides/python/sql_on_pandas"
+],
+"guides/meta/describe": [
+"configuration/overview",
+"core_extensions/httpfs/overview"
+],
+"guides/meta/duckdb_environment": [
+"sql/meta/duckdb_table_functions"
+],
+"guides/meta/list_tables": [
+"guides/meta/describe",
+"sql/meta/information_schema"
+],
+"guides/meta/summarize": [
+"core_extensions/httpfs/overview",
+"core_extensions/tpch"
+],
+"guides/network_cloud_storage/aws_getting_started": [
+"configuration/secrets_manager",
+"core_extensions/aws/credential_chain",
+"core_extensions/aws/overview",
+"core_extensions/glue",
+"core_extensions/httpfs/authentication",
+"core_extensions/httpfs/overview",
+"core_extensions/httpfs/s3api",
+"core_extensions/iceberg/catalogs",
+"core_extensions/iceberg/overview",
+"data/partitioning/hive_partitioning",
+"guides/database_integration/rds_iam",
+"guides/network_cloud_storage/s3_export",
+"guides/network_cloud_storage/s3_express_one",
+"guides/network_cloud_storage/s3_iceberg_import",
+"guides/network_cloud_storage/s3_import",
+"sql/statements/create_secret"
+],
+"guides/network_cloud_storage/cloudflare_r2_import": [
+"core_extensions/httpfs/overview"
+],
+"guides/network_cloud_storage/duckdb_over_https_or_s3": [
+"core_extensions/httpfs/overview",
+"guides/network_cloud_storage/gcs_import",
+"guides/network_cloud_storage/s3_import",
+"sql/statements/attach"
+],
+"guides/network_cloud_storage/duckdb_views_only": [
+"core_extensions/httpfs/overview",
+"guides/network_cloud_storage/duckdb_over_https_or_s3",
+"guides/network_cloud_storage/http_import",
+"guides/network_cloud_storage/s3_import",
+"guides/performance/file_formats",
+"guides/performance/how_to_tune_workloads",
+"sql/statements/create_view"
+],
+"guides/network_cloud_storage/fastly_object_storage_import": [
+"core_extensions/httpfs/overview"
+],
+"guides/network_cloud_storage/gcs_import": [
+"core_extensions/httpfs/overview",
+"guides/network_cloud_storage/duckdb_over_https_or_s3"
+],
+"guides/network_cloud_storage/http_csv_import": [
+"core_extensions/httpfs/overview",
+"data/csv/overview",
+"guides/file_formats/csv_import"
+],
+"guides/network_cloud_storage/http_import": [
+"core_extensions/httpfs/overview",
+"data/parquet/overview"
+],
+"guides/network_cloud_storage/rustfs_import": [
+"core_extensions/httpfs/overview"
+],
+"guides/network_cloud_storage/s3_export": [
+"core_extensions/aws/credential_chain",
+"core_extensions/httpfs/overview"
+],
+"guides/network_cloud_storage/s3_express_one": [
+"core_extensions/httpfs/overview",
+"guides/meta/explain_analyze",
+"guides/network_cloud_storage/s3_import",
+"guides/performance/benchmarks",
+"sql/statements/create_secret",
+"sql/statements/create_table"
+],
+"guides/network_cloud_storage/s3_iceberg_import": [
+"core_extensions/aws/credential_chain",
+"core_extensions/httpfs/overview",
+"core_extensions/iceberg/iceberg_options",
+"core_extensions/iceberg/overview"
+],
+"guides/network_cloud_storage/s3_import": [
+"core_extensions/aws/credential_chain",
+"core_extensions/httpfs/overview",
+"guides/network_cloud_storage/cloudflare_r2_import",
+"guides/network_cloud_storage/gcs_import"
+],
+"guides/network_cloud_storage/seaweedfs_import": [
+"core_extensions/httpfs/overview",
+"core_extensions/iceberg/catalogs"
+],
+"guides/network_cloud_storage/tigris_import": [
+"core_extensions/httpfs/overview"
+],
+"guides/odbc/general": [
+"configuration/overview"
+],
+"guides/performance/benchmarks": [
+"core_extensions/tpch"
+],
+"guides/performance/environment": [
+"configuration/pragmas",
+"core_extensions/ducklake",
+"guides/performance/how_to_tune_workloads"
+],
+"guides/performance/file_formats": [
+"core_extensions/ducklake",
+"core_extensions/tpch",
+"data/csv/overview",
+"data/parquet/metadata",
+"data/parquet/tips",
+"data/partitioning/hive_partitioning",
+"guides/performance/how_to_tune_workloads",
+"guides/performance/indexing",
+"sql/functions/pattern_matching",
+"sql/statements/copy"
+],
+"guides/performance/how_to_tune_workloads": [
+"configuration/overview",
+"configuration/pragmas",
+"core_extensions/tpch",
+"data/io",
+"data/parquet/tips",
+"data/partitioning/partitioned_writes",
+"guides/meta/explain",
+"guides/meta/explain_analyze",
+"sql/dialect/order_preservation",
+"sql/functions/aggregates",
+"sql/functions/window_functions",
+"sql/query_syntax/from",
+"sql/query_syntax/groupby",
+"sql/query_syntax/orderby",
+"sql/query_syntax/prepared_statements",
+"sql/statements/attach",
+"sql/statements/checkpoint"
+],
+"guides/performance/import": [
+"core_extensions/odbc/overview",
+"data/appender",
+"guides/database_integration/mysql",
+"guides/database_integration/postgres",
+"guides/database_integration/sqlite",
+"guides/file_formats/csv_import",
+"guides/file_formats/parquet_import"
+],
+"guides/performance/indexing": [
+"guides/meta/explain_analyze",
+"guides/performance/schema",
+"sql/data_types/overview",
+"sql/indexes",
+"sql/statements/attach"
+],
+"guides/performance/join_operations": [
+"configuration/overview",
+"configuration/pragmas"
+],
+"guides/performance/my_workload_is_slow": [
+"guides/performance/environment",
+"guides/performance/file_formats",
+"guides/performance/how_to_tune_workloads",
+"guides/performance/schema",
+"operations_manual/limits"
+],
+"guides/performance/oom": [
+"guides/performance/indexing",
+"operations_manual/limits"
+],
+"guides/performance/overview": [
+"guides/performance/benchmarks"
+],
+"guides/performance/schema": [
+"data/csv/auto_detection",
+"guides/performance/indexing",
+"sql/constraints",
+"sql/data_types/enum",
+"sql/data_types/numeric",
+"sql/functions/timestamp"
+],
+"guides/performance/working_with_huge_databases": [
+"core_extensions/ducklake",
+"core_extensions/tpch"
+],
+"guides/python/export_arrow": [
+"guides/python/relational_api_pandas"
+],
+"guides/python/export_numpy": [
+"guides/python/import_numpy"
+],
+"guides/python/export_pandas": [
+"guides/python/import_pandas"
+],
+"guides/python/filesystems": [
+"core_extensions/httpfs/overview"
+],
+"guides/python/import_arrow": [
+"guides/python/sql_on_arrow"
+],
+"guides/python/import_numpy": [
+"guides/glossary",
+"guides/python/export_numpy"
+],
+"guides/python/import_pandas": [
+"guides/glossary",
+"guides/python/export_pandas",
+"sql/statements/create_table",
+"sql/statements/insert"
+],
+"guides/python/jupyter": [
+"clients/python/dbapi",
+"core_extensions/httpfs/overview",
+"data/parquet/overview",
+"sql/statements/set_variable"
+],
+"guides/python/multiple_threads": [
+"sql/statements/create_table"
+],
+"guides/python/polars": [
+"guides/python/export_arrow"
+],
+"guides/python/pytorch": [
+"guides/python/export_arrow",
+"guides/python/sql_on_arrow"
+],
+"guides/python/relational_api_pandas": [
+"clients/python/relational_api"
+],
+"guides/snippets/copy_in-memory_database_to_file": [
+"sql/statements/copy"
+],
+"guides/snippets/create_synthetic_data": [
+"clients/python/function",
+"core_extensions/tpcds",
+"core_extensions/tpch",
+"sql/functions/date",
+"sql/functions/list",
+"sql/functions/numeric",
+"sql/functions/text",
+"sql/functions/time",
+"sql/functions/timestamp",
+"sql/functions/utility",
+"sql/query_syntax/from",
+"sql/query_syntax/values",
+"sql/statements/create_sequence"
+],
+"guides/snippets/importing_duckbox_tables": [
+"clients/cli/output_formats",
+"clients/cli/overview",
+"data/csv/auto_detection",
+"data/csv/overview",
+"operations_manual/securing_duckdb/overview",
+"sql/statements/create_macro"
+],
+"guides/snippets/sharing_macros": [
+"core_extensions/httpfs/overview",
+"sql/statements/create_macro"
+],
+"guides/sql_editors/dbeaver": [
+"guides/file_formats/query_parquet"
+],
+"guides/sql_features/full_text_search": [
+"core_extensions/full_text_search"
+],
+"guides/sql_features/graph_queries": [
+"sql/peg_parser"
+],
+"guides/sql_features/query_and_query_table_functions": [
+"sql/expressions/star",
+"sql/functions/utility",
+"sql/statements/unpivot"
+],
+"guides/sql_features/timestamps": [
+"core_extensions/icu"
+],
+"guides/troubleshooting/command_line": [
+"clients/cli/agent_mode",
+"clients/cli/arguments",
+"clients/cli/output_formats",
+"clients/cli/overview"
+],
+"guides/troubleshooting/crashes": [
+"clients/cli/overview",
+"configuration/pragmas",
+"guides/troubleshooting/oom_errors",
+"sql/statements/checkpoint"
+],
+"guides/troubleshooting/oom_errors": [
+"guides/performance/how_to_tune_workloads",
+"guides/performance/oom",
+"sql/functions/aggregates"
+],
+"operations_manual/backup_extension_repositories": [
+"operations_manual/securing_duckdb/securing_extensions"
+],
+"operations_manual/duckdb_docker": [
+"core_extensions/ui"
+],
+"operations_manual/footprint_of_duckdb/files_created_by_duckdb": [
+"clients/cli/dot_commands",
+"clients/cli/overview",
+"configuration/secrets_manager",
+"operations_manual/footprint_of_duckdb/gitignore_for_duckdb"
+],
+"operations_manual/footprint_of_duckdb/gitignore_for_duckdb": [
+"operations_manual/footprint_of_duckdb/files_created_by_duckdb"
+],
+"operations_manual/footprint_of_duckdb/reclaiming_space": [
+"sql/statements/checkpoint",
+"sql/statements/copy",
+"sql/statements/vacuum"
+],
+"operations_manual/installing_duckdb/install_script": [
+"clients/cli/overview"
+],
+"operations_manual/installing_duckdb/requirements": [
+"core_extensions/overview"
+],
+"operations_manual/limits": [
+"configuration/overview",
+"configuration/pragmas",
+"sql/statements/checkpoint"
+],
+"operations_manual/logging/overview": [
+"clients/cli/overview"
+],
+"operations_manual/migration": [
+"clients/python/migration",
+"configuration/overview",
+"configuration/secrets_manager",
+"core_extensions/icu",
+"core_extensions/legacy_parser",
+"core_extensions/quack",
+"data/io",
+"operations_manual/logging/overview",
+"operations_manual/overview",
+"sql/data_types/bitstring",
+"sql/data_types/blob",
+"sql/data_types/variant",
+"sql/functions/lambda",
+"sql/functions/numeric",
+"sql/functions/pattern_matching",
+"sql/peg_parser",
+"sql/query_syntax/with",
+"sql/statements/attach",
+"sql/statements/connect",
+"sql/statements/create_schema",
+"sql/statements/create_trigger",
+"sql/statements/merge_into"
+],
+"operations_manual/non-deterministic_behavior": [
+"sql/functions/list",
+"sql/query_syntax/orderby"
+],
+"operations_manual/overview": [
+"guides/performance/overview"
+],
+"operations_manual/securing_duckdb/embedding_duckdb": [
+"clients/cli/overview",
+"clients/python/overview"
+],
+"operations_manual/securing_duckdb/overview": [
+"clients/cli/dot_commands",
+"clients/cli/safe_mode",
+"clients/python/relational_api",
+"configuration/overview",
+"configuration/secrets_manager",
+"core_extensions/httpfs/https",
+"core_extensions/overview",
+"data/csv/overview",
+"operations_manual/securing_duckdb/embedding_duckdb",
+"sql/functions/text",
+"sql/query_syntax/prepared_statements",
+"sql/statements/attach",
+"sql/statements/copy"
+],
+"operations_manual/securing_duckdb/securing_extensions": [
+"operations_manual/securing_duckdb/overview"
+],
+"operations_manual/user_agents": [
+"configuration/overview",
+"configuration/pragmas"
+],
+"sql/constraints": [
+"guides/performance/schema",
+"sql/indexes",
+"sql/statements/alter_table",
+"sql/statements/create_table"
+],
+"sql/data_types/array": [
+"sql/data_types/list",
+"sql/data_types/overview",
+"sql/data_types/struct",
+"sql/functions/array",
+"sql/functions/list"
+],
+"sql/data_types/bitstring": [
+"sql/functions/bitstring"
+],
+"sql/data_types/blob": [
+"sql/functions/blob"
+],
+"sql/data_types/boolean": [
+"sql/expressions/comparison_operators",
+"sql/expressions/logical_operators"
+],
+"sql/data_types/date": [
+"sql/functions/date"
+],
+"sql/data_types/enum": [
+"sql/expressions/cast",
+"sql/functions/enum"
+],
+"sql/data_types/geometry": [
+"core_extensions/spatial/overview",
+"sql/functions/geometry",
+"sql/meta/duckdb_table_functions",
+"sql/statements/attach"
+],
+"sql/data_types/interval": [
+"sql/functions/datepart",
+"sql/functions/interval"
+],
+"sql/data_types/list": [
+"sql/data_types/array",
+"sql/data_types/boolean",
+"sql/data_types/overview",
+"sql/expressions/comparison_operators",
+"sql/expressions/logical_operators",
+"sql/functions/aggregates",
+"sql/functions/list"
+],
+"sql/data_types/literal_types": [
+"sql/data_types/bitstring",
+"sql/data_types/blob",
+"sql/data_types/numeric",
+"sql/dialect/keywords_and_identifiers"
+],
+"sql/data_types/map": [
+"sql/data_types/boolean",
+"sql/data_types/overview",
+"sql/expressions/comparison_operators",
+"sql/expressions/logical_operators",
+"sql/functions/map"
+],
+"sql/data_types/nulls": [
+"sql/data_types/boolean",
+"sql/expressions/in",
+"sql/query_syntax/filter"
+],
+"sql/data_types/numeric": [
+"sql/functions/numeric",
+"sql/functions/utility"
+],
+"sql/data_types/overview": [
+"data/json/overview",
+"guides/performance/schema",
+"sql/data_types/array",
+"sql/data_types/geometry",
+"sql/data_types/list",
+"sql/data_types/map",
+"sql/data_types/numeric",
+"sql/data_types/struct",
+"sql/data_types/typecasting",
+"sql/data_types/union",
+"sql/dialect/keywords_and_identifiers",
+"sql/functions/list",
+"sql/functions/map",
+"sql/functions/struct",
+"sql/functions/union",
+"sql/indexes",
+"sql/query_syntax/setops"
+],
+"sql/data_types/struct": [
+"sql/data_types/boolean",
+"sql/data_types/overview",
+"sql/data_types/typecasting",
+"sql/expressions/comparison_operators",
+"sql/expressions/logical_operators",
+"sql/expressions/star",
+"sql/functions/struct",
+"sql/statements/alter_table",
+"sql/statements/set_variable"
+],
+"sql/data_types/text": [
+"sql/data_types/literal_types",
+"sql/expressions/cast",
+"sql/functions/pattern_matching",
+"sql/functions/text"
+],
+"sql/data_types/time": [
+"sql/data_types/timestamp"
+],
+"sql/data_types/timestamp": [
+"core_extensions/icu",
+"sql/data_types/date",
+"sql/data_types/time",
+"sql/data_types/timezones",
+"sql/functions/timestamp",
+"sql/meta/duckdb_table_functions"
+],
+"sql/data_types/typecasting": [
+"configuration/pragmas",
+"sql/data_types/literal_types",
+"sql/data_types/numeric",
+"sql/data_types/text",
+"sql/data_types/union",
+"sql/expressions/cast",
+"sql/functions/utility"
+],
+"sql/data_types/union": [
+"sql/data_types/overview",
+"sql/data_types/struct",
+"sql/functions/union",
+"sql/query_syntax/setops"
+],
+"sql/data_types/variant": [
+"data/json/json_type",
+"data/parquet/overview",
+"sql/functions/variant"
+],
+"sql/dialect/friendly_sql": [
+"data/csv/auto_detection",
+"data/csv/overview",
+"data/parquet/overview",
+"guides/glossary",
+"guides/meta/describe",
+"guides/meta/summarize",
+"guides/python/export_pandas",
+"sql/data_types/list",
+"sql/data_types/literal_types",
+"sql/data_types/map",
+"sql/data_types/struct",
+"sql/data_types/union",
+"sql/dialect/keywords_and_identifiers",
+"sql/expressions/case",
+"sql/expressions/in",
+"sql/expressions/star",
+"sql/functions/aggregates",
+"sql/functions/overview",
+"sql/functions/pattern_matching",
+"sql/functions/text",
+"sql/query_syntax/filter",
+"sql/query_syntax/from",
+"sql/query_syntax/groupby",
+"sql/query_syntax/grouping_sets",
+"sql/query_syntax/limit",
+"sql/query_syntax/orderby",
+"sql/query_syntax/select",
+"sql/query_syntax/setops",
+"sql/query_syntax/with",
+"sql/statements/create_schema",
+"sql/statements/create_table",
+"sql/statements/insert",
+"sql/statements/load_and_install",
+"sql/statements/pivot",
+"sql/statements/set_variable",
+"sql/statements/show",
+"sql/statements/unpivot"
+],
+"sql/dialect/indexing": [
+"data/json/overview"
+],
+"sql/dialect/keywords_and_identifiers": [
+"configuration/overview",
+"sql/meta/duckdb_table_functions",
+"sql/statements/attach"
+],
+"sql/dialect/order_preservation": [
+"configuration/overview",
+"data/csv/overview",
+"data/json/overview",
+"data/parquet/overview",
+"guides/performance/how_to_tune_workloads",
+"sql/functions/aggregates",
+"sql/statements/copy",
+"sql/statements/create_table",
+"sql/statements/insert"
+],
+"sql/dialect/overview": [
+"sql/dialect/friendly_sql",
+"sql/dialect/order_preservation"
+],
+"sql/dialect/postgresql_compatibility": [
+"configuration/overview",
+"operations_manual/footprint_of_duckdb/reclaiming_space",
+"sql/dialect/keywords_and_identifiers",
+"sql/functions/dateformat",
+"sql/functions/datepart",
+"sql/functions/pattern_matching",
+"sql/functions/text",
+"sql/query_syntax/groupby",
+"sql/statements/create_table",
+"sql/statements/vacuum"
+],
+"sql/dialect/sql_quirks": [
+"data/json/overview",
+"sql/dialect/postgresql_compatibility",
+"sql/functions/list",
+"sql/functions/numeric"
+],
+"sql/expressions/case": [
+"sql/data_types/map"
+],
+"sql/expressions/cast": [
+"guides/snippets/sharing_macros",
+"sql/data_types/numeric",
+"sql/data_types/overview",
+"sql/data_types/typecasting"
+],
+"sql/expressions/collations": [
+"core_extensions/icu"
+],
+"sql/expressions/comparison_operators": [
+"clients/python/function",
+"sql/data_types/typecasting",
+"sql/expressions/collations",
+"sql/functions/utility",
+"sql/statements/create_macro"
+],
+"sql/expressions/in": [
+"sql/data_types/map",
+"sql/expressions/subqueries",
+"sql/functions/text"
+],
+"sql/expressions/star": [
+"sql/data_types/struct",
+"sql/functions/lambda",
+"sql/functions/list",
+"sql/functions/pattern_matching",
+"sql/functions/struct",
+"sql/query_syntax/select"
+],
+"sql/expressions/subqueries": [
+"sql/expressions/comparison_operators",
+"sql/query_syntax/from",
+"sql/statements/pivot"
+],
+"sql/expressions/try": [
+"sql/expressions/cast",
+"sql/expressions/subqueries",
+"sql/functions/overview"
+],
+"sql/functions/aggregates": [
+"sql/dialect/sql_quirks",
+"sql/functions/utility",
+"sql/query_syntax/filter",
+"sql/query_syntax/grouping_sets"
+],
+"sql/functions/array": [
+"sql/data_types/array",
+"sql/functions/list"
+],
+"sql/functions/bitstring": [
+"sql/data_types/bitstring"
+],
+"sql/functions/blob": [
+"guides/file_formats/read_file",
+"sql/data_types/blob",
+"sql/functions/list",
+"sql/functions/text"
+],
+"sql/functions/date": [
+"sql/data_types/date",
+"sql/functions/dateformat",
+"sql/functions/datepart",
+"sql/functions/timestamp"
+],
+"sql/functions/dateformat": [
+"sql/data_types/date",
+"sql/data_types/timestamp",
+"sql/functions/timestamp",
+"sql/statements/copy"
+],
+"sql/functions/datepart": [
+"core_extensions/icu",
+"sql/data_types/date",
+"sql/data_types/interval",
+"sql/data_types/timestamp"
+],
+"sql/functions/enum": [
+"sql/data_types/enum"
+],
+"sql/functions/geometry": [
+"core_extensions/spatial/functions",
+"sql/data_types/geometry"
+],
+"sql/functions/interval": [
+"sql/data_types/interval",
+"sql/functions/datepart"
+],
+"sql/functions/lambda": [
+"sql/expressions/star",
+"sql/functions/list"
+],
+"sql/functions/list": [
+"sql/data_types/list",
+"sql/functions/aggregates",
+"sql/functions/lambda",
+"sql/functions/text",
+"sql/query_syntax/unnest"
+],
+"sql/functions/map": [
+"sql/data_types/map"
+],
+"sql/functions/nested": [
+"sql/data_types/array",
+"sql/data_types/list",
+"sql/data_types/map",
+"sql/data_types/overview",
+"sql/data_types/struct",
+"sql/data_types/union",
+"sql/data_types/variant",
+"sql/functions/array",
+"sql/functions/list",
+"sql/functions/map",
+"sql/functions/struct",
+"sql/functions/union",
+"sql/functions/variant"
+],
+"sql/functions/numeric": [
+"configuration/overview",
+"sql/data_types/numeric",
+"sql/expressions/try"
+],
+"sql/functions/overview": [
+"sql/expressions/try",
+"sql/functions/text",
+"sql/meta/duckdb_table_functions"
+],
+"sql/functions/pattern_matching": [
+"sql/dialect/postgresql_compatibility",
+"sql/functions/regular_expressions",
+"sql/functions/text"
+],
+"sql/functions/regular_expressions": [
+"sql/functions/pattern_matching"
+],
+"sql/functions/struct": [
+"sql/data_types/struct"
+],
+"sql/functions/text": [
+"guides/file_formats/read_file",
+"sql/data_types/text",
+"sql/expressions/collations",
+"sql/functions/list",
+"sql/functions/pattern_matching",
+"sql/functions/regular_expressions"
+],
+"sql/functions/time": [
+"sql/data_types/time",
+"sql/functions/datepart"
+],
+"sql/functions/timestamp": [
+"sql/data_types/timestamp",
+"sql/functions/dateformat",
+"sql/functions/datepart",
+"sql/functions/timestamptz"
+],
+"sql/functions/timestamptz": [
+"core_extensions/icu",
+"sql/data_types/timestamp",
+"sql/functions/dateformat",
+"sql/functions/datepart",
+"sql/functions/timestamp"
+],
+"sql/functions/union": [
+"sql/data_types/enum",
+"sql/data_types/union"
+],
+"sql/functions/utility": [
+"clients/cli/overview",
+"guides/file_formats/read_file",
+"sql/functions/aggregates",
+"sql/functions/list",
+"sql/functions/pattern_matching",
+"sql/meta/duckdb_table_functions",
+"sql/query_syntax/from",
+"sql/query_syntax/setops",
+"sql/query_syntax/unnest",
+"sql/statements/set_variable"
+],
+"sql/functions/variant": [
+"sql/data_types/variant"
+],
+"sql/functions/window_functions": [
+"guides/performance/how_to_tune_workloads",
+"sql/functions/aggregates",
+"sql/query_syntax/filter",
+"sql/query_syntax/having",
+"sql/query_syntax/qualify",
+"sql/query_syntax/where",
+"sql/query_syntax/window",
+"sql/query_syntax/with",
+"sql/statements/select"
+],
+"sql/indexes": [
+"core_extensions/spatial/r-tree_indexes",
+"guides/performance/indexing",
+"sql/data_types/overview",
+"sql/statements/create_index"
+],
+"sql/introduction": [
+"data/overview",
+"sql/dialect/keywords_and_identifiers",
+"sql/dialect/postgresql_compatibility",
+"sql/functions/pattern_matching",
+"sql/statements/copy"
+],
+"sql/meta/duckdb_table_functions": [
+"configuration/overview",
+"configuration/pragmas",
+"configuration/secrets_manager",
+"connect/overview",
+"core_extensions/spatial/overview",
+"guides/performance/how_to_tune_workloads",
+"operations_manual/logging/overview",
+"sql/constraints",
+"sql/data_types/geometry",
+"sql/data_types/overview",
+"sql/data_types/text",
+"sql/dialect/keywords_and_identifiers",
+"sql/functions/overview",
+"sql/indexes",
+"sql/meta/information_schema",
+"sql/peg_parser",
+"sql/query_syntax/prepared_statements",
+"sql/query_syntax/samples",
+"sql/statements/attach",
+"sql/statements/comment_on",
+"sql/statements/create_index",
+"sql/statements/create_macro",
+"sql/statements/create_schema",
+"sql/statements/create_sequence",
+"sql/statements/create_table",
+"sql/statements/create_trigger",
+"sql/statements/create_view",
+"sql/statements/drop",
+"sql/statements/set_variable",
+"sql/statements/show"
+],
+"sql/meta/information_schema": [
+"sql/constraints",
+"sql/meta/duckdb_table_functions",
+"sql/statements/comment_on",
+"sql/statements/create_table",
+"sql/statements/create_view"
+],
+"sql/peg_parser": [
+"core_extensions/legacy_parser",
+"data/json/sql_to_and_from_json",
+"sql/statements/load_and_install"
+],
+"sql/query_syntax/from": [
+"clients/python/data_ingestion",
+"configuration/overview",
+"data/csv/overview",
+"data/parquet/overview",
+"guides/sql_features/asof_join",
+"sql/expressions/in",
+"sql/functions/list",
+"sql/functions/utility",
+"sql/functions/window_functions",
+"sql/query_syntax/unnest"
+],
+"sql/query_syntax/groupby": [
+"sql/functions/aggregates",
+"sql/query_syntax/grouping_sets",
+"sql/query_syntax/unnest"
+],
+"sql/query_syntax/grouping_sets": [
+"sql/query_syntax/groupby"
+],
+"sql/query_syntax/having": [
+"sql/query_syntax/groupby",
+"sql/query_syntax/where"
+],
+"sql/query_syntax/orderby": [
+"sql/expressions/collations",
+"sql/query_syntax/limit"
+],
+"sql/query_syntax/prepared_statements": [
+"sql/statements/set_variable"
+],
+"sql/query_syntax/qualify": [
+"sql/functions/window_functions",
+"sql/query_syntax/groupby",
+"sql/query_syntax/having",
+"sql/query_syntax/orderby",
+"sql/query_syntax/window",
+"sql/query_syntax/with"
+],
+"sql/query_syntax/sample": [
+"sql/query_syntax/qualify",
+"sql/query_syntax/samples"
+],
+"sql/query_syntax/select": [
+"sql/data_types/array",
+"sql/data_types/list",
+"sql/data_types/struct",
+"sql/dialect/keywords_and_identifiers",
+"sql/expressions/star",
+"sql/functions/aggregates",
+"sql/functions/window_functions",
+"sql/query_syntax/groupby",
+"sql/query_syntax/unnest"
+],
+"sql/query_syntax/setops": [
+"sql/data_types/typecasting"
+],
+"sql/query_syntax/unnest": [
+"sql/data_types/list",
+"sql/data_types/overview",
+"sql/data_types/struct",
+"sql/functions/list",
+"sql/query_syntax/from",
+"sql/query_syntax/groupby",
+"sql/query_syntax/select",
+"sql/statements/call"
+],
+"sql/query_syntax/window": [
+"sql/functions/window_functions"
+],
+"sql/query_syntax/with": [
+"sql/data_types/list",
+"sql/functions/overview",
+"sql/functions/window_functions",
+"sql/statements/copy",
+"sql/statements/delete",
+"sql/statements/insert",
+"sql/statements/update"
+],
+"sql/statements/alter_table": [
+"sql/constraints",
+"sql/data_types/struct",
+"sql/statements/alter_view"
+],
+"sql/statements/attach": [
+"clients/cli/overview",
+"clients/python/dbapi",
+"configuration/overview",
+"core_extensions/httpfs/overview",
+"core_extensions/iceberg/iceberg_options",
+"core_extensions/mysql",
+"core_extensions/postgres/overview",
+"core_extensions/sqlite",
+"operations_manual/migration",
+"sql/dialect/keywords_and_identifiers",
+"sql/functions/utility",
+"sql/statements/create_external_resource",
+"sql/statements/destroy_external_resource",
+"sql/statements/register_external_resource",
+"sql/statements/set_variable",
+"sql/statements/use"
+],
+"sql/statements/call": [
+"sql/query_syntax/from"
+],
+"sql/statements/checkpoint": [
+"configuration/overview",
+"configuration/pragmas",
+"sql/statements/vacuum"
+],
+"sql/statements/comment_on": [
+"sql/meta/duckdb_table_functions"
+],
+"sql/statements/connect": [
+"configuration/overview",
+"core_extensions/mysql",
+"core_extensions/postgres/overview",
+"sql/statements/attach"
+],
+"sql/statements/copy": [
+"configuration/overview",
+"data/partitioning/partitioned_writes",
+"sql/data_types/numeric",
+"sql/data_types/typecasting",
+"sql/data_types/variant",
+"sql/dialect/order_preservation",
+"sql/functions/dateformat",
+"sql/query_syntax/with",
+"sql/statements/insert"
+],
+"sql/statements/create_extension_repository": [
+"configuration/overview",
+"sql/meta/duckdb_table_functions",
+"sql/statements/load_and_install",
+"sql/statements/update_extensions"
+],
+"sql/statements/create_external_resource": [
+"configuration/overview",
+"sql/statements/attach",
+"sql/statements/connect",
+"sql/statements/destroy_external_resource",
+"sql/statements/register_external_resource",
+"sql/statements/show"
+],
+"sql/statements/create_index": [
+"sql/indexes"
+],
+"sql/statements/create_macro": [
+"guides/sql_features/query_and_query_table_functions",
+"sql/data_types/overview",
+"sql/functions/aggregates",
+"sql/functions/overview",
+"sql/functions/utility",
+"sql/query_syntax/from",
+"sql/statements/call"
+],
+"sql/statements/create_secret": [
+"clients/cli/overview",
+"configuration/secrets_manager"
+],
+"sql/statements/create_sequence": [
+"sql/constraints",
+"sql/statements/alter_table",
+"sql/statements/create_table"
+],
+"sql/statements/create_table": [
+"configuration/overview",
+"core_extensions/httpfs/https",
+"data/csv/overview",
+"sql/query_syntax/from"
+],
+"sql/statements/create_trigger": [
+"sql/meta/duckdb_table_functions",
+"sql/statements/insert"
+],
+"sql/statements/create_type": [
+"sql/meta/duckdb_table_functions"
+],
+"sql/statements/create_view": [
+"sql/meta/duckdb_table_functions"
+],
+"sql/statements/delete": [
+"sql/statements/checkpoint",
+"sql/statements/vacuum"
+],
+"sql/statements/describe": [
+"guides/meta/describe"
+],
+"sql/statements/destroy_external_resource": [
+"configuration/overview",
+"sql/statements/attach"
+],
+"sql/statements/drop": [
+"operations_manual/footprint_of_duckdb/reclaiming_space"
+],
+"sql/statements/export": [
+"data/parquet/overview",
+"sql/statements/copy",
+"sql/statements/create_trigger"
+],
+"sql/statements/insert": [
+"sql/functions/window_functions",
+"sql/statements/create_sequence"
+],
+"sql/statements/load_and_install": [
+"core_extensions/avro",
+"core_extensions/httpfs/overview",
+"core_extensions/iceberg/overview",
+"core_extensions/spatial/overview"
+],
+"sql/statements/merge_into": [
+"sql/statements/update"
+],
+"sql/statements/pivot": [
+"configuration/overview",
+"sql/expressions/star",
+"sql/query_syntax/filter",
+"sql/query_syntax/with",
+"sql/statements/unpivot"
+],
+"sql/statements/prepare": [
+"sql/query_syntax/prepared_statements"
+],
+"sql/statements/profiling": [
+"guides/meta/explain",
+"guides/meta/explain_analyze"
+],
+"sql/statements/register_external_resource": [
+"configuration/overview",
+"sql/statements/create_external_resource",
+"sql/statements/destroy_external_resource"
+],
+"sql/statements/select": [
+"sql/dialect/keywords_and_identifiers",
+"sql/functions/window_functions",
+"sql/query_syntax/from",
+"sql/query_syntax/groupby",
+"sql/query_syntax/limit",
+"sql/query_syntax/orderby",
+"sql/query_syntax/qualify",
+"sql/query_syntax/sample",
+"sql/query_syntax/samples",
+"sql/query_syntax/select",
+"sql/query_syntax/values",
+"sql/query_syntax/where",
+"sql/query_syntax/window",
+"sql/query_syntax/with"
+],
+"sql/statements/set": [
+"configuration/overview"
+],
+"sql/statements/set_variable": [
+"sql/expressions/star",
+"sql/meta/duckdb_table_functions",
+"sql/query_syntax/prepared_statements"
+],
+"sql/statements/show": [
+"configuration/overview",
+"guides/meta/describe",
+"sql/meta/duckdb_table_functions",
+"sql/statements/describe",
+"sql/statements/set_variable",
+"sql/statements/use"
+],
+"sql/statements/summarize": [
+"guides/meta/summarize"
+],
+"sql/statements/unpivot": [
+"sql/data_types/typecasting",
+"sql/expressions/star",
+"sql/query_syntax/with",
+"sql/statements/pivot"
+],
+"sql/statements/update": [
+"configuration/overview",
+"sql/statements/insert",
+"sql/statements/merge_into"
+],
+"sql/statements/vacuum": [
+"operations_manual/footprint_of_duckdb/reclaiming_space"
+]
+}

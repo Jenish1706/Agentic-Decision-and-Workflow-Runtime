@@ -1,0 +1,6 @@
+data/
+tests/
+.audit/
+.claude/
+.env*
+embedding_model/
