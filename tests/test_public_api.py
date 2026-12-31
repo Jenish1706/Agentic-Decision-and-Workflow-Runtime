@@ -261,7 +261,7 @@ def likely_range(hits: int, total: int) -> str:
 
 RUNS = {
     "practice_before": "practice, before this round",
-    "practice_after_bug_fixes": "practice, after the bug fixes",
+    "practice_after_bug_fixes": "practice, after the lost-claims fix",
     "practice": "practice, final",
     "test": "test",
     "test_no_search": "test without search",
