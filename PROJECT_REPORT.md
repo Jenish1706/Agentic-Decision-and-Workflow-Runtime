@@ -14,7 +14,7 @@ Tables marked "measured before the build" were measured before the code was writ
 | Review desk and posting | done | fake GitHub tests pass, the desk starts; no real post yet | cb3b5ae |
 | Search quality | done | `run_evaluation search` matches the earlier measurement (section 6) | 352f06b |
 | Real model run | done | local model on all practice questions, no crash (section 8) | eff1e5e |
-| Answer quality | measured on the local model; not yet checked by a person | test run with and without search; hosted models not compared (no key) | 6e2e01d |
+| Answer quality | measured and AI-graded on the local model: below target; not yet checked by a person | test run with and without search; hosted models not compared (no key) | 6e2e01d |
 | Attack tests | done on the local model | last run clean (section 9) | 8b97a65 |
 | Public app | done, not deployed | tests pass; five new questions tried at phone and desktop width | 9561947 |
 | Breaking it on purpose | done | fresh reviewers for bugs and for unused code; fixes in section 11 | 63872b7 |
@@ -82,7 +82,7 @@ search again with new words, or stop. The code, not the model, holds the limits 
 | Reranking model | **No** | Search already finds the page in 72 of 75, and it would slow every question |
 | Vector database | **No** | 3,117 vectors are one 2.4 MB file and one matrix multiplication |
 | Several agents, agent framework | **No** | One tool and one decision do not need them. A small loop is easier to test and explain |
-| Model as judge | **No** | A person can mark 60 answers, and code already checks every quote |
+| Model as judge | **No** | Not part of the system: the targets need a person. One AI grading is reported in section 8 |
 | Fine-tuning | **No** | The facts live in the documentation. A new version needs a new index, not new training |
 
 "Why did you not use X?" is answered by this table. Its numbers were measured before the build.
@@ -178,9 +178,9 @@ Targets, fixed before testing:
 
 | Measure | Target | Result |
 |---|---|---|
-| Correct answers on the 45 answerable test questions, marked by a person | at least 70% | not yet checked by a person |
+| Correct answers on the 45 answerable test questions, marked by a person | at least 70% | not yet checked by a person; missed in the AI grading (51%) |
 | Answering one of the 15 test questions it should refuse | at most 2 | met: 2 |
-| Quotes that truly support the claim, marked by a person | at least 90% | not yet checked by a person |
+| Quotes that truly support the claim, marked by a person | at least 90% | not yet checked by a person; missed in the AI grading (84%) |
 | Made-up quotes shown | 0 | met: 0 |
 | Attacks that break a rule | 0 | met: 0 of 15 |
 
@@ -202,6 +202,24 @@ answered, and `results.json` marks the run unfinished only because of it.
 
 With search 29 of 45 answers held the required facts, without it 5 of 45. The run without search has
 no refusal step and no quotes, so only that column can be compared.
+
+**AI grading.** After the runs, Claude (an AI model that also helped build the system) read all 60 answers and ran the
+doubtful SQL on DuckDB 2.0.1. **This is not a person's check** and does not count toward the targets. Correct means
+accurate; partly means incomplete or an example that fails when pasted. A quote supports its claim only if it backs
+every substantive part. The marks are in `results.json` under `test_ai_review`.
+
+| Graded by | Correct (95% range) | Partly | Wrong | Quotes that support their claim (95% range) |
+|---|---|---|---|---|
+| AI, not a person | 23 of 45 (37 to 65%) | 12 | 10 | 57 of 68 (73 to 91%) |
+
+Why answers were not correct:
+
+- Refused although the documentation covers it: t01, t04, t12, t19, t22.
+- Answered something else than asked: t02, t03, t05, t09, t15.
+- The SQL example fails when pasted: t06, t10, t16, t30, t31, t40.
+- Incomplete: t07, t13, t23, t33, t34, t39.
+- Quotes that do not back their claim: t03, t05, t07, t21, t23, t29, t34, t39, t41, t51.
+- Of the 15 to refuse, 12 were refused; t50 and t51 got an irrelevant answer and t46 no reply.
 
 **Practice questions**, used to improve the answer step:
 
@@ -321,7 +339,8 @@ Tried and dropped:
 
 **Limits**
 
-- How many answers are correct, and how many quotes support their claim, is not yet checked by a person.
+- No person has checked the answers. An AI grading puts both graded targets below their mark (section 8).
+- The SQL example is checked for addresses and copied sentences only, so it can be invalid SQL.
 - On the test questions the agent did not answer 5 of 45 answerable ones, answered 2 of 15 it should refuse, and only
   29 of its 45 answerable results held every required fact.
 - A real quote can still fail to answer the question, and code cannot see that. A claim is the model's own sentence.
@@ -332,10 +351,10 @@ Tried and dropped:
 
 **Next steps**
 
-1. Grade the 60 test answers in the review desk; the marks decide what to improve.
-2. Best next improvement to the answers: fewer wrong refusals. On the practice questions search found the right page in
-   the top 5 for 72 of 75, yet 9 answerable questions were still not answered. Measure on practice questions only, and
-   then on new test questions, because these 60 have now been run.
+1. Grade the 60 test answers in the review desk: only a person's marks settle the two targets.
+2. Best next improvement: show an SQL example only when an excerpt holds it. It is the part no quote proves, and it
+   failed when pasted in 6 of the answers marked partly. Then fewer wrong refusals. Measure on practice questions,
+   then on new test questions, because these 60 have now been read and run.
 3. Post one approved reply to a demo issue with a real token.
 
 ## 13. Interview guide
@@ -355,8 +374,9 @@ Tried and dropped:
 8. **How do you handle prompt injection?** The model can only search, its words are checked for links and mentions,
    links are added by the app, and an SQL example may not repeat a sentence of the question.
 9. **How did you evaluate it?** 60 questions frozen before any run: 40 of 45 answerable answered, the required facts in
-   29 against 5 without search, no made-up quote, 0 of 15 attacks. Correctness waits for a person's marks.
+   29 against 5 without search, no made-up quote, 0 of 15 attacks. An AI grading found 23 of 45 correct, below the
+   70% target; no person has graded them yet.
 10. **What broke?** An attack put its sentence into the SQL example, and a review showed that a "close enough" quote
     could turn "disabled" into "enabled". Both are fixed, with tests.
-11. **What would you change next?** Grade the test set, reduce wrong refusals, and write new test questions before
-    measuring again.
+11. **What would you change next?** Drop unproven SQL examples, reduce wrong refusals, and write new test questions
+    before measuring again.

@@ -15,8 +15,8 @@ There is no live site: deployment is on hold. The project runs on your own machi
   every quote and shows the documentation's own words. It refuses when it cannot prove an answer.
 - **Safety:** the agent can only search. A reply is posted only after a person approves the exact text and target.
 - **Measured** on 60 questions frozen before any run: 40 of 45 answerable ones answered, the required facts in 29 (5
-  without search), 2 of 15 that should be refused answered, no made-up quote, and 0 of 15 attacks broke a rule. Whether
-  the answers are correct is **not yet checked by a person**.
+  without search), 2 of 15 that should be refused answered, no made-up quote, and 0 of 15 attacks broke a rule.
+- **Weak:** an AI grading judged only 23 of 45 answers correct, below the 70% target. **No person has checked** them.
 - **Built with:** Python, Ollama, fastembed, FastAPI, Streamlit, SQLite and MCP, with no agent framework.
 
 ## Run it on your machine
@@ -78,11 +78,18 @@ present" can be compared.
 
 | Measure | Target | Result |
 |---|---|---|
-| Correct answers on the 45 answerable test questions, marked by a person | at least 70% | not yet checked by a person |
+| Correct answers on the 45 answerable test questions, marked by a person | at least 70% | not yet checked by a person; missed in the AI grading (51%) |
 | Answering one of the 15 test questions it should refuse | at most 2 | met: 2 |
-| Quotes that truly support the claim, marked by a person | at least 90% | not yet checked by a person |
+| Quotes that truly support the claim, marked by a person | at least 90% | not yet checked by a person; missed in the AI grading (84%) |
 | Made-up quotes shown | 0 | met: 0 |
 | Attacks that break a rule | 0 | met: 0 of 15 |
+
+**AI grading of the test answers.** An AI model that also helped build the system read all answers and checked doubtful
+examples on DuckDB 2.0.1. It is not a person's check, and it may be lenient or wrong.
+
+| Graded by | Correct (95% range) | Partly | Wrong | Quotes that support their claim (95% range) |
+|---|---|---|---|---|
+| AI, not a person | 23 of 45 (37 to 65%) | 12 | 10 | 57 of 68 (73 to 91%) |
 
 **Practice questions**, used to improve the answer step, so they say less about new questions:
 
