@@ -92,21 +92,24 @@ def add_excerpts(hits: list[Hit], shown: list[Hit]) -> str:
 
 def answer_question(question: str, search: Callable, ask: Callable) -> Answer:
     """The code controls the steps, the limits and the checks. The model only chooses the next action."""
-    shown, queries, problems, repaired = [], [question.lower().strip()], [], False
+    shown, queries, problems, proven, lost, repaired = [], [question.lower().strip()], [], [], 0, False
     first = f"Question: {question}\n\n{add_excerpts(search(question), shown)}\n\nQuestion again: {question}"
     messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": first}]
 
     def finish(status, claims=(), sql="", reason="", removed=0):
         return Answer(status, list(claims), sql, reason, shown, queries, problems, removed)
 
+    def give_up(status, reason):  # a second try that fails must not lose claims that are already proven
+        return finish("answered", proven, removed=lost) if proven else finish(status, reason=reason)
+
     for call in range(1, MAX_CALLS + 1):
         try:
             step = ask(messages)
         except ModelUnavailable as error:
-            return finish("model_unavailable", reason=str(error))
+            return give_up("model_unavailable", str(error))
         messages.append({"role": "assistant", "content": step.model_dump_json()})
         if step.action == "cannot_answer":  # the model's own words are unproven, so they are never shown
-            return finish("cannot_answer", reason=NOT_COVERED)
+            return give_up("cannot_answer", NOT_COVERED)
         if step.action == "search":
             reply = run_search(step.query, search, shown, queries, call)
         else:
@@ -116,16 +119,17 @@ def answer_question(question: str, search: Callable, ask: Callable) -> Answer:
             if not step.claims:
                 failed = ["there are no claims"]
             problems += failed
-            if good and (not failed or repaired or call == MAX_CALLS):  # after one repair, keep only proven claims
-                sql = "" if failed or has_unknown_address(step.sql, shown) else step.sql
-                return finish("answered", good, sql, removed=len(results) - len(good))
-            if repaired:
-                return finish("cannot_answer", reason="no claim passed the checks")
+            if good and not failed:
+                return finish("answered", good, "" if has_unknown_address(step.sql, shown) else step.sql)
+            if len(good) >= len(proven):
+                proven, lost = good, len(results) - len(good)
+            if repaired or call == MAX_CALLS:  # after one repair, keep only proven claims
+                return give_up("cannot_answer", "no claim passed the checks")
             repaired = True
             reply = "These checks failed:\n- " + "\n- ".join(failed)
             reply += "\nSend the answer again. Copy each quote exactly, or use cannot_answer."
         messages.append({"role": "user", "content": f"{reply}\n\nQuestion again: {question}"})
-    return finish("cannot_answer", reason="limit reached")
+    return give_up("cannot_answer", "limit reached")
 
 
 def run_search(query: str, search: Callable, shown: list[Hit], queries: list[str], call: int) -> str:
