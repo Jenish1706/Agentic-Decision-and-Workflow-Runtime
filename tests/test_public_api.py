@@ -185,6 +185,7 @@ def test_page_is_served_locally_and_only_writes_text(client):
     page = client.get("/").text
     assert "Not connected to the DuckDB project. DuckDB is a trademark of the DuckDB Foundation." in page
     assert "Unreviewed draft" in page
+    assert '[claim.title, claim.heading].filter(Boolean).join(" › ")' in page  # no stray mark without a heading
     for unsafe in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write"):
         assert unsafe not in page
 

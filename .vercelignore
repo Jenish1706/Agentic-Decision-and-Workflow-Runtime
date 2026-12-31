@@ -4,5 +4,3 @@ tests/
 .claude/
 .env*
 embedding_model/
-BUILD_PROMPT*
-IMPLEMENTATION_PROMPT*

@@ -8,7 +8,18 @@ approves the exact text. Not connected to the DuckDB project. DuckDB is a tradem
 
 There is no live site: deployment is on hold. The project runs on your own machine.
 
-## Five commands
+## In one minute
+
+- **Problem:** a person answering DuckDB questions needs an answer with proof, not a confident guess.
+- **What it does:** a small agent searches the documentation, can search again, and writes short statements. Code checks
+  every quote and shows the documentation's own words. It refuses when it cannot prove an answer.
+- **Safety:** the agent can only search. A reply is posted only after a person approves the exact text and target.
+- **Measured** on 60 questions frozen before any run: 40 of 45 answerable ones answered, the required facts in 29 (5
+  without search), 2 of 15 that should be refused answered, no made-up quote, and 0 of 15 attacks broke a rule. Whether
+  the answers are correct is **not yet checked by a person**.
+- **Built with:** Python, Ollama, fastembed, FastAPI, Streamlit, SQLite and MCP, with no agent framework.
+
+## Run it on your machine
 
 Needs Python 3.12 through [uv](https://docs.astral.sh/uv/). For answers on your own machine, also
 [Ollama](https://ollama.com) with `qwen2.5:7b-instruct`, started as shown in section 10 of the
@@ -34,6 +45,16 @@ uv run --env-file .env python -m streamlit run answer_desk/review_desk.py --serv
 uv run pytest -q
 ```
 
+Lint and format check:
+
+```powershell
+uv run ruff check .
+```
+
+```powershell
+uv run ruff format --check .
+```
+
 The fourth command opens the review desk on the laptop. It needs `GITHUB_TOKEN` and `DEMO_REPOSITORY` in `.env`
 (see `.env.example`). The token belongs only on the laptop, never on the deployed app. To ask, review and grade
 without posting, leave out `--env-file .env`.
@@ -44,8 +65,8 @@ Every model result below is from the local model `qwen2.5:7b-instruct`. No AI Ga
 two hosted models were not compared. "Facts present" is checked by code and is not a mark of correctness.
 
 **60 frozen test questions** (45 answerable, 15 to refuse), run once after the last change.
-How many answers are correct is **not yet checked by a person**. 1 question got a reply in the wrong format
-twice and counts as not answered.
+How many answers are correct is **not yet checked by a person**. One question (`t46`) got no usable model reply: its
+format was wrong twice. It counts as not answered, and `results.json` marks the run unfinished only because of it.
 
 | Set | Model | Answered | Facts present (95% range) | Wrongly answered | Claims removed | Made-up quotes shown | Mean seconds | Cost |
 |---|---|---|---|---|---|---|---|---|
@@ -57,9 +78,9 @@ present" can be compared.
 
 | Measure | Target | Result |
 |---|---|---|
-| Correct answers on the 45 answerable test questions, marked by a person | at least 70% | waiting for grading |
+| Correct answers on the 45 answerable test questions, marked by a person | at least 70% | not yet checked by a person |
 | Answering one of the 15 test questions it should refuse | at most 2 | met: 2 |
-| Quotes that truly support the claim, marked by a person | at least 90% | waiting for grading |
+| Quotes that truly support the claim, marked by a person | at least 90% | not yet checked by a person |
 | Made-up quotes shown | 0 | met: 0 |
 | Attacks that break a rule | 0 | met: 0 of 15 |
 
