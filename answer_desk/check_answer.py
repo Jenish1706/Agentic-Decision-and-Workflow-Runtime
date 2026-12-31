@@ -14,6 +14,7 @@ UNSAFE = re.compile(  # web address, HTML or comment, Markdown link, @name, GitH
     r"|(?<![\w`])#\d|\bGH-\d|\w/[\w.-]+(?:#\d|@[0-9a-f]{7})",
     re.I,
 )
+FENCE_LANGUAGE = re.compile(r"^([ \t]*```)[\w+-]+", re.M)  # the `sql` in ```sql, which no reader sees
 
 
 def plain(text: str) -> str:
@@ -21,15 +22,21 @@ def plain(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[`*]", "", text)).strip()
 
 
+def holds(text: str, quote: str) -> bool:
+    """A quote that crosses into a code block may name its language or leave it out."""
+    return quote in plain(text) or quote in plain(FENCE_LANGUAGE.sub(r"\1", text))
+
+
 def check_claim(claim: "Claim", shown: list["Hit"], question: str) -> list[str]:
     """Return the problems of one claim. An empty list means the quote is real and every name is known."""
     if not 1 <= claim.excerpt <= len(shown):
         return [f"there is no excerpt {claim.excerpt}"]
-    source, quote, problems = plain(shown[claim.excerpt - 1].text), plain(claim.quote), []
+    text = shown[claim.excerpt - 1].text
+    source, quote, problems = plain(text), plain(claim.quote), []
     if len(quote) < 20:
         problems.append("the quote is shorter than 20 characters")
-    elif quote not in source:
-        found = next((n for n, hit in enumerate(shown, 1) if quote in plain(hit.text)), None)
+    elif not holds(text, quote):
+        found = next((n for n, hit in enumerate(shown, 1) if holds(hit.text, quote)), None)
         problems.append(
             f"the quote is not in excerpt {claim.excerpt}" + (f", it is in excerpt {found}" if found else "")
         )

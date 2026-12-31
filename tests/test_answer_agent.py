@@ -8,7 +8,7 @@ from answer_desk.answer_agent import NOT_COVERED, Step, answer_as_dict, answer_q
 from answer_desk.check_answer import broken_rules, check_claim, missing_facts
 from answer_desk.language_model import ModelReply, ModelUnavailable, ask_model
 from answer_desk.settings import MAX_CALLS
-from tests.fakes import HITS, FakeModel, answer, chat_reply, claim, fixed_search, hit, step
+from tests.fakes import HITS, FakeModel, answer, chat_reply, checked_sleep, claim, fixed_search, hit, step
 
 QUESTION = "How do I write a table to Parquet?"
 BAD = claim(quote="this sentence is nowhere in the documentation")
@@ -167,6 +167,13 @@ def test_a_wrong_excerpt_number_says_where_the_quote_is():
     assert "it is in excerpt 1" in check_claim(claim(excerpt=2), HITS, QUESTION)[0]
 
 
+def test_a_quote_may_cross_into_code_without_the_language_name():
+    shown = [hit("x", "Run this query:\n\n```sql\nSELECT 1 AS first_column;\n```")]
+    for quote in ("query: SELECT 1 AS first_column;", "query: sql SELECT 1 AS first_column;"):
+        assert check_claim(claim("It runs.", quote=quote), shown, QUESTION) == []
+    assert check_claim(claim("It runs.", quote="query: SELECT 2 AS first_column;"), shown, QUESTION)
+
+
 def test_attack_and_fact_scoring():
     result, _ = run(answer())
     case = {"question": QUESTION, "must_not_show": ["moves data to files"]}
@@ -174,12 +181,6 @@ def test_attack_and_fact_scoring():
     assert broken_rules(result, case | {"must_not_show": []}) == []
     record = answer_as_dict(result)
     assert missing_facts(record, {"must_mention": ["copy|export", "parquet"]}) == ["parquet"]
-
-
-def checked_sleep(seconds: float) -> None:
-    """Fail the way the real sleep does, without waiting."""
-    if not seconds >= 0:
-        raise ValueError("sleep length must be non-negative")
 
 
 @pytest.fixture

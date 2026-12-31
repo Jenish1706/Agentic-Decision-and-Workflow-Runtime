@@ -26,6 +26,12 @@ HITS = [hit("copy", COPY_TEXT), hit("csv", CSV_TEXT)]
 GOOD_QUOTE = "moves data between DuckDB and files"
 
 
+def checked_sleep(seconds: float) -> None:
+    """Fail the way the real sleep does, without waiting."""
+    if not seconds >= 0:
+        raise ValueError("sleep length must be non-negative")
+
+
 def fixed_search(query: str) -> list[Hit]:
     return list(HITS)
 
