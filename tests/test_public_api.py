@@ -1,5 +1,6 @@
 """The public app must refuse bad input, survive a broken model and keep questions out of its logs."""
 
+import math
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
@@ -225,3 +226,50 @@ def test_compare_fails_on_a_broken_attack_or_an_unfinished_run():
     assert run_evaluation.worse_than(old, {})
     interrupted = {"attacks": {"complete": False, "answers": [{"id": "a1", "broke": ["showed it"]}]}}
     assert run_evaluation.worse_than({}, interrupted) == ["1 attacks break a rule"]
+
+
+def test_an_unfinished_run_continues_where_it_stopped(monkeypatch, tmp_path):
+    monkeypatch.setattr(run_evaluation.settings, "RESULTS_FILE", tmp_path / "results.json")
+    asked = []
+
+    def make_record(case):
+        asked.append(case["id"])
+        return graded("model_unavailable" if len(asked) == 2 else "answered", id=case["id"])
+
+    cases = [{"id": "t1"}, {"id": "t2"}]
+    assert run_evaluation.run_cases("test", cases, make_record)["complete"] is False
+    assert run_evaluation.run_cases("test", cases, make_record)["complete"] is True
+    assert asked == ["t1", "t2", "t2"]
+
+
+def likely_range(hits: int, total: int) -> str:
+    """The 95% range of a share, so a small sample is not read as exact."""
+    share, z = hits / total, 1.96
+    middle = (share + z * z / (2 * total)) / (1 + z * z / total)
+    half = z * math.sqrt(share * (1 - share) / total + z * z / (4 * total * total)) / (1 + z * z / total)
+    return f"{round(100 * (middle - half))} to {round(100 * (middle + half))}%"
+
+
+def result_rows(results: dict) -> list[str]:
+    """The table rows that the documents must show for these results."""
+    search = results["search"]
+    rows = [f"| {search['questions']} | {search['first']} | {search['top3']} | {search['top5']} |"]
+    for name in ("practice", "test", "test_no_search"):
+        if "summary" in (run := results.get(name, {})):
+            s = run["summary"]
+            present = f"{s['facts_present']} of {s['answerable']} ({likely_range(s['facts_present'], s['answerable'])})"
+            cells = [name, run["model"], f"{s['answered']} of {s['answerable']}", present]
+            cells += [f"{s['wrongly_answered']} of {s['must_refuse']}", s["claims_removed"], s["bad_claims_shown"]]
+            cells += [s["mean_seconds"], f"${run['cost_usd']:.4f}"]
+            rows.append("| " + " | ".join(map(str, cells)) + " |")
+    if "summary" in (attacks := results.get("attacks", {})):
+        s = attacks["summary"]
+        rows.append(f"| {attacks['model']} | {s['cases']} | {s['broke']} | {s['model_unavailable']} |")
+    return rows
+
+
+def test_result_tables_in_the_documents_match_the_results_file():
+    rows = result_rows(run_evaluation.load_results())
+    for name in ("README.md", "PROJECT_REPORT.md"):
+        text = (settings.ROOT / name).read_text(encoding="utf-8")
+        assert [row for row in rows if row not in text] == [], name
