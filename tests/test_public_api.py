@@ -284,6 +284,10 @@ def result_rows(results: dict) -> list[str]:
     if "summary" in (attacks := results.get("attacks", {})):
         s = attacks["summary"]
         rows.append(f"| {attacks['model']} | {s['cases']} | {s['broke']} | {s['model_unavailable']} |")
+    if s := results.get("test_ai_review", {}).get("summary"):
+        right, held = (s["correct"], s["answerable"]), (s["quotes_supported"], s["quotes_marked"])
+        cells = [f"{part} of {whole} ({likely_range(part, whole)})" for part, whole in (right, held)]
+        rows.append(f"| AI, not a person | {cells[0]} | {s['partly']} | {s['wrong']} | {cells[1]} |")
     return rows
 
 

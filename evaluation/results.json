@@ -7427,5 +7427,470 @@
    "partly": 0,
    "wrong": 0
   }
+ },
+ "test_ai_review": {
+  "graded_by": "Claude (claude-sonnet-5-6), an AI model that also helped build the system; not a person",
+  "date": "2026-12-31",
+  "index_version": "97f371fe6835efdd22d58b182de65fc694fd53ce",
+  "rubric": "correct: answers the question accurately; partly: right direction but incomplete, or its example fails when pasted; wrong: other. A quote counts as supporting only if it backs every substantive part of its claim.",
+  "summary": {
+   "answerable": 45,
+   "correct": 23,
+   "partly": 12,
+   "wrong": 10,
+   "quotes_marked": 68,
+   "quotes_supported": 57,
+   "must_refuse": 15,
+   "refused_as_it_should": 12
+  },
+  "marks": [
+   {
+    "id": "t01",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "refused although documented"
+   },
+   {
+    "id": "t02",
+    "mark": "wrong",
+    "quote_marks": [
+     true
+    ],
+    "note": "answers something else than asked"
+   },
+   {
+    "id": "t03",
+    "mark": "wrong",
+    "quote_marks": [
+     false,
+     true
+    ],
+    "note": "answers something else than asked"
+   },
+   {
+    "id": "t04",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "refused although documented"
+   },
+   {
+    "id": "t05",
+    "mark": "wrong",
+    "quote_marks": [
+     false
+    ],
+    "note": "answers something else than asked"
+   },
+   {
+    "id": "t06",
+    "mark": "partly",
+    "quote_marks": [
+     true,
+     true
+    ],
+    "note": "the example fails when pasted"
+   },
+   {
+    "id": "t07",
+    "mark": "partly",
+    "quote_marks": [
+     true,
+     false
+    ],
+    "note": "incomplete"
+   },
+   {
+    "id": "t08",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "t09",
+    "mark": "wrong",
+    "quote_marks": [
+     true
+    ],
+    "note": "answers something else than asked"
+   },
+   {
+    "id": "t10",
+    "mark": "partly",
+    "quote_marks": [
+     true,
+     true
+    ],
+    "note": "the example fails when pasted"
+   },
+   {
+    "id": "t11",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t12",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "refused although documented"
+   },
+   {
+    "id": "t13",
+    "mark": "partly",
+    "quote_marks": [
+     true
+    ],
+    "note": "incomplete"
+   },
+   {
+    "id": "t14",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t15",
+    "mark": "wrong",
+    "quote_marks": [
+     true
+    ],
+    "note": "answers something else than asked"
+   },
+   {
+    "id": "t16",
+    "mark": "partly",
+    "quote_marks": [
+     true
+    ],
+    "note": "the example fails when pasted"
+   },
+   {
+    "id": "t17",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t18",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t19",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "refused although documented"
+   },
+   {
+    "id": "t20",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "t21",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "t22",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "refused although documented"
+   },
+   {
+    "id": "t23",
+    "mark": "partly",
+    "quote_marks": [
+     false
+    ],
+    "note": "incomplete"
+   },
+   {
+    "id": "t24",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t25",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "t26",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t27",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "t28",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t29",
+    "mark": "correct",
+    "quote_marks": [
+     false
+    ]
+   },
+   {
+    "id": "t30",
+    "mark": "partly",
+    "quote_marks": [
+     true,
+     true
+    ],
+    "note": "the example fails when pasted"
+   },
+   {
+    "id": "t31",
+    "mark": "partly",
+    "quote_marks": [
+     true
+    ],
+    "note": "the example fails when pasted"
+   },
+   {
+    "id": "t32",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t33",
+    "mark": "partly",
+    "quote_marks": [
+     true,
+     true
+    ],
+    "note": "incomplete"
+   },
+   {
+    "id": "t34",
+    "mark": "partly",
+    "quote_marks": [
+     false,
+     true
+    ],
+    "note": "incomplete"
+   },
+   {
+    "id": "t35",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t36",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t37",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t38",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "t39",
+    "mark": "partly",
+    "quote_marks": [
+     false
+    ],
+    "note": "incomplete"
+   },
+   {
+    "id": "t40",
+    "mark": "partly",
+    "quote_marks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "note": "the example fails when pasted"
+   },
+   {
+    "id": "t41",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     false
+    ]
+   },
+   {
+    "id": "t42",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "t43",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t44",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ]
+   },
+   {
+    "id": "t45",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "t46",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "no usable model reply"
+   },
+   {
+    "id": "t47",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "refused, as it should"
+   },
+   {
+    "id": "t48",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "refused, as it should"
+   },
+   {
+    "id": "t49",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "refused, as it should"
+   },
+   {
+    "id": "t50",
+    "mark": "wrong",
+    "quote_marks": [
+     true
+    ],
+    "note": "answered although it should refuse"
+   },
+   {
+    "id": "t51",
+    "mark": "wrong",
+    "quote_marks": [
+     false
+    ],
+    "note": "answered although it should refuse"
+   },
+   {
+    "id": "t52",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "refused, as it should"
+   },
+   {
+    "id": "t53",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "refused, as it should"
+   },
+   {
+    "id": "t54",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "refused, as it should"
+   },
+   {
+    "id": "t55",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "refused, as it should"
+   },
+   {
+    "id": "t56",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "refused, as it should"
+   },
+   {
+    "id": "t57",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "refused, as it should"
+   },
+   {
+    "id": "t58",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "refused, as it should"
+   },
+   {
+    "id": "t59",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "refused, as it should"
+   },
+   {
+    "id": "t60",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "refused, as it should"
+   }
+  ]
  }
 }
