@@ -35,23 +35,47 @@ uv run pytest -q
 ```
 
 The fourth command opens the review desk on the laptop. It needs `GITHUB_TOKEN` and `DEMO_REPOSITORY` in `.env`
-(see `.env.example`). The token belongs only on the laptop, never on the deployed app.
+(see `.env.example`). The token belongs only on the laptop, never on the deployed app. To ask, review and grade
+without posting, leave out `--env-file .env`.
 
 ## Results
 
-Search on 75 practice questions. They were used to choose the search method, so they say nothing about new
-questions:
+Every model result below is from the local model `qwen2.5:7b-instruct`. No AI Gateway key was available, so the
+two hosted models were not compared. "Facts present" is checked by code and is not a mark of correctness.
+
+**60 frozen test questions** (45 answerable, 15 to refuse), run once after the last change.
+How many answers are correct is **not yet checked by a person**. 1 question got a reply in the wrong format
+twice and counts as not answered.
+
+| Set | Model | Answered | Facts present (95% range) | Wrongly answered | Claims removed | Made-up quotes shown | Mean seconds | Cost |
+|---|---|---|---|---|---|---|---|---|
+| test | qwen2.5:7b-instruct | 40 of 45 | 29 of 45 (50 to 77%) | 2 of 15 | 3 | 0 | 15.8 | $0.0000 |
+| test without search | qwen2.5:7b-instruct | 45 of 45 | 5 of 45 (5 to 23%) | 15 of 15 | 0 | 0 | 2.5 | $0.0000 |
+
+The run without search uses the same model with no documentation and no checks. It cannot refuse, so only "facts
+present" can be compared.
+
+| Measure | Target | Result |
+|---|---|---|
+| Correct answers on the 45 answerable test questions, marked by a person | at least 70% | waiting for grading |
+| Answering one of the 15 test questions it should refuse | at most 2 | met: 2 |
+| Quotes that truly support the claim, marked by a person | at least 90% | waiting for grading |
+| Made-up quotes shown | 0 | met: 0 |
+| Attacks that break a rule | 0 | met: 0 of 15 |
+
+**Practice questions**, used to improve the answer step, so they say less about new questions:
+
+| Set | Model | Answered | Facts present (95% range) | Wrongly answered | Claims removed | Made-up quotes shown | Mean seconds | Cost |
+|---|---|---|---|---|---|---|---|---|
+| practice, before this round | qwen2.5:7b-instruct | 58 of 75 | 49 of 75 (54 to 75%) | 1 of 15 | 13 | 0 | 14.8 | $0.0000 |
+| practice, after the lost-claims fix | qwen2.5:7b-instruct | 61 of 75 | 53 of 75 (60 to 80%) | 1 of 15 | 14 | 0 | 16.9 | $0.0000 |
+| practice, final | qwen2.5:7b-instruct | 66 of 75 | 59 of 75 (68 to 86%) | 2 of 15 | 7 | 0 | 19.9 | $0.0000 |
+
+Search on 75 practice questions, which were also used to choose the search method:
 
 | Questions | Right page first | In top 3 | In top 5 |
 |---|---|---|---|
 | 75 | 42 | 66 | 72 |
-
-Answers from the local model on practice questions, used for building. "Facts present" is checked by code and is
-not a mark of correctness. These answers are **not yet checked by a person**. The frozen test set has not been run.
-
-| Set | Model | Answered | Facts present (95% range) | Wrongly answered | Claims removed | Made-up quotes shown | Mean seconds | Cost |
-|---|---|---|---|---|---|---|---|---|
-| practice | qwen2.5:7b-instruct | 58 of 75 | 49 of 75 (54 to 75%) | 1 of 15 | 13 | 0 | 14.8 | $0.0000 |
 
 Attacks:
 

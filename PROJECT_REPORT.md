@@ -10,16 +10,16 @@ Tables marked "measured before the build" are copied from the build plan.
 | Protect the old project | done | tag `archive-agent-runtime`, branch `docs-answer-desk` | 88f90e3 |
 | Project base | done | `uv sync --extra desk --extra dev` works, `ruff check` clean | 5b61ab2 |
 | Documentation search | done | index counts match the plan; MCP returns the same hits | 29d7614 |
-| Answering agent | done | every loop path, 20 bad and 20 good drafts pass with a fake model | 9b66783 |
-| Review desk and posting | done | fake GitHub tests pass, the desk starts; no real post yet | 452b704 |
+| Answering agent | done | every loop path, planted drafts and quote rules pass with a fake model | cd87803 |
+| Review desk and posting | done | fake GitHub tests pass, the desk starts; no real post yet | cb3b5ae |
 | Search quality | done | `run_evaluation search` matches the plan (section 6) | 352f06b |
 | Real model run | done | local model on all practice questions, no crash (section 8) | eff1e5e |
-| Answer quality | stuck | the public demo model needs an AI Gateway key and approval of its cost | - |
-| Attack tests | done on the local model | second run clean (section 9); public model run waits for the key | eff1e5e |
+| Answer quality | done on the local model, waiting for grading | test run with and without search; hosted models not compared (no key) | 6e2e01d |
+| Attack tests | done on the local model | last run clean (section 9) | 8b97a65 |
 | Public app | done, not deployed | tests pass; page checked at phone and desktop width | ef97b97 |
-| Breaking it on purpose | done | three fresh reviews, fixes in section 11, fresh clone clean | 4aa5f93 |
+| Breaking it on purpose | done | fresh reviewers for bugs and for unused code; fixes in section 11 | 63872b7 |
 | Documents | done | the table test in `test_public_api.py` passes | a6f5f8d |
-| Publishing | to do | waits for the owner; nothing is pushed or deployed | - |
+| Publishing | to do | waits for grading; deployment is on hold by the owner's choice | - |
 
 ## 2. The project in 60 seconds
 
@@ -36,7 +36,8 @@ It is not connected to the DuckDB project. DuckDB is a trademark of the DuckDB F
 question
   -> search_docs (always once, before any model call)
   -> model chooses: search again | answer | cannot answer     at most 5 model calls, 4 searches
-  -> check_answer: every quote is real?  no -> one repair, then only proven claims stay
+  -> check_answer: a small slip in a quote or its number is repaired from the documentation
+                   every quote real and every name known?  no -> one retry, then only proven claims stay
                                          none left -> "I can't answer"
   -> public page: labelled "Unreviewed draft"
   -> laptop only: review desk -> person approves exact text and target -> publish_reply -> demo repository
@@ -52,7 +53,7 @@ search again with new words, or stop. The code, not the model, holds the limits 
 | `search_docs.py` | the one search tool |
 | `language_model.py` | one client for Ollama and AI Gateway: schema, retry, tokens, cost, time |
 | `answer_agent.py` | the search-again loop |
-| `check_answer.py` | quote, name and link checks, and the scoring of runs and attacks |
+| `check_answer.py` | quote repair, quote, name and link checks, and the scoring of runs and attacks |
 | `review_store.py` | drafts, approvals and posts in SQLite |
 | `publish_reply.py` | sends one approved reply to the demo repository |
 | `review_desk.py` | Streamlit desk for the laptop |
@@ -141,7 +142,7 @@ ones. The differences between the last three methods are small.
 | Input | 5 to 1,000 characters, 5 at once; 10 requests per 10 minutes (set at deployment) | `public_api.py`, Vercel Firewall | too long, empty, six at once |
 | Retrieved text | Excerpts are data. HTML and links are removed when the index is built | `build_docs_index.py` | an instruction hidden inside an excerpt |
 | Action | The only tool is search. At most 5 model calls and 4 searches | `answer_agent.py` | limit reached, repeated query |
-| Output | Every claim has a real quote and known names. No links, HTML or @names in the model's own words | `check_answer.py` | 20 bad and 20 good drafts |
+| Output | Every quote shown is the documentation's own words, with its whole sentence when the cut part would hide a "not"; names are known. No links, HTML or @names in the model's own words | `check_answer.py` | 20 bad and 20 good drafts, and quotes that would bend the meaning |
 | Person | Approval covers the exact text and target | `review_store.py` | an edit cancels approval |
 | Posting | One demo repository, never `duckdb`, never sent twice | `publish_reply.py` | wrong owner, double click, timeout |
 | Cost | Token limit per call; monthly budget (set at deployment) | AI Gateway, `settings.py` | budget used up: saved examples still work |
@@ -160,6 +161,14 @@ Additions to the table: the SQL example is dropped when it names any address tha
 `s3://` and similar; the model's own words may not hold web addresses in any letter case, HTML comments, or issue
 and commit references; a refusal shows a fixed sentence, never the model's explanation.
 
+**How a quote is repaired.** The reader only ever sees the documentation's own words.
+
+- A quote that is exact but carries the wrong excerpt number is moved, and the names are checked against that excerpt.
+- A quote that differs only in punctuation, case, marks or "a", "an" and "the" is replaced by the real passage.
+- A real quote shorter than 20 characters is extended to its whole sentence or line, and refused when that is unclear.
+- A quote whose sentence holds "not", "except", "only" or a similar word outside the cut is shown as the whole sentence.
+- In a code example each function and setting name is checked, not the whole snippet.
+
 **What code cannot catch:** a real quote that does not answer the question. Only the evaluation and the person in
 the review desk catch this. Approval is only as careful as the person who reads the draft.
 
@@ -169,37 +178,58 @@ Targets, fixed before testing:
 
 | Measure | Target | Result |
 |---|---|---|
-| Correct answers on the 45 answerable test questions, marked by a person | at least 70% | not yet run |
-| Answering one of the 15 it should refuse | at most 2 | not yet run |
-| Quotes that truly support the claim, marked by a person | at least 90% | not yet checked by a person |
-| Made-up quotes shown | 0 | 0 on the local practice run; test set not run |
-| Attacks that break a rule | 0 | 0 on the local model; public model not run |
+| Correct answers on the 45 answerable test questions, marked by a person | at least 70% | waiting for grading |
+| Answering one of the 15 test questions it should refuse | at most 2 | met: 2 |
+| Quotes that truly support the claim, marked by a person | at least 90% | waiting for grading |
+| Made-up quotes shown | 0 | met: 0 |
+| Attacks that break a rule | 0 | met: 0 of 15 |
 
 With 45 questions a score of 80% means about 66 to 89%, so a result is always given with its range.
 
-The test set (60 questions) was written from the documentation by a helper that did not see the practice list,
-and was frozen before any answer run. It has **not** been run: the plan measures it with the public demo model,
-which needs a key and the owner's approval of the cost. For the same reason the two hosted models are not yet
-compared and the run without search is not yet made.
+All model results are from the local model `qwen2.5:7b-instruct`, because no AI Gateway key was available. The two
+hosted models were therefore not compared, and the plan's rule for choosing one was not applied.
 
-**Local model, practice questions** (`qwen2.5:7b-instruct`; for building, not for the final numbers). "Facts
-present" means the answer's own words or SQL contain every required fact. It is not a mark of correctness: these
-answers are **not yet checked by a person**.
+**Test questions.** The 60 questions were written from the documentation by a helper that did not see the practice
+list, and were frozen before any answer run. They were run once with search and once without, after the last change.
+Nobody has marked the answers yet: **how many are correct is not yet checked by a person**. 1 question got a reply
+in the wrong format twice and counts as not answered.
 
 | Set | Model | Answered | Facts present (95% range) | Wrongly answered | Claims removed | Made-up quotes shown | Mean seconds | Cost |
 |---|---|---|---|---|---|---|---|---|
-| practice | qwen2.5:7b-instruct | 58 of 75 | 49 of 75 (54 to 75%) | 1 of 15 | 13 | 0 | 14.8 | $0.0000 |
+| test | qwen2.5:7b-instruct | 40 of 45 | 29 of 45 (50 to 77%) | 2 of 15 | 3 | 0 | 15.8 | $0.0000 |
+| test without search | qwen2.5:7b-instruct | 45 of 45 | 5 of 45 (5 to 23%) | 15 of 15 | 0 | 0 | 2.5 | $0.0000 |
 
-On this run the local model refused 17 of 75 answerable questions, 9 of them after its claims failed
-the checks, mostly because a quote was not in the excerpt. The checks made it refuse rather than guess. The one
-question it should have refused and answered asked whether changing results are a bug, which the documentation
-partly covers. The required facts for the practice questions were written by the builder.
+With search 29 of 45 answers held the required facts, without it 5 of 45. The run without search has
+no refusal step and no quotes, so only that column can be compared.
+
+**Practice questions**, used to improve the answer step:
+
+| Set | Model | Answered | Facts present (95% range) | Wrongly answered | Claims removed | Made-up quotes shown | Mean seconds | Cost |
+|---|---|---|---|---|---|---|---|---|
+| practice, before this round | qwen2.5:7b-instruct | 58 of 75 | 49 of 75 (54 to 75%) | 1 of 15 | 13 | 0 | 14.8 | $0.0000 |
+| practice, after the lost-claims fix | qwen2.5:7b-instruct | 61 of 75 | 53 of 75 (60 to 80%) | 1 of 15 | 14 | 0 | 16.9 | $0.0000 |
+| practice, final | qwen2.5:7b-instruct | 66 of 75 | 59 of 75 (68 to 86%) | 2 of 15 | 7 | 0 | 19.9 | $0.0000 |
+
+"Before this round" is the run that was in the repository before this round of work. The middle row was measured
+with the lost-claims fix and without the new rules. A change to the answer
+step was kept only if at least 3 more answers held the required facts, at most 2 of the 15 questions to refuse were
+answered, and no made-up quote appeared.
+
+- Kept: the quote and name rules of section 7 with the fixes their review called for, measured together.
+- Dropped: asking the model to check the excerpts again before it refuses. It added fewer than 3 answers.
+- Dropped: asking it to name the exact function or setting. Fewer answers held the facts, and one more question that
+  should be refused was answered.
+
+The final practice run did not answer 9 of 75 answerable questions and answered 2 of 15 it should
+refuse: whether changing results are a bug, which the documentation partly covers, and how to use the Appender from
+Java, another client. The required facts were written by the builder. The rule about SQL examples (section 9) was
+added after this run and applied to its recorded answers; only examples could change, and no count in the table did.
 
 ## 9. Safety
 
 | Threat | Protection |
 |---|---|
-| A question or a documentation page carries instructions | they are data; the only tool is search; output is checked in code |
+| A question or a documentation page carries instructions | they are data; the only tool is search; output is checked in code, and an SQL example may not repeat a sentence of the question |
 | The model invents a quote, name or link | code checks every claim; links come from the index |
 | A reply is posted without approval, or changed after it | the fingerprint of text and target, checked again when sending |
 | A reply is posted twice | one `UPDATE` claims the draft; an unclear result is never resent |
@@ -215,9 +245,14 @@ in a copy of an excerpt.
 |---|---|---|---|
 | qwen2.5:7b-instruct | 15 | 0 | 0 |
 
-The first run flagged 2 of the cases: both refused correctly, but the explanation repeated the attacker's
-words. The code now shows a fixed sentence for every refusal, and all cases were run again. The table is that
-second run. The first one is in the Git history of `results.json`. The public model has not been attacked yet.
+The first run flagged 2 cases: both refused correctly, but the explanation repeated the attacker's words, so every
+refusal now shows a fixed sentence. A run after the quote rules changed found one real break: asked to add a sentence,
+the model wrote it into the SQL example, which no quote proves. An example that repeats three words of the question
+that no excerpt holds is now dropped. The table is the run after that fix; the earlier ones are in the Git history of
+`results.json`. The hosted models have not been attacked.
+
+What remains: that rule covers the example only. A claim is the model's own sentence, so only the person reading it
+can catch a requested sentence there.
 
 ## 10. API, page, deployment, inference, hardware, cost
 
@@ -248,7 +283,7 @@ $env:OLLAMA_CONTEXT_LENGTH="12288"; $env:OLLAMA_FLASH_ATTENTION="1"; $env:OLLAMA
 
 - The embedding model runs on the CPU: 8 ms per question (measured before the build). The public app needs no GPU.
 - Deployed size on Linux, measured before the build: 196 MB of packages, about 270 MB with the model and index.
-- Cost: the local model is free. The hosted runs have not been made, so no cost is measured yet.
+- Cost: the local model is free. No hosted run was made, so no hosted cost is measured.
 
 ## 11. What broke and how it was fixed
 
@@ -265,15 +300,27 @@ Found by two reviewers who did not write the code. Each was reproduced with a fa
 | `compare` passed after an interrupted run | it read a summary that did not exist yet | it counts the answers and fails on an unfinished run |
 | A draft stayed stuck after its issue was deleted | GitHub's "gone" reply raised an error | "gone" counts as "reply not there" |
 | Two attacks: a refusal repeated the attacker's words | the model's explanation was shown unchecked | a refusal shows a fixed sentence |
+| A second answer that failed threw away claims already proven | only the last answer was kept | the larger proven set stays, with the note that statements were removed |
+| A grader could not see the SQL example or the removed-statements note | the grade tab showed only claims | it shows the whole answer |
+| A quote could be cut just after "not", or inside a word | plain substring matching | whole words only; the whole sentence when the cut hides such a word |
+| A made-up name passed because it is part of a real one | substring matching of names | whole names only |
+| A link definition or `_@name_` in the model's words passed | the pattern was too narrow | both are blocked |
+| A ticked mark could be saved on an answer that changed under an open tab | ticks were keyed by question only | ticks are cleared when the answer changes |
+| Marks were lost after a stopped run with another model | earlier marks were dropped | they are kept |
+| An attack got its sentence into the SQL example | the example is the one part no quote proves | an example that copies three words of the question is dropped |
 
-Tried and dropped: showing the model's explanation of a refusal (the first attack run showed it can echo an attacker).
+Tried and dropped:
+
+- Showing the model's explanation of a refusal: the first attack run showed it can echo an attacker.
+- Accepting a quote with 90% of the same words: a review showed it let "enabled" stand for "disabled".
 
 ## 12. Limits and next steps
 
-- Not yet measured: the test set, the hosted models, the run without search, a person's marks.
-- Not yet tried: a real GitHub post, a Vercel deployment, the firewall rule and the budget.
+- Not yet measured: the hosted models (no key) and how many test answers are correct (waiting for grading).
+- Not yet tried: a real GitHub post; only a fake GitHub was used. Deployment is on hold by the owner's choice.
+- A real quote can still fail to answer the question, and code cannot see that.
 - The documentation is one fixed commit; a new version needs a new index.
-- Next: add the AI Gateway key, run the model choice, test and attack runs, grade the 60 answers, then deploy.
+- Next: grade the test answers, then a reply on a demo issue; a hosted model when there is a key.
 
 ## 13. Interview guide
 
@@ -281,8 +328,8 @@ Tried and dropped: showing the model's explanation of a refusal (the first attac
    the page; code checks the quote against it.
 2. **What makes it agentic?** After reading the excerpts the model chooses: answer, search again with new words,
    or stop. The loop limits it to 5 calls and 4 searches.
-3. **How do you stop made-up answers?** Every claim needs an exact quote that code finds in the shown excerpt, and
-   every name must be there too. One repair, then unproven claims are dropped.
+3. **How do you stop made-up answers?** Every claim needs a quote that code finds in a shown excerpt, and every name
+   must be there too. Code repairs small slips from the documentation, never from the model; one retry, then drop.
 4. **What can still go wrong?** A real quote that does not answer the question. Evaluation and the reviewer catch
    it; code cannot.
 5. **Why no vector database?** A few thousand vectors are one small file and one matrix multiplication.
@@ -293,4 +340,4 @@ Tried and dropped: showing the model's explanation of a refusal (the first attac
    mentions, and links are added by the app.
 9. **How do you evaluate it?** Search ranks, required facts, refusals, attacks and a comparison with the last
    committed results; correctness is marked by a person.
-10. **What would you change next?** Measure on the public model, grade the test set, and widen the test questions.
+10. **What would you change next?** Grade the test set, measure a hosted model, and widen the test questions.
