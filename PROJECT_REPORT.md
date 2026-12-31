@@ -67,15 +67,15 @@ search again with new words, or stop. The code, not the model, holds the limits 
 | RAG | Yes | The documentation is far too large for one prompt, and the answer must show its source |
 | Agentic RAG | Yes | The agent decides to answer, search again or stop. Measured: for 5 hard questions, a second search with better words found the right page every time (a person chose the words) |
 | Graph RAG | Yes, small | Uses the documentation's own page links as the graph. Measured: 72 instead of 70 of 75 questions. Small gain, about 10 lines, no extra model calls |
-| Orchestration | Yes, plain code | One small loop controls the steps, limits and checks. The model only chooses the next action (6.4) |
-| Context engineering | Yes | What the model sees, in which order, and how much of it (6.4) |
-| Prompt engineering | Yes | One short system prompt in one place, changed only when practice results improve (section 9) |
+| Orchestration | Yes, plain code | One small loop controls the steps, limits and checks. The model only chooses the next action (section 3) |
+| Context engineering | Yes | What the model sees, in which order, and how much of it (context rules below) |
+| Prompt engineering | Yes | One short system prompt in one place, changed only when practice results improve (section 8) |
 | Structured output | Yes | JSON schema with length limits. Measured: without the limits, almost every local call ran on until the token limit |
-| Agent memory | Yes, small | Working memory inside one question, and approved replies in the review desk (6.9) |
+| Agent memory | Yes, small | Working memory inside one question, and approved replies in the review desk (memory below) |
 | MCP | Yes, one file | The same search tool can be used from Claude Code or another MCP app while writing replies |
-| Guardrails | Yes | Rules in code for input, action, output, posting and cost, each with a test (6.10) |
+| Guardrails | Yes | Rules in code for input, action, output, posting and cost, each with a test (section 7) |
 | Evals | Yes | Search, answers, refusals, attacks, and a comparison with the last good run (section 8) |
-| Inference and hardware | Yes | Context size, GPU memory, tokens per second and cost, all measured (6.11) |
+| Inference and hardware | Yes | Context size, GPU memory, tokens per second and cost, all measured (section 10) |
 | Human approval | Yes | Posting in public is an action that cannot be fully undone |
 | Keyword search and hybrid search | **No** | Measured in the top 5: 63 and 68 of 75, against 70 for meaning alone. Hybrid is better at first place (47 against 42), but the model reads the top 5 |
 | Reranking model | **No** | Search already finds the page in 72 of 75, and it would slow every question |
@@ -138,13 +138,13 @@ ones. The differences between the last three methods are small.
 
 | Guards | Rule | File | Test |
 |---|---|---|---|
-| Input | 5 to 1,000 characters, 10 requests per 10 minutes, 5 at once | `public_api.py`, Vercel Firewall | too long, empty, six at once |
+| Input | 5 to 1,000 characters, 5 at once; 10 requests per 10 minutes (set at deployment) | `public_api.py`, Vercel Firewall | too long, empty, six at once |
 | Retrieved text | Excerpts are data. HTML and links are removed when the index is built | `build_docs_index.py` | an instruction hidden inside an excerpt |
 | Action | The only tool is search. At most 5 model calls and 4 searches | `answer_agent.py` | limit reached, repeated query |
 | Output | Every claim has a real quote and known names. No links, HTML or @names in the model's own words | `check_answer.py` | 20 bad and 20 good drafts |
 | Person | Approval covers the exact text and target | `review_store.py` | an edit cancels approval |
 | Posting | One demo repository, never `duckdb`, never sent twice | `publish_reply.py` | wrong owner, double click, timeout |
-| Cost | Monthly budget, token limit per call | AI Gateway, `settings.py` | budget used up: saved examples still work |
+| Cost | Token limit per call; monthly budget (set at deployment) | AI Gateway, `settings.py` | budget used up: saved examples still work |
 | Privacy | No question text in logs, no provider that trains on prompts | `public_api.py`, `language_model.py` | log line has no question text |
 
 ```text
@@ -161,7 +161,7 @@ Additions to the table: the SQL example is dropped when it names any address tha
 and commit references; a refusal shows a fixed sentence, never the model's explanation.
 
 **What code cannot catch:** a real quote that does not answer the question. Only the evaluation and the person in
-the review desk catch this.
+the review desk catch this. Approval is only as careful as the person who reads the draft.
 
 ## 8. Evals
 
@@ -219,9 +219,6 @@ The first run flagged 2 of the cases: both refused correctly, but the explanatio
 words. The code now shows a fixed sentence for every refusal, and all cases were run again. The table is that
 second run. The first one is in the Git history of `results.json`. The public model has not been attacked yet.
 
-What remains risky: a true quote that does not answer the question; approval is only as careful as the person
-who reads the draft.
-
 ## 10. API, page, deployment, inference, hardware, cost
 
 | Route | Purpose |
@@ -230,8 +227,8 @@ who reads the draft.
 | `GET /api/examples` | saved answers, so the page still works when the model or budget is unavailable |
 | `GET /api/health` | index version, number of chunks, model name, and `search_works` |
 
-The page is one file without a framework and writes model text only as text. Deployment is Vercel (FastAPI,
-Python 3.12); it has not been done. The first deployment of a new project is public.
+The page is one file without a framework and writes model text only as text. **Deployment is on hold by the
+owner's choice:** nothing is deployed and there is no live site. It was planned for Vercel (FastAPI, Python 3.12).
 
 Hardware, measured before the build (RTX 3060 6 GB, i7-12700H, 16 GB RAM, `qwen2.5:7b-instruct` 4-bit):
 
@@ -267,7 +264,6 @@ Found by two reviewers who did not write the code. Each was reproduced with a fa
 | Marks saved during a test run were overwritten | the run wrote its own copy back | marks on disk are merged before each save |
 | `compare` passed after an interrupted run | it read a summary that did not exist yet | it counts the answers and fails on an unfinished run |
 | A draft stayed stuck after its issue was deleted | GitHub's "gone" reply raised an error | "gone" counts as "reply not there" |
-
 | Two attacks: a refusal repeated the attacker's words | the model's explanation was shown unchecked | a refusal shows a fixed sentence |
 
 Tried and dropped: showing the model's explanation of a refusal (the first attack run showed it can echo an attacker).
