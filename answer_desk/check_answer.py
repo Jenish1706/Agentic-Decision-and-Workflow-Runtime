@@ -15,6 +15,15 @@ CODE_NAME = re.compile(  # in a code example: read_csv(, memory_limit, SET threa
     r"|(?<!\S)(--?[a-z][\w-]*)",
     re.I,
 )
+CODE = re.compile(r"^[ \t]*```[^\n]*\n(.*?)^[ \t]*```|`([^`\n]+)`", re.M | re.S)  # code block or inline
+CODE_TOKEN = re.compile(r"'(?:[^']|'')*'|\"[^\"]*\"|--(?=\s|$)[^\n]*|\w+|[^\w\s]", re.M)
+SQL_WORDS = set(
+    "add after all alter analyze and as asc attach before by call case checkpoint column copy create cross database "
+    "delete desc describe detach distinct drop each else end explain export false for from full function group having "
+    "import in index inner insert install into is join left like limit load macro not null offset on or order outer "
+    "over partition pivot pragma qualify recursive replace right row sample select set show statement summarize table "
+    "then to trigger true type union unpivot update using vacuum values view when where window with".split()
+)
 ADDRESS = re.compile(r"(?:[a-z][a-z0-9+.-]*://|www\.)[^\s'\"`)]+", re.I)  # also s3://, gs://
 UNSAFE = re.compile(  # web address, HTML or comment, Markdown link, @name, GitHub issue or commit reference
     r"https?://|www\.|<!|</?[a-z][^>]*>|\]\(|\]:|(?<![a-z0-9])@\w"
@@ -178,15 +187,44 @@ def check_claim(claim: "Claim", shown: list["Hit"], question: str) -> list[str]:
     return problems
 
 
+def statements(code: str) -> list[list[str]]:
+    """The tokens of each statement without comments. A dot command of the shell ends with its line."""
+    tokens = CODE_TOKEN.findall(re.sub(r"(?m)^([ \t]*\.\w[^\n]*)$", r"\1;", code))
+    parts = " ".join(t.replace(" ", "\0") for t in tokens if not t.startswith("--")).split(";")
+    return [[t.replace("\0", " ") for t in part.split()] for part in parts if part.strip()]
+
+
+def same_code(mine: list[str], theirs: list[str], question: str) -> bool:
+    """Equal, except where a table, column or value of the excerpt was swapped for one the question names."""
+    if len(mine) != len(theirs):
+        return False
+    for place, (new, old) in enumerate(zip(mine, theirs, strict=True)):
+        if new.lower() == old.lower():
+            continue
+        after = theirs[place + 1] if place + 1 < len(theirs) else ""
+        name = new.strip("'\"").lower()
+        before = theirs[place - 1].lower() if place else ""
+        called = old[0] not in "'\"" and (
+            after in ("=", ":") or after == "(" and before not in ("table", "into", "view")
+        )
+        if called or old.lower() in SQL_WORDS or not re.match(r"['\"\w]", old):
+            return False  # a statement, function, option or mark may not change
+        if not name or len(name.split()) > 2 or not stands(name, question.lower()):  # a value, not a sentence
+            return False
+    return True
+
+
+def from_excerpts(sql: str, shown: list["Hit"], question: str) -> bool:
+    """The model may show documented code only; nothing here ever runs it."""
+    blocks = (a or b for hit in shown for a, b in CODE.findall(CALLOUT.sub("", hit.text)))
+    known = [statement for block in blocks for statement in statements(block)]
+    return all(any(same_code(mine, theirs, question) for theirs in known) for mine in statements(sql))
+
+
 def unsafe_example(sql: str, shown: list["Hit"], question: str) -> bool:
-    """No quote proves an example, so it may bring no unknown address and no sentence the question asked for."""
+    """No quote proves an example, so it may only be documented code with no address the excerpts lack."""
     known = " ".join(hit.text for hit in shown)
-    if any(address not in known for address in ADDRESS.findall(sql)):
-        return True
-    words, asked, documented = (re.findall(r"\w+", text.lower()) for text in (sql, question, known))
-    asked, documented = f" {' '.join(asked)} ", f" {' '.join(documented)} "
-    phrases = (f" {' '.join(words[i : i + 3])} " for i in range(len(words) - 2))
-    return any(phrase in asked and phrase not in documented for phrase in phrases)
+    return not from_excerpts(sql, shown, question) or any(address not in known for address in ADDRESS.findall(sql))
 
 
 def missing_facts(record: dict, question: dict) -> list[str]:
