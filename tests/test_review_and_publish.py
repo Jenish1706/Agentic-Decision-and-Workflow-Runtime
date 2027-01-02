@@ -210,7 +210,7 @@ def offline(monkeypatch):
     monkeypatch.setattr(search_docs, "embed_question", lambda text: VECTOR)
     monkeypatch.setattr(search_docs, "index_info", lambda: {"index_version": settings.DOCS_COMMIT})
     test_answer = ANSWER | {"id": "t1", "question": "A test question?"}
-    monkeypatch.setattr(run_evaluation, "load_results", lambda: {"test": {"answers": [test_answer]}})
+    monkeypatch.setattr(run_evaluation, "load_results", lambda: {"final_test": {"answers": [test_answer]}})
 
 
 def button(app, label):
@@ -278,7 +278,7 @@ def test_a_deleted_issue_does_not_trap_a_draft(db):
 def test_a_changed_answer_cannot_get_the_mark_ticked_for_the_old_one(db, offline, monkeypatch):
     marks, answers = [], [ANSWER | {"id": "t1", "question": "A test question?"}]
     monkeypatch.setattr(run_evaluation, "save_mark", lambda *args: marks.append(args))
-    monkeypatch.setattr(run_evaluation, "load_results", lambda: {"test": {"answers": [answers[-1]]}})
+    monkeypatch.setattr(run_evaluation, "load_results", lambda: {"final_test": {"answers": [answers[-1]]}})
     app = AppTest.from_file(DESK, default_timeout=30).run()
     app.text_input(key="reviewer").input("Ann").run()
     app.radio(key="q-t1-0").set_value("yes"), app.radio(key="mark-t1").set_value("correct")

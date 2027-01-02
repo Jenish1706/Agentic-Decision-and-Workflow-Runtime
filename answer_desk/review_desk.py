@@ -219,7 +219,7 @@ def sent_tab(db: sqlite3.Connection, reviewer: str) -> None:
 
 def grade_tab(reviewer: str) -> None:
     """A person marks test answers. Nothing is preselected, so no mark happens by accident."""
-    answers = {a["id"]: a for a in run_evaluation.load_results().get("test", {}).get("answers", [])}
+    answers = {a["id"]: a for a in run_evaluation.load_results().get(run_evaluation.EXAM, {}).get("answers", [])}
     if not answers:
         st.info("There are no test answers yet. Run the evaluation first.")
         return

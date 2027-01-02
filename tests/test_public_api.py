@@ -213,20 +213,20 @@ def test_a_mark_is_kept_only_for_exactly_the_same_answer():
 def test_a_mark_saved_during_a_run_is_not_overwritten_and_is_counted(monkeypatch, tmp_path):
     path = tmp_path / "results.json"
     monkeypatch.setattr(run_evaluation.settings, "RESULTS_FILE", path)
-    run_evaluation.save_run("test", {"answers": [graded()]})
+    run_evaluation.save_run("final_test", {"answers": [graded()]})
     run_evaluation.save_mark("t1", "correct", [True], "Ann")
-    saved = run_evaluation.load_results()["test"]
+    saved = run_evaluation.load_results()["final_test"]
     assert saved["summary"]["correct"] == 1 and saved["summary"]["quotes_supported"] == 1
-    run_evaluation.save_run("test", {"answers": [graded()]})
-    assert run_evaluation.load_results()["test"]["answers"][0]["mark"] == "correct"
+    run_evaluation.save_run("final_test", {"answers": [graded()]})
+    assert run_evaluation.load_results()["final_test"]["answers"][0]["mark"] == "correct"
 
 
 def test_marks_survive_a_stopped_run_with_another_model(monkeypatch, tmp_path):
     monkeypatch.setattr(run_evaluation.settings, "RESULTS_FILE", tmp_path / "results.json")
     monkeypatch.setattr(run_evaluation.settings, "model_name", lambda: "model-a")
     stopped = {"model": "model-b", "complete": False, "earlier_marks": {"t1": graded(**MARK)}, "answers": []}
-    run_evaluation.save_run("test", stopped)
-    run = run_evaluation.run_cases("test", [{"id": "t1"}], lambda case: graded())
+    run_evaluation.save_run("final_test", stopped)
+    run = run_evaluation.run_cases("final_test", [{"id": "t1"}], lambda case: graded())
     assert run["answers"][0]["mark"] == "correct"
 
 
@@ -247,8 +247,8 @@ def test_an_unfinished_run_continues_where_it_stopped(monkeypatch, tmp_path):
         return graded("model_unavailable" if len(asked) == 2 else "answered", id=case["id"])
 
     cases = [{"id": "t1"}, {"id": "t2"}]
-    assert run_evaluation.run_cases("test", cases, make_record)["complete"] is False
-    assert run_evaluation.run_cases("test", cases, make_record)["complete"] is True
+    assert run_evaluation.run_cases("final_test", cases, make_record)["complete"] is False
+    assert run_evaluation.run_cases("final_test", cases, make_record)["complete"] is True
     assert asked == ["t1", "t2", "t2"]
 
 
