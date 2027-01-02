@@ -7966,7 +7966,35 @@
      "refusals_wrong": 1,
      "quotes_supported": "121 of 160"
     }
+   },
+   {
+    "change": "ask that each quote support its whole claim",
+    "kept": false,
+    "questions_changed": 81,
+    "wrongly_answered_before_and_after": [
+     2,
+     2
+    ],
+    "facts_present_before_and_after": [
+     84,
+     79
+    ],
+    "blind_graded_before": {
+     "correct": 48,
+     "partly": 17,
+     "wrong": 15,
+     "refusals_wrong": 1,
+     "quotes_supported": "103 of 144"
+    },
+    "blind_graded_after": {
+     "correct": 46,
+     "partly": 14,
+     "wrong": 20,
+     "refusals_wrong": 1,
+     "quotes_supported": "92 of 143"
+    }
    }
-  ]
+  ],
+  "not_tried": "one more search before refusing: skipped at the owner's request"
  }
 }
