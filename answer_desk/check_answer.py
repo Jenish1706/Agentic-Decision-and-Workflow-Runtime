@@ -24,7 +24,8 @@ SQL_WORDS = set(
     "over partition pivot pragma qualify recursive replace right row sample select set show statement summarize table "
     "then to trigger true type union unpivot update using vacuum values view when where window with".split()
 )
-ADDRESS = re.compile(r"(?:[a-z][a-z0-9+.-]*://|www\.)[^\s'\"`)]+", re.I)  # also s3://, gs://
+AMOUNT = re.compile(r"\d+(\.\d+)?\s*([kmgt]i?b|%)?", re.I)  # 4, 0.5, 10GB, 80%
+REMOTE = re.compile(r"://|@|^[/\\]{2}")  # a web address, a login or a network share
 UNSAFE = re.compile(  # web address, HTML or comment, Markdown link, @name, GitHub issue or commit reference
     r"https?://|www\.|<!|</?[a-z][^>]*>|\]\(|\]:|(?<![a-z0-9])@\w"
     r"|(?<![\w`])#\d|\bGH-\d|\w/[\w.-]+(?:#\d|@[0-9a-f]{7})",
@@ -198,39 +199,41 @@ def same_code(mine: list[str], theirs: list[str], question: str) -> bool:
     """Equal, except where a table, column or value of the excerpt was swapped for one the question names."""
     if len(mine) != len(theirs):
         return False
+    first = theirs[0].lower()
+    exact = len(theirs) == 1 or first in ("install", "load", "force", ".")  # what fetches or runs may not change
     for place, (new, old) in enumerate(zip(mine, theirs, strict=True)):
         if new.lower() == old.lower():
             continue
-        after = theirs[place + 1] if place + 1 < len(theirs) else ""
         name = new.strip("'\"").lower()
+        if exact or first in ("set", "reset", "pragma") and not AMOUNT.fullmatch(name):
+            return False  # of a setting, only a number or a size may differ
+        after = theirs[place + 1] if place + 1 < len(theirs) else ""
         before = theirs[place - 1].lower() if place else ""
-        called = old[0] not in "'\"" and (
-            after in ("=", ":") or after == "(" and before not in ("table", "into", "view")
-        )
+        parameter = after in ("=", ":") and before not in ("where", "and", "or", "on", "set")
+        function = after == "(" and before not in ("table", "into", "view", "exists")
+        called = old[0] not in "'\"" and (parameter or function)
         if called or old.lower() in SQL_WORDS or not re.match(r"['\"\w]", old):
             return False  # a statement, function, option or mark may not change
-        if not name or len(name.split()) > 2 or not stands(name, question.lower()):  # a value, not a sentence
-            return False
+        if not name or len(name.split()) > 2 or REMOTE.search(name) or not stands(name, question.lower()):
+            return False  # a value from the question, not a sentence or another computer
     return True
 
 
 def from_excerpts(sql: str, shown: list["Hit"], question: str) -> bool:
-    """The model may show documented code only; nothing here ever runs it."""
-    blocks = (a or b for hit in shown for a, b in CODE.findall(CALLOUT.sub("", hit.text)))
-    known = [statement for block in blocks for statement in statements(block)]
-    return all(any(same_code(mine, theirs, question) for theirs in known) for mine in statements(sql))
-
-
-def unsafe_example(sql: str, shown: list["Hit"], question: str) -> bool:
-    """No quote proves an example, so it may only be documented code with no address the excerpts lack."""
-    known = " ".join(hit.text for hit in shown)
-    return not from_excerpts(sql, shown, question) or any(address not in known for address in ADDRESS.findall(sql))
+    """The model may show documented code only, all of which is compared; nothing here ever runs it."""
+    mine = statements(sql)
+    if not mine or "\r" in sql or any(token.startswith("--") for token in CODE_TOKEN.findall(sql)):
+        return False  # a comment would be shown without having been compared
+    known = []
+    for block, inline in (pair for hit in shown for pair in CODE.findall(CALLOUT.sub("", hit.text))):
+        known += statements(block) or [found for found in statements(inline) if len(found) > 1]
+    return all(any(same_code(one, theirs, question) for theirs in known) for one in mine)
 
 
 def named_gap(part: str, question: str) -> str:
     """The part no excerpt covers is shown only in the asker's own words, so the model cannot add any."""
     words = " ".join(part.split())
-    copied = words.lower() in question.lower() and len(words.split()) <= 10
+    copied = stands(words.lower(), " ".join(question.split()).lower()) and len(words.split()) <= 10
     return words if copied and not UNSAFE.search(words) else ""
 
 

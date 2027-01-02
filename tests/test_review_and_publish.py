@@ -9,7 +9,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from answer_desk import answer_agent, check_answer, publish_reply, review_store, run_evaluation, search_docs, settings
-from tests.fakes import FakeGitHub
+from tests.fakes import ASKED, FakeGitHub, FakeModel, answer, claim, fixed_search, step
 
 DESK = str(settings.ROOT / "answer_desk" / "review_desk.py")
 VECTOR = np.array([1.0, 0.0], dtype=np.float32)
@@ -185,6 +185,13 @@ def outside_code(markdown):
             outside.append(line)
     assert not fence
     return "\n".join(outside)
+
+
+def test_a_named_gap_stays_with_the_proven_claims_and_the_saved_example():
+    first = answer(claim(), claim(text="Use `VACUUM`.")).model_copy(update={"uncovered": "to excel"})
+    kept = answer_agent.answer_question(ASKED, fixed_search, FakeModel(first, step("cannot_answer")))
+    record = answer_agent.answer_as_dict(kept) | {"question": ASKED, "answerable": True}
+    assert kept.uncovered == "to excel" == run_evaluation.saved_examples([record])[0]["uncovered"]
 
 
 def test_a_named_gap_is_posted_as_quoted_words():

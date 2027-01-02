@@ -208,8 +208,8 @@ def saved_examples(answers: list[dict]) -> list[dict]:
     """Six answers for the public page, taken at fixed positions so they are not picked for quality."""
     can, cannot = [a for a in answers if a["answerable"]], [a for a in answers if not a["answerable"]]
     chosen = can[:: max(len(can) // 5, 1)][:5] + cannot[:1]
-    keys = ("question", "status", "claims", "sql", "reason", "removed", "trace")
-    return [{key: a[key] for key in keys} for a in chosen]
+    keys = ("question", "status", "claims", "sql", "reason", "removed", "uncovered", "trace")
+    return [{key: a.get(key, "") for key in keys} for a in chosen]
 
 
 def run_answers(which: str, no_search: bool) -> dict:
