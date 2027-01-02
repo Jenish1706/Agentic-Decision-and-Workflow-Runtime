@@ -7892,5 +7892,53 @@
     "note": "refused, as it should"
    }
   ]
+ },
+ "answer_changes": {
+  "date": "2027-01-01",
+  "model": "qwen2.5:7b-instruct",
+  "practice_questions": {
+   "answerable": 120,
+   "to_refuse": 30
+  },
+  "before": {
+   "answered": 103,
+   "wrongly_answered": 3,
+   "facts_present": 86,
+   "made_up_quotes": 0
+  },
+  "changes": [
+   {
+    "change": "show an SQL example only when it is documented code",
+    "kept": true,
+    "answers_with_example": 93,
+    "examples_dropped": 43,
+    "blind_graded_before": {
+     "correct": 16,
+     "partly": 20,
+     "wrong": 5,
+     "refusals_wrong": 2
+    },
+    "blind_graded_after": {
+     "correct": 19,
+     "partly": 15,
+     "wrong": 7,
+     "refusals_wrong": 2
+    },
+    "quotes_supported_before_and_after": "66 of 83"
+   },
+   {
+    "change": "write down what exactly is asked before answering",
+    "kept": false,
+    "reason": "not graded: it answered more questions it should refuse",
+    "wrongly_answered_before_and_after": [
+     3,
+     5
+    ],
+    "facts_present_before_and_after": [
+     86,
+     91
+    ]
+   }
+  ]
  }
 }
