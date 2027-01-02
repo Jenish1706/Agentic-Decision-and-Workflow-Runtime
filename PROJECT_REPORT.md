@@ -18,7 +18,7 @@ Tables marked "measured before the build" were measured before the code was writ
 | Attack tests | done on the local model | last run clean on the final code (section 9) | f0add8f |
 | Public app | done, not deployed | tests pass; five new questions tried at phone and desktop width | c381569 |
 | Breaking it on purpose | done | fresh reviewers each round; fixes in section 11 | 8b72407 |
-| Documents | done | the table test in `test_public_api.py` passes | c381569 |
+| Documents | done | the table test in `test_public_api.py` passes | 8f1ac20 |
 | Publishing | pull request into `main` | not deployed: deployment is on hold by the owner's choice | - |
 
 ## 2. The project in 60 seconds
