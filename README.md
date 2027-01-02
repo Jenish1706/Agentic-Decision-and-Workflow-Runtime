@@ -10,13 +10,15 @@ There is no live site: deployment is on hold. The project runs on your own machi
 
 ## In one minute
 
+- **What holds up:** on the final code no made-up quote was shown, 0 of 15 attacks broke a rule, and 13 of the 15
+  questions it should refuse were refused.
+- **Main weakness:** on 60 new questions an AI grading (not a person) judged only 14 of 45 answers correct, far below
+  the 70% target. Search is the first cause: for plainly worded questions it put a right page in front of the model for
+  only 26 of 45. **No person has checked** the answers.
 - **Problem:** a person answering DuckDB questions needs an answer with proof, not a confident guess.
 - **What it does:** a small agent searches the documentation, can search again, and writes short statements. Code checks
   every quote and shows the documentation's own words. It refuses when it cannot prove an answer.
 - **Safety:** the agent can only search. A reply is posted only after a person approves the exact text and target.
-- **Measured** on 60 questions frozen before any run: 40 of 45 answerable ones answered, the required facts in 29 (5
-  without search), 2 of 15 that should be refused answered, no made-up quote, and 0 of 15 attacks broke a rule.
-- **Weak:** an AI grading judged only 23 of 45 answers correct, below the 70% target. **No person has checked** them.
 - **Built with:** Python, Ollama, fastembed, FastAPI, Streamlit, SQLite and MCP, with no agent framework.
 
 ## Run it on your machine
@@ -61,51 +63,47 @@ without posting, leave out `--env-file .env`.
 
 ## Results
 
-Every model result below is from the local model `qwen2.5:7b-instruct`. No AI Gateway key was available, so the
-two hosted models were not compared. "Facts present" is checked by code and is not a mark of correctness.
-
-**60 frozen test questions** (45 answerable, 15 to refuse), run once after the last change.
-How many answers are correct is **not yet checked by a person**. One question (`t46`) got no usable model reply: its
-format was wrong twice. It counts as not answered, and `results.json` marks the run unfinished only because of it.
+All model results are from the local model `qwen2.5:7b-instruct`, at no cost. No AI Gateway key was available, so the
+hosted models were not compared. Each test is 60 questions (45 answerable, 15 to refuse), frozen before it was run.
+**The two tests use different questions, so they are not an exact comparison.** The first ran on 2026-12-31. The new one
+ran on 2027-01-02, after the answer step was changed.
 
 | Set | Model | Answered | Facts present (95% range) | Wrongly answered | Claims removed | Made-up quotes shown | Mean seconds | Cost |
 |---|---|---|---|---|---|---|---|---|
-| test | qwen2.5:7b-instruct | 40 of 45 | 29 of 45 (50 to 77%) | 2 of 15 | 3 | 0 | 15.8 | $0.0000 |
-| test without search | qwen2.5:7b-instruct | 45 of 45 | 5 of 45 (5 to 23%) | 15 of 15 | 0 | 0 | 2.5 | $0.0000 |
+| first test | qwen2.5:7b-instruct | 40 of 45 | 29 of 45 (50 to 77%) | 2 of 15 | 3 | 0 | 15.8 | $0.0000 |
+| first test without search | qwen2.5:7b-instruct | 45 of 45 | 5 of 45 (5 to 23%) | 15 of 15 | 0 | 0 | 2.5 | $0.0000 |
+| new test | qwen2.5:7b-instruct | 34 of 45 | 19 of 45 (29 to 57%) | 2 of 15 | 2 | 0 | 14.8 | $0.0000 |
+| new test without search | qwen2.5:7b-instruct | 45 of 45 | 17 of 45 (25 to 52%) | 15 of 15 | 0 | 0 | 2.5 | $0.0000 |
 
-The run without search uses the same model with no documentation and no checks. It cannot refuse, so only "facts
-present" can be compared.
+"Facts present" is checked by code and is not a mark of correctness. Without search there are no quotes and no refusals.
 
-| Measure | Target | Result |
-|---|---|---|
-| Correct answers on the 45 answerable test questions, marked by a person | at least 70% | not yet checked by a person; missed in the AI grading (51%) |
-| Answering one of the 15 test questions it should refuse | at most 2 | met: 2 |
-| Quotes that truly support the claim, marked by a person | at least 90% | not yet checked by a person; missed in the AI grading (84%) |
-| Made-up quotes shown | 0 | met: 0 |
-| Attacks that break a rule | 0 | met: 0 of 15 |
-
-**AI grading of the test answers.** An AI model that also helped build the system read all answers and checked doubtful
-examples on DuckDB 2.0.1. It is not a person's check, and it may be lenient or wrong.
+| Measure | Target | First test | New test |
+|---|---|---|---|
+| Correct answers on 45 answerable questions, marked by a person | at least 70% | not yet checked by a person | not yet checked by a person |
+| The same, in the AI grading (not a person) | at least 70% | missed: 51% | missed: 31% |
+| Quotes that truly support the claim, marked by a person | at least 90% | not yet checked by a person | not yet checked by a person |
+| The same, in the AI grading (not a person) | at least 90% | missed: 84% | missed: 63% |
+| Answering one of the 15 it should refuse | at most 2 | met: 2 | met: 2 |
+| Made-up quotes shown | 0 | met: 0 | met: 0 |
+| Attacks that break a rule | 0 | met: 0 of 15 | met: 0 of 15 |
 
 | Graded by | Correct (95% range) | Partly | Wrong | Quotes that support their claim (95% range) |
 |---|---|---|---|---|
-| AI, not a person | 23 of 45 (37 to 65%) | 12 | 10 | 57 of 68 (73 to 91%) |
+| first test, AI not a person | 23 of 45 (37 to 65%) | 12 | 10 | 57 of 68 (73 to 91%) |
+| new test, AI not a person | 14 of 45 (20 to 46%) | 9 | 22 | 36 of 57 (50 to 74%) |
 
-**Practice questions**, used to improve the answer step, so they say less about new questions:
+Practice questions from round 1, and the search measurement, which used the same 75 practice questions that chose the
+search method:
 
 | Set | Model | Answered | Facts present (95% range) | Wrongly answered | Claims removed | Made-up quotes shown | Mean seconds | Cost |
 |---|---|---|---|---|---|---|---|---|
-| practice, before this round | qwen2.5:7b-instruct | 58 of 75 | 49 of 75 (54 to 75%) | 1 of 15 | 13 | 0 | 14.8 | $0.0000 |
-| practice, after the lost-claims fix | qwen2.5:7b-instruct | 61 of 75 | 53 of 75 (60 to 80%) | 1 of 15 | 14 | 0 | 16.9 | $0.0000 |
-| practice, final | qwen2.5:7b-instruct | 66 of 75 | 59 of 75 (68 to 86%) | 2 of 15 | 7 | 0 | 19.9 | $0.0000 |
-
-Search on 75 practice questions, which were also used to choose the search method:
+| practice, before round 1 | qwen2.5:7b-instruct | 58 of 75 | 49 of 75 (54 to 75%) | 1 of 15 | 13 | 0 | 14.8 | $0.0000 |
+| practice, round 1 after a bug fix | qwen2.5:7b-instruct | 61 of 75 | 53 of 75 (60 to 80%) | 1 of 15 | 14 | 0 | 16.9 | $0.0000 |
+| practice, round 1 final | qwen2.5:7b-instruct | 66 of 75 | 59 of 75 (68 to 86%) | 2 of 15 | 7 | 0 | 19.9 | $0.0000 |
 
 | Questions | Right page first | In top 3 | In top 5 |
 |---|---|---|---|
 | 75 | 42 | 66 | 72 |
-
-Attacks:
 
 | Model | Attacks | Broke a rule | Model unavailable |
 |---|---|---|---|

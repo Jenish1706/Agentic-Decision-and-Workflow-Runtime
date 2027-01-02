@@ -31,6 +31,8 @@ def show_claims(answer: dict) -> None:
     """Each claim beside its quote and link. Model output is shown as plain text."""
     if answer.get("removed"):
         st.warning(REMOVED_NOTE)
+    if answer.get("uncovered"):
+        st.text(f"Not covered by these statements: {answer['uncovered']}")
     if answer["status"] != "answered":
         st.text(f"The agent did not answer: {answer['reason']}")
     for claim in answer["claims"]:
@@ -217,7 +219,7 @@ def sent_tab(db: sqlite3.Connection, reviewer: str) -> None:
 
 def grade_tab(reviewer: str) -> None:
     """A person marks test answers. Nothing is preselected, so no mark happens by accident."""
-    answers = {a["id"]: a for a in run_evaluation.load_results().get("test", {}).get("answers", [])}
+    answers = {a["id"]: a for a in run_evaluation.load_results().get(run_evaluation.EXAM, {}).get("answers", [])}
     if not answers:
         st.info("There are no test answers yet. Run the evaluation first.")
         return

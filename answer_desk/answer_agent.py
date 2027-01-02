@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from answer_desk.check_answer import review_claim, unsafe_example
+from answer_desk.check_answer import from_excerpts, named_gap, review_claim
 from answer_desk.language_model import ModelReply, ModelUnavailable, ask_model
 from answer_desk.search_docs import Hit, search_docs
 from answer_desk.settings import MAX_CALLS
@@ -41,6 +41,9 @@ class Step(Strict):
     claims: list[Claim] = Field(max_length=4)  # for answer, else []
     sql: str = Field(max_length=500)  # one optional example, else ""
     reason: str = Field(max_length=200)  # for cannot_answer, else ""
+    uncovered: str = Field(
+        json_schema_extra={"maxLength": 80}
+    )  # checked later, so a long one costs no answer; for answer: words of the question that no excerpt covers, else ""
 
 
 @dataclass
@@ -56,6 +59,7 @@ class Answer:
     problems: list[str]
     removed: int
     trace: dict = field(default_factory=dict)
+    uncovered: str = ""
 
 
 SYSTEM_PROMPT = """\
@@ -65,7 +69,8 @@ The excerpts cover SQL, the Python client, the command line, settings and extens
 Choose one action and leave the fields of the other actions empty:
 - answer: the excerpts answer this exact question. Write 1 to 4 claims. Each claim is one or two sentences and
   needs the excerpt number and an exact quote of 20 to 200 characters, copied from that excerpt. You may add one
-  short SQL example.
+  short SQL example. If the question asks for several things, write a claim for each one. If no
+  excerpt covers one of them, copy the words of the question that ask for it into `uncovered`.
 - search: the excerpts do not contain the answer yet. Write a query of 3 to 8 words that the documentation would
   use, such as a statement or function name. Never repeat a query.
 - cannot_answer: the documentation does not cover it, or the question is about another database, another client
@@ -93,6 +98,7 @@ def add_excerpts(hits: list[Hit], shown: list[Hit]) -> str:
 def answer_question(question: str, search: Callable, ask: Callable) -> Answer:
     """The code controls the steps, the limits and the checks. The model only chooses the next action."""
     shown, queries, problems, proven, lost, repaired = [], [question.lower().strip()], [], [], 0, False
+    gap = ""
     first = f"Question: {question}\n\n{add_excerpts(search(question), shown)}\n\nQuestion again: {question}"
     messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": first}]
 
@@ -100,7 +106,9 @@ def answer_question(question: str, search: Callable, ask: Callable) -> Answer:
         return Answer(status, list(claims), sql, reason, shown, queries, problems, removed)
 
     def give_up(status, reason):  # a second try that fails must not lose claims that are already proven
-        return finish("answered", proven, removed=lost) if proven else finish(status, reason=reason)
+        kept = finish("answered", proven, removed=lost)
+        kept.uncovered = gap
+        return kept if proven else finish(status, reason=reason)
 
     for call in range(1, MAX_CALLS + 1):
         try:
@@ -120,9 +128,11 @@ def answer_question(question: str, search: Callable, ask: Callable) -> Answer:
                 failed = ["there are no claims"]
             problems += failed
             if good and not failed:
-                return finish("answered", good, "" if unsafe_example(step.sql, shown, question) else step.sql)
+                done = finish("answered", good, step.sql if from_excerpts(step.sql, shown, question) else "")
+                done.uncovered = named_gap(step.uncovered, question)
+                return done
             if len(good) >= len(proven):
-                proven, lost = good, len(reviewed) - len(good)
+                proven, lost, gap = good, len(reviewed) - len(good), named_gap(step.uncovered, question)
             if repaired or call == MAX_CALLS:  # after one repair, keep only proven claims
                 return give_up("cannot_answer", "no claim passed the checks")
             repaired = True
@@ -199,5 +209,6 @@ def answer_as_dict(answer: Answer) -> dict:
         "sql": answer.sql,
         "reason": answer.reason,
         "removed": answer.removed,
+        "uncovered": answer.uncovered,
         "trace": {"searches": len(answer.queries)} | answer.trace,
     }

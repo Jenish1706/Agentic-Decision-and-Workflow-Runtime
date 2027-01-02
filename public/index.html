@@ -149,6 +149,9 @@ function showAnswer(data, label) {
   } else {
     box.append(make("p", data.reason));
   }
+  if (data.uncovered) {
+    box.append(make("p", `Not covered by these statements: “${data.uncovered}” (words from your question).`, "hint"));
+  }
   if (data.removed) {
     const note = "Some statements were removed because their quotes did not match, so this answer may be incomplete.";
     box.append(make("p", note, "hint"));

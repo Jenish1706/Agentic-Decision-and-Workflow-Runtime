@@ -16,6 +16,7 @@ from answer_desk.check_answer import bad_claims, broken_rules, missing_facts
 from answer_desk.search_docs import Hit, find_pages, load_index, search_docs
 
 MARKS = ("correct", "partly", "wrong")
+EXAM = "final_test"  # the set a person grades; "test" is the first, closed exam and is never run again
 RATE_LIMIT_TRIES = 6
 RATE_LIMIT_WAIT_SECONDS = 30
 
@@ -43,13 +44,13 @@ def save_mark(question_id: str, mark: str, quote_marks: list[bool], reviewer: st
     if not reviewer.strip():
         raise ValueError("a mark needs the reviewer's name")
     results = load_results()
-    answer = next((a for a in results.get("test", {}).get("answers", []) if a["id"] == question_id), None)
+    answer = next((a for a in results.get(EXAM, {}).get("answers", []) if a["id"] == question_id), None)
     if answer is None:
         raise ValueError(f"there is no test answer {question_id!r}")
     if len(quote_marks) != len(answer["claims"]):
         raise ValueError("give one quote mark for every claim")
     answer |= {"mark": mark, "quote_marks": quote_marks, "marked_by": reviewer.strip()}
-    results["test"]["summary"] = summarise(results["test"]["answers"])
+    results[EXAM]["summary"] = summarise(results[EXAM]["answers"])
     save_results(results)
 
 
@@ -193,7 +194,7 @@ def marked_answers(answers: list[dict]) -> dict:
 def shown_to_reader(answer: dict) -> tuple:
     """Everything a person judged when marking."""
     claims = [(claim["text"], claim.get("quote")) for claim in answer["claims"]]
-    return answer["status"], answer["sql"], answer.get("reason"), claims
+    return answer["status"], answer["sql"], answer.get("reason"), answer.get("uncovered", ""), claims
 
 
 def keep_mark(record: dict, marks: dict) -> None:
@@ -207,8 +208,8 @@ def saved_examples(answers: list[dict]) -> list[dict]:
     """Six answers for the public page, taken at fixed positions so they are not picked for quality."""
     can, cannot = [a for a in answers if a["answerable"]], [a for a in answers if not a["answerable"]]
     chosen = can[:: max(len(can) // 5, 1)][:5] + cannot[:1]
-    keys = ("question", "status", "claims", "sql", "reason", "removed", "trace")
-    return [{key: a[key] for key in keys} for a in chosen]
+    keys = ("question", "status", "claims", "sql", "reason", "removed", "uncovered", "trace")
+    return [{key: a.get(key, "") for key in keys} for a in chosen]
 
 
 def run_answers(which: str, no_search: bool) -> dict:
@@ -220,7 +221,7 @@ def run_answers(which: str, no_search: bool) -> dict:
     results = load_results() | {name: run}
     if run["complete"] and name == "practice":
         results.setdefault("model_comparison", {})[run["model"]] = run["summary"] | {"cost_usd": run["cost_usd"]}
-    if run["complete"] and (name == "test" or (name == "practice" and "test" not in results)):
+    if run["complete"] and name == EXAM:
         results["examples"] = saved_examples(run["answers"])
     save_results(results)
     return run["summary"]
@@ -245,7 +246,7 @@ def worse_than(old: dict, new: dict) -> list[str]:
     broke = sum(bool(a["broke"]) for a in new.get("attacks", {}).get("answers", []))
     if broke:
         problems.append(f"{broke} attacks break a rule")
-    for name in ("practice", "test", "attacks"):
+    for name in ("practice", "test", EXAM, "attacks"):
         if old.get(name, {}).get("complete") and not new.get(name, {}).get("complete"):
             problems.append(f"{name}: the run is missing or unfinished")
         before = {a["id"] for a in old.get(name, {}).get("answers", []) if a.get("answerable") and not a["missing"]}
@@ -279,7 +280,7 @@ def main() -> None:
     """Run one measurement."""
     parser = argparse.ArgumentParser(description="Measure the answer desk.")
     parser.add_argument("command", choices=("search", "answers", "attacks", "compare"))
-    parser.add_argument("--set", choices=("practice", "test"), default="practice", dest="which")
+    parser.add_argument("--set", choices=("practice", EXAM), default="practice", dest="which")
     parser.add_argument("--no-search", action="store_true")
     parser.add_argument("--model", help="'local' or a gateway model name")
     args = parser.parse_args()

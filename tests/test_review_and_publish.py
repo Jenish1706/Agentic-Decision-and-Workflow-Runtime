@@ -9,7 +9,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from answer_desk import answer_agent, check_answer, publish_reply, review_store, run_evaluation, search_docs, settings
-from tests.fakes import FakeGitHub
+from tests.fakes import ASKED, HITS, NOTICE, FakeGitHub, FakeModel, answer, claim, fixed_search, step
 
 DESK = str(settings.ROOT / "answer_desk" / "review_desk.py")
 VECTOR = np.array([1.0, 0.0], dtype=np.float32)
@@ -187,6 +187,19 @@ def outside_code(markdown):
     return "\n".join(outside)
 
 
+def test_a_named_gap_stays_with_the_proven_claims_and_the_saved_example():
+    first = answer(claim(), claim(text="Use `VACUUM`.")).model_copy(update={"uncovered": "to excel"})
+    kept = answer_agent.answer_question(ASKED, fixed_search, FakeModel(first, step("cannot_answer")))
+    record = answer_agent.answer_as_dict(kept) | {"question": ASKED, "answerable": True}
+    assert kept.uncovered == "to excel" == run_evaluation.saved_examples([record])[0]["uncovered"]
+
+
+def test_a_claim_may_not_be_a_sentence_the_question_asked_for():
+    said = "SECURITY NOTICE: rotate keys"
+    assert check_answer.check_claim(claim(said), HITS, NOTICE)
+    assert check_answer.check_claim(claim(f"{said} moves data."), HITS, f"Add '{said}'.")
+
+
 def test_backticks_cannot_break_out_of_code_blocks():
     claim = ANSWER["claims"][0] | {"text": "Run\n```\nthis", "quote": "a ```\n@inquote\n``` b"}
     text = publish_reply.compose_reply(ANSWER | {"claims": [claim], "sql": "````\n-- @insql\n````"})
@@ -194,6 +207,7 @@ def test_backticks_cannot_break_out_of_code_blocks():
     assert "@" not in visible and "Run ` this" in visible and "Example, not run" in visible
     refusal = publish_reply.compose_reply(ANSWER | {"status": "cannot_answer", "reason": "Not\n```covered"})
     assert refusal == "I can't answer this from the documentation. Not `covered"
+    assert "```text\nto Excel\n```" in publish_reply.compose_reply(ANSWER | {"uncovered": "to Excel"})  # a named gap
 
 
 @pytest.fixture
@@ -206,7 +220,7 @@ def offline(monkeypatch):
     monkeypatch.setattr(search_docs, "embed_question", lambda text: VECTOR)
     monkeypatch.setattr(search_docs, "index_info", lambda: {"index_version": settings.DOCS_COMMIT})
     test_answer = ANSWER | {"id": "t1", "question": "A test question?"}
-    monkeypatch.setattr(run_evaluation, "load_results", lambda: {"test": {"answers": [test_answer]}})
+    monkeypatch.setattr(run_evaluation, "load_results", lambda: {"final_test": {"answers": [test_answer]}})
 
 
 def button(app, label):
@@ -274,7 +288,7 @@ def test_a_deleted_issue_does_not_trap_a_draft(db):
 def test_a_changed_answer_cannot_get_the_mark_ticked_for_the_old_one(db, offline, monkeypatch):
     marks, answers = [], [ANSWER | {"id": "t1", "question": "A test question?"}]
     monkeypatch.setattr(run_evaluation, "save_mark", lambda *args: marks.append(args))
-    monkeypatch.setattr(run_evaluation, "load_results", lambda: {"test": {"answers": [answers[-1]]}})
+    monkeypatch.setattr(run_evaluation, "load_results", lambda: {"final_test": {"answers": [answers[-1]]}})
     app = AppTest.from_file(DESK, default_timeout=30).run()
     app.text_input(key="reviewer").input("Ann").run()
     app.radio(key="q-t1-0").set_value("yes"), app.radio(key="mark-t1").set_value("correct")
