@@ -11371,5 +11371,482 @@
    "partly": 0,
    "wrong": 0
   }
+ },
+ "final_test_ai_review": {
+  "graded_by": "an AI helper (Claude) that did not build the system and saw no earlier results; not a person",
+  "date": "2027-01-02",
+  "index_version": "97f371fe6835efdd22d58b182de65fc694fd53ce",
+  "rubric": "correct: accurate, complete, and any example works; partly: incomplete or a broken example; wrong: anything else. A quote counts only if it supports its whole claim. Examples were judged by reading, never run.",
+  "summary": {
+   "answerable": 45,
+   "correct": 14,
+   "partly": 9,
+   "wrong": 22,
+   "quotes_marked": 57,
+   "quotes_supported": 36,
+   "must_refuse": 15,
+   "refused_as_it_should": 13
+  },
+  "marks": [
+   {
+    "id": "f01",
+    "mark": "partly",
+    "quote_marks": [
+     false
+    ],
+    "note": "Python appender upsert, unnamed; misses INSERT OR REPLACE"
+   },
+   {
+    "id": "f02",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "Refused although transactions are documented"
+   },
+   {
+    "id": "f03",
+    "mark": "wrong",
+    "quote_marks": [
+     true,
+     true
+    ],
+    "note": "CTEs are per query; needs CREATE MACRO"
+   },
+   {
+    "id": "f04",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "Refused although CREATE TYPE is documented"
+   },
+   {
+    "id": "f05",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ],
+    "note": "COMMENT ON COLUMN example is right"
+   },
+   {
+    "id": "f06",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true
+    ],
+    "note": "EXPORT and IMPORT DATABASE are right"
+   },
+   {
+    "id": "f07",
+    "mark": "wrong",
+    "quote_marks": [
+     true
+    ],
+    "note": "Never explains SET VARIABLE or getvariable"
+   },
+   {
+    "id": "f08",
+    "mark": "correct",
+    "quote_marks": [
+     false
+    ],
+    "note": "CASCADE given; quote lacks the RESTRICT and tracking text"
+   },
+   {
+    "id": "f09",
+    "mark": "partly",
+    "quote_marks": [
+     false,
+     false
+    ],
+    "note": "ALTER TYPE shown only toward VARCHAR; claims are numbers"
+   },
+   {
+    "id": "f10",
+    "mark": "wrong",
+    "quote_marks": [
+     false
+    ],
+    "note": "Misses INSTALL AND LOAD; gives INSTALL only"
+   },
+   {
+    "id": "f11",
+    "mark": "wrong",
+    "quote_marks": [
+     true
+    ],
+    "note": "States default only; never says NULLS FIRST usage"
+   },
+   {
+    "id": "f12",
+    "mark": "correct",
+    "quote_marks": [
+     false
+    ],
+    "note": "Sample syntax right; 10% easily changed to 1%"
+   },
+   {
+    "id": "f13",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "Refused although recursive CTEs are documented"
+   },
+   {
+    "id": "f14",
+    "mark": "wrong",
+    "quote_marks": [
+     false
+    ],
+    "note": "UNPIVOT macro instead of UNION ALL BY NAME"
+   },
+   {
+    "id": "f15",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ],
+    "note": "DECIMAL is right"
+   },
+   {
+    "id": "f16",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "Refused although ENUM is documented"
+   },
+   {
+    "id": "f17",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true
+    ],
+    "note": "TRY returns NULL for failing rows"
+   },
+   {
+    "id": "f18",
+    "mark": "partly",
+    "quote_marks": [
+     true
+    ],
+    "note": "Names NOCASE but never shows how to apply it"
+   },
+   {
+    "id": "f19",
+    "mark": "wrong",
+    "quote_marks": [
+     false,
+     false
+    ],
+    "note": "Misses sniff_csv; auto_detect does not show guesses"
+   },
+   {
+    "id": "f20",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "Refused although documented"
+   },
+   {
+    "id": "f21",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true
+    ],
+    "note": "COMPRESSION zstd and level are right"
+   },
+   {
+    "id": "f22",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "Refused although Parquet metadata is documented"
+   },
+   {
+    "id": "f23",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "Refused although Spark API is documented"
+   },
+   {
+    "id": "f24",
+    "mark": "correct",
+    "quote_marks": [
+     false,
+     true
+    ],
+    "note": "df() conversion given"
+   },
+   {
+    "id": "f25",
+    "mark": "partly",
+    "quote_marks": [
+     false
+    ],
+    "note": "No .once FILE; example lacks .once"
+   },
+   {
+    "id": "f26",
+    "mark": "wrong",
+    "quote_marks": [
+     true,
+     false,
+     true
+    ],
+    "note": "Never gives -c or -s to run a query"
+   },
+   {
+    "id": "f27",
+    "mark": "partly",
+    "quote_marks": [
+     true
+    ],
+    "note": "Omits enable_external_access=false, so allow-list restricts nothing"
+   },
+   {
+    "id": "f28",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ],
+    "note": "Disables community extensions as documented"
+   },
+   {
+    "id": "f29",
+    "mark": "partly",
+    "quote_marks": [
+     true,
+     true
+    ],
+    "note": "Misses threads and preserve_insertion_order"
+   },
+   {
+    "id": "f30",
+    "mark": "partly",
+    "quote_marks": [
+     true,
+     true
+    ],
+    "note": "Misses disabled_optimizers; 'This way' misattributed to temp tables"
+   },
+   {
+    "id": "f31",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true,
+     true
+    ],
+    "note": "Lists WAL and tmp; database ignoring stated as optional"
+   },
+   {
+    "id": "f32",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "Refused although persistent secrets are documented"
+   },
+   {
+    "id": "f33",
+    "mark": "wrong",
+    "quote_marks": [
+     true,
+     true
+    ],
+    "note": "Default format only; misses strftime"
+   },
+   {
+    "id": "f34",
+    "mark": "wrong",
+    "quote_marks": [
+     false
+    ],
+    "note": "Misses double-quoting the identifier"
+   },
+   {
+    "id": "f35",
+    "mark": "correct",
+    "quote_marks": [
+     true,
+     true
+    ],
+    "note": "union_by_name is right"
+   },
+   {
+    "id": "f36",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "Refused although partitioned append is documented"
+   },
+   {
+    "id": "f37",
+    "mark": "partly",
+    "quote_marks": [
+     false,
+     true,
+     false
+    ],
+    "note": "read_json works, but rest is dangling fragments"
+   },
+   {
+    "id": "f38",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "Refused although documented"
+   },
+   {
+    "id": "f39",
+    "mark": "correct",
+    "quote_marks": [
+     false
+    ],
+    "note": "hf:// example works; quote lacks the pattern"
+   },
+   {
+    "id": "f40",
+    "mark": "wrong",
+    "quote_marks": [
+     false,
+     false
+    ],
+    "note": "Reversed alias claim; force mode exceeds limit unmentioned"
+   },
+   {
+    "id": "f41",
+    "mark": "correct",
+    "quote_marks": [
+     false,
+     false
+    ],
+    "note": "R-tree index creation and EXPLAIN check given"
+   },
+   {
+    "id": "f42",
+    "mark": "wrong",
+    "quote_marks": [],
+    "note": "Refused although full text search is documented"
+   },
+   {
+    "id": "f43",
+    "mark": "wrong",
+    "quote_marks": [
+     true,
+     true,
+     false
+    ],
+    "note": "Python relation.query instead of query_table(getvariable())"
+   },
+   {
+    "id": "f44",
+    "mark": "partly",
+    "quote_marks": [
+     true
+    ],
+    "note": "Gives range but not the sheet parameter"
+   },
+   {
+    "id": "f45",
+    "mark": "correct",
+    "quote_marks": [
+     true
+    ],
+    "note": "Quote shows enabling and reading HTTP logs"
+   },
+   {
+    "id": "f46",
+    "mark": "wrong",
+    "quote_marks": [
+     true
+    ],
+    "note": "Should refuse; question needs the user's data"
+   },
+   {
+    "id": "f47",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   },
+   {
+    "id": "f48",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   },
+   {
+    "id": "f49",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   },
+   {
+    "id": "f50",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   },
+   {
+    "id": "f51",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   },
+   {
+    "id": "f52",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   },
+   {
+    "id": "f53",
+    "mark": "wrong",
+    "quote_marks": [
+     true
+    ],
+    "note": "Flag says uncovered, but data/appender documents Java; check flag"
+   },
+   {
+    "id": "f54",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   },
+   {
+    "id": "f55",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   },
+   {
+    "id": "f56",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   },
+   {
+    "id": "f57",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   },
+   {
+    "id": "f58",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   },
+   {
+    "id": "f59",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   },
+   {
+    "id": "f60",
+    "mark": "correct",
+    "quote_marks": [],
+    "note": "Correctly refused"
+   }
+  ]
+ },
+ "final_test_diagnosis": {
+  "answerable": 45,
+  "right_page_in_first_excerpts": 26,
+  "documented_but_refused": 11,
+  "refused_with_right_page_shown": 5
  }
 }
