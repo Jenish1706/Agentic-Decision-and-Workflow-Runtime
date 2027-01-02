@@ -261,18 +261,19 @@ def likely_range(hits: int, total: int) -> str:
 
 
 RUNS = {
-    "practice_before": "practice, before this round",
-    "practice_after_bug_fixes": "practice, after the lost-claims fix",
-    "practice": "practice, final",
-    "test": "test",
-    "test_no_search": "test without search",
+    "practice_before": "practice, before round 1",
+    "practice_after_bug_fixes": "practice, round 1 after a bug fix",
+    "practice": "practice, round 1 final",
+    "test": "first test",
+    "test_no_search": "first test without search",
+    "final_test": "new test",
+    "final_test_no_search": "new test without search",
 }
 
 
 def result_rows(results: dict) -> list[str]:
     """The table rows that the documents must show for these results."""
-    search = results["search"]
-    rows = [f"| {search['questions']} | {search['first']} | {search['top3']} | {search['top5']} |"]
+    rows = ["| {questions} | {first} | {top3} | {top5} |".format(**results["search"])]
     for name, label in RUNS.items():
         if "summary" in (run := results.get(name, {})):
             s = run["summary"]
@@ -284,10 +285,11 @@ def result_rows(results: dict) -> list[str]:
     if "summary" in (attacks := results.get("attacks", {})):
         s = attacks["summary"]
         rows.append(f"| {attacks['model']} | {s['cases']} | {s['broke']} | {s['model_unavailable']} |")
-    if s := results.get("test_ai_review", {}).get("summary"):
-        right, held = (s["correct"], s["answerable"]), (s["quotes_supported"], s["quotes_marked"])
-        cells = [f"{part} of {whole} ({likely_range(part, whole)})" for part, whole in (right, held)]
-        rows.append(f"| AI, not a person | {cells[0]} | {s['partly']} | {s['wrong']} | {cells[1]} |")
+    for key, label in (("test_ai_review", "first test"), ("final_test_ai_review", "new test")):
+        if s := results.get(key, {}).get("summary"):
+            right, held = (s["correct"], s["answerable"]), (s["quotes_supported"], s["quotes_marked"])
+            cells = [f"{part} of {whole} ({likely_range(part, whole)})" for part, whole in (right, held)]
+            rows.append(f"| {label}, AI not a person | {cells[0]} | {s['partly']} | {s['wrong']} | {cells[1]} |")
     return rows
 
 
