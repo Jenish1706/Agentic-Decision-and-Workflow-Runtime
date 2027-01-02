@@ -3798,137 +3798,173 @@
  },
  "examples": [
   {
-   "question": "How do I make an id column that fills itself with the next number on every insert?",
+   "question": "I load the same records every night. How do I overwrite the rows whose key already exists?",
    "status": "answered",
    "claims": [
     {
-     "text": "Sequences can be used as DEFAULT values in CREATE TABLE statements.",
-     "quote": "Sequences can be used as DEFAULT values in CREATE TABLE statements.",
-     "title": "CREATE SEQUENCE Statement",
-     "heading": "Using Sequences for Primary Keys",
-     "url": "https://duckdb.org/docs/2.0/sql/statements/create_sequence"
-    },
-    {
-     "text": "CREATE SEQUENCE id_sequence START 1;",
-     "quote": "CREATE SEQUENCE id_sequence START 1;",
-     "title": "CREATE SEQUENCE Statement",
-     "heading": "Using Sequences for Primary Keys",
-     "url": "https://duckdb.org/docs/2.0/sql/statements/create_sequence"
+     "text": "The `action` argument picks the statement: `\"upsert\"` (inserts new rows and updates existing rows that have the same primary key or unique key).",
+     "quote": "upsert inserts new rows and updates existing rows that have the same primary key or unique key.",
+     "title": "Appender",
+     "heading": "Updates, Upserts, and Deletes",
+     "url": "https://duckdb.org/docs/2.0/clients/python/appender"
     }
    ],
    "sql": "",
    "reason": "",
-   "removed": 1,
-   "trace": {
-    "searches": 1,
-    "calls": 2,
-    "input_tokens": 3466,
-    "output_tokens": 575,
-    "seconds": 22.734000000054948,
-    "cost_usd": 0.0
-   }
-  },
-  {
-   "question": "Write the result of a query to parquet split into folders by year",
-   "status": "cannot_answer",
-   "claims": [],
-   "sql": "",
-   "reason": "The documentation does not cover this question.",
    "removed": 0,
-   "trace": {
-    "searches": 2,
-    "calls": 3,
-    "input_tokens": 10364,
-    "output_tokens": 276,
-    "seconds": 26.469000000040978,
-    "cost_usd": 0.0
-   }
-  },
-  {
-   "question": "See which step of a query is slow",
-   "status": "answered",
-   "claims": [
-    {
-     "text": "Use `EXPLAIN ANALYZE` to run and profile the query. This will show the CPU time that each step in the query takes.",
-     "quote": "Use `EXPLAIN ANALYZE` to run and profile the query. This will show the CPU time that each step in the query takes.",
-     "title": "Tuning Workloads",
-     "heading": "Profiling",
-     "url": "https://duckdb.org/docs/2.0/guides/performance/how_to_tune_workloads"
-    }
-   ],
-   "sql": "EXPLAIN ANALYZE SELECT * FROM some_table WHERE some_column = 'value';",
-   "reason": "",
-   "removed": 0,
+   "uncovered": "",
    "trace": {
     "searches": 1,
     "calls": 1,
-    "input_tokens": 1485,
-    "output_tokens": 157,
-    "seconds": 8.858999999938533,
+    "input_tokens": 1928,
+    "output_tokens": 252,
+    "seconds": 9.73399999999674,
     "cost_usd": 0.0
    }
   },
   {
-   "question": "Stop a query from reading files on my computer",
+   "question": "Is there one single command that both downloads an add-on and turns it on for my session?",
    "status": "answered",
    "claims": [
     {
-     "text": "File access can be disabled in two ways. First, you can disable individual file systems. For example:",
-     "quote": "SET disabled_filesystems = 'LocalFileSystem';",
+     "text": "The `INSTALL` statement downloads an extension so it can be loaded into a DuckDB session.",
+     "quote": "INSTALL h3 FROM community;",
+     "title": "LOAD / INSTALL Statements",
+     "heading": "`INSTALL`",
+     "url": "https://duckdb.org/docs/2.0/sql/statements/load_and_install"
+    }
+   ],
+   "sql": "",
+   "reason": "",
+   "removed": 0,
+   "uncovered": "",
+   "trace": {
+    "searches": 2,
+    "calls": 2,
+    "input_tokens": 3256,
+    "output_tokens": 246,
+    "seconds": 9.703000000001339,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "question": "Before loading a CSV, how can I see which separator and column types would be guessed for it?",
+   "status": "answered",
+   "claims": [
+    {
+     "text": "To see which separator and column types would be guessed, use the `auto_detect` option.",
+     "quote": "auto_detect | Auto detect CSV parameters. | `BOOL` | `true`",
+     "title": "CSV Import",
+     "heading": "Parameters",
+     "url": "https://duckdb.org/docs/2.0/data/csv/overview"
+    },
+    {
+     "text": "You can also use the `auto_type_candidates` option to see the types that would be considered.",
+     "quote": "auto_type_candidates | Types that the sniffer uses when detecting column types. The `VARCHAR` type is always included as a fallback option. See example. | `TYPE[]` | default types",
+     "title": "CSV Import",
+     "heading": "Parameters",
+     "url": "https://duckdb.org/docs/2.0/data/csv/overview"
+    }
+   ],
+   "sql": "",
+   "reason": "",
+   "removed": 0,
+   "uncovered": "",
+   "trace": {
+    "searches": 1,
+    "calls": 1,
+    "input_tokens": 2632,
+    "output_tokens": 290,
+    "seconds": 12.09400000000096,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "question": "I don't trust add-ons written by third parties. How do I block them from being loaded at all?",
+   "status": "answered",
+   "claims": [
+    {
+     "text": "To disable community extensions entirely, run:\n\n```sql\nSET allow_community_extensions = false;\n```\n",
+     "quote": "To disable community extensions entirely:\n\n```sql\nSET allow_community_extensions = false;\n```",
      "title": "Securing DuckDB",
-     "heading": "Disabling File Access",
+     "heading": "Core vs. Community Extensions",
      "url": "https://duckdb.org/docs/2.0/operations_manual/securing_duckdb/overview"
     }
    ],
-   "sql": "SET disabled_filesystems = 'LocalFileSystem';",
+   "sql": "SET allow_community_extensions = false;",
    "reason": "",
    "removed": 0,
+   "uncovered": "",
    "trace": {
     "searches": 1,
     "calls": 1,
-    "input_tokens": 1966,
-    "output_tokens": 123,
-    "seconds": 6.890999999945052,
+    "input_tokens": 1592,
+    "output_tokens": 164,
+    "seconds": 6.484000000000378,
     "cost_usd": 0.0
    }
   },
   {
-   "question": "strptime format %d/%m/%Y",
+   "question": "Each line of my log file is a separate JSON object. How do I query the file as a table?",
    "status": "answered",
    "claims": [
     {
-     "text": "Excerpt 3: The `strptime('02/03/1992', '%d/%m/%Y')` function converts strings to timestamps according to the specified pattern.",
-     "quote": "SELECT strptime('02/03/1992', '%d/%m/%Y');",
-     "title": "Date Format Functions",
-     "heading": "`strptime` Examples",
-     "url": "https://duckdb.org/docs/2.0/sql/functions/dateformat"
+     "text": "For example, take the following file, `birds-nd.json`:",
+     "quote": "read_json_objects('birds-nd.json',",
+     "title": "Loading JSON",
+     "heading": "Parameters",
+     "url": "https://duckdb.org/docs/2.0/data/json/loading_json"
+    },
+    {
+     "text": "will also result in two objects being read:",
+     "quote": "will also result in two objects being read",
+     "title": "Loading JSON",
+     "heading": "Parameters",
+     "url": "https://duckdb.org/docs/2.0/data/json/loading_json"
+    },
+    {
+     "text": "SELECT * FROM read_json('todos.json');",
+     "quote": "SELECT * FROM 'todos.json';",
+     "title": "JSON Overview",
+     "heading": "Loading JSON",
+     "url": "https://duckdb.org/docs/2.0/data/json/overview"
     }
    ],
-   "sql": "SELECT strptime('02/03/1992', '%d/%m/%Y');",
+   "sql": "",
    "reason": "",
    "removed": 0,
+   "uncovered": "",
    "trace": {
     "searches": 1,
     "calls": 1,
-    "input_tokens": 1679,
-    "output_tokens": 165,
-    "seconds": 12.125,
+    "input_tokens": 2821,
+    "output_tokens": 244,
+    "seconds": 10.359000000000378,
     "cost_usd": 0.0
    }
   },
   {
-   "question": "Why does my sales.duckdb file contain 40 million rows in the orders table?",
-   "status": "cannot_answer",
-   "claims": [],
+   "question": "What was the total revenue in the orders table of my shop database last March?",
+   "status": "answered",
+   "claims": [
+    {
+     "text": "Returns one row containing the sum of the `amount` column:",
+     "quote": "SELECT sum(amount) FROM sales;",
+     "title": "Aggregate Functions",
+     "heading": "Examples",
+     "url": "https://duckdb.org/docs/2.0/sql/functions/aggregates"
+    }
+   ],
    "sql": "",
-   "reason": "The documentation does not cover this question.",
+   "reason": "",
    "removed": 0,
+   "uncovered": "",
    "trace": {
-    "searches": 3,
-    "calls": 4,
-    "input_tokens": 16064,
-    "output_tokens": 435,
-    "seconds": 24.71999999997206,
+    "searches": 2,
+    "calls": 2,
+    "input_tokens": 8065,
+    "output_tokens": 314,
+    "seconds": 15.437000000001717,
     "cost_usd": 0.0
    }
   }
@@ -7961,5 +7997,3379 @@
    }
   ],
   "not_tried": "one more search before refusing: skipped at the owner's request"
+ },
+ "final_test": {
+  "model": "qwen2.5:7b-instruct",
+  "date": "2027-01-02",
+  "index_version": "97f371fe6835efdd22d58b182de65fc694fd53ce",
+  "complete": true,
+  "answers": [
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "The `action` argument picks the statement: `\"upsert\"` (inserts new rows and updates existing rows that have the same primary key or unique key).",
+      "quote": "upsert inserts new rows and updates existing rows that have the same primary key or unique key.",
+      "title": "Appender",
+      "heading": "Updates, Upserts, and Deletes",
+      "url": "https://duckdb.org/docs/2.0/clients/python/appender"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 1928,
+     "output_tokens": 252,
+     "seconds": 9.73399999999674,
+     "cost_usd": 0.0
+    },
+    "id": "f01",
+    "question": "I load the same records every night. How do I overwrite the rows whose key already exists?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "i load the same records every night. how do i overwrite the rows whose key already exists?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "insert or replace|on conflict"
+    ]
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 1384,
+     "output_tokens": 94,
+     "seconds": 4.28099999999904,
+     "cost_usd": 0.0
+    },
+    "id": "f02",
+    "question": "I have several related changes that must all be saved together or not at all. How do I do that?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "i have several related changes that must all be saved together or not at all. how do i do that?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "commit",
+     "rollback"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Create a CTE called `cte` and use it in the main query:",
+      "quote": "WITH cte AS (SELECT 42 AS x) SELECT * FROM cte;",
+      "title": "WITH Clause",
+      "heading": "Basic CTE Examples",
+      "url": "https://duckdb.org/docs/2.0/sql/query_syntax/with"
+     },
+     {
+      "text": "Create two CTEs `cte1` and `cte2`, where the second CTE references the first CTE:",
+      "quote": "WITH cte1 AS (SELECT 42 AS i), cte2 AS (SELECT i * 100 AS x FROM cte1) SELECT * FROM cte2;",
+      "title": "WITH Clause",
+      "heading": "Basic CTE Examples",
+      "url": "https://duckdb.org/docs/2.0/sql/query_syntax/with"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2127,
+     "output_tokens": 250,
+     "seconds": 9.687999999998283,
+     "cost_usd": 0.0
+    },
+    "id": "f03",
+    "question": "I keep repeating one long calculation in many queries. Can I give it a name and reuse it in SQL?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "i keep repeating one long calculation in many queries. can i give it a name and reuse it in sql?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "macro"
+    ]
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 3,
+     "calls": 4,
+     "input_tokens": 12990,
+     "output_tokens": 309,
+     "seconds": 13.592999999997119,
+     "cost_usd": 0.0
+    },
+    "id": "f04",
+    "question": "I use the same nested record layout in many tables. Can I name it once and reuse that name?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "i use the same nested record layout in many tables. can i name it once and reuse that name?",
+     "alter table rename to",
+     "define nested record"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "create type"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "The `COMMENT ON` statement allows adding metadata to catalog entries (tables, columns, etc.). It follows the PostgreSQL syntax.",
+      "quote": "The `COMMENT ON` statement allows adding metadata to catalog entries (tables, columns, etc.). It follows the PostgreSQL syntax.",
+      "title": "COMMENT ON Statement",
+      "heading": "",
+      "url": "https://duckdb.org/docs/2.0/sql/statements/comment_on"
+     }
+    ],
+    "sql": "COMMENT ON COLUMN test_table.test_table_column IS 'very nice column';",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 3,
+     "calls": 3,
+     "input_tokens": 13241,
+     "output_tokens": 284,
+     "seconds": 14.76600000000326,
+     "cost_usd": 0.0
+    },
+    "id": "f05",
+    "question": "Can I attach a short description to a column so my teammates know what it means?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "can i attach a short description to a column so my teammates know what it means?",
+     "column description",
+     "column comment"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To save your whole database, tables and views, into a folder, you can use the `EXPORT DATABASE` command.",
+      "quote": "The `EXPORT DATABASE` command allows you to export the contents of the database to a specific directory.",
+      "title": "EXPORT and IMPORT DATABASE Statements",
+      "heading": "",
+      "url": "https://duckdb.org/docs/2.0/sql/statements/export"
+     },
+     {
+      "text": "You can then use the `IMPORT DATABASE` command to reload the database later.",
+      "quote": "The database can be reloaded by using the `IMPORT DATABASE` command again, or manually by running `schema.sql` followed by `load.sql` to re-load the data.",
+      "title": "EXPORT and IMPORT DATABASE Statements",
+      "heading": "`IMPORT DATABASE`",
+      "url": "https://duckdb.org/docs/2.0/sql/statements/export"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 1700,
+     "output_tokens": 239,
+     "seconds": 9.109000000000378,
+     "cost_usd": 0.0
+    },
+    "id": "f06",
+    "question": "How do I save my whole database, tables and views, into a folder so I can rebuild it later?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "how do i save my whole database, tables and views, into a folder so i can rebuild it later?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "New Using session variables as default values for named parameters was introduced in DuckDB 2.0.",
+      "quote": "New Using session variables as default values for named parameters was introduced in DuckDB 2.0.",
+      "title": "Prepared Statements",
+      "heading": "Session Variables as Default Values",
+      "url": "https://duckdb.org/docs/2.0/sql/query_syntax/prepared_statements"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 3,
+     "calls": 5,
+     "input_tokens": 17991,
+     "output_tokens": 806,
+     "seconds": 31.611000000000786,
+     "cost_usd": 0.0
+    },
+    "id": "f07",
+    "question": "I want to set a cutoff date once and use it in several queries during my session. How?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "i want to set a cutoff date once and use it in several queries during my session. how?",
+     "session variable cutoff date set once use multiple queries session",
+     "set session variable cutoff date"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "set variable"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "DuckDB performs limited dependency tracking for some object types. By default or if the `RESTRICT` clause is provided, the entry will not be dropped if there are any other objects that depend on it. If the `CASCADE` clause is provided then all the objects that are dependent on the object will be dro",
+      "quote": "DROP SCHEMA myschema CASCADE;",
+      "title": "DROP Statement",
+      "heading": "Dependencies of Dropped Objects",
+      "url": "https://duckdb.org/docs/2.0/sql/statements/drop"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 2,
+     "input_tokens": 4685,
+     "output_tokens": 269,
+     "seconds": 11.3279999999977,
+     "cost_usd": 0.0
+    },
+    "id": "f08",
+    "question": "Can I remove a schema together with everything that depends on it in one go?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "can i remove a schema together with everything that depends on it in one go?",
+     "drop schema cascade"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "1",
+      "quote": "ALTER TABLE integers\nALTER i TYPE VARCHAR;",
+      "title": "ALTER TABLE Statement",
+      "heading": "`[SET [DATA]] TYPE`",
+      "url": "https://duckdb.org/docs/2.0/sql/statements/alter_table"
+     },
+     {
+      "text": "2",
+      "quote": "ALTER TABLE integers\nALTER i SET DATA TYPE VARCHAR USING concat(i, '_', j);",
+      "title": "ALTER TABLE Statement",
+      "heading": "`[SET [DATA]] TYPE`",
+      "url": "https://duckdb.org/docs/2.0/sql/statements/alter_table"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2293,
+     "output_tokens": 199,
+     "seconds": 8.09400000000096,
+     "cost_usd": 0.0
+    },
+    "id": "f09",
+    "question": "A column in an existing table was saved as text but holds numbers. How do I change its type?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "a column in an existing table was saved as text but holds numbers. how do i change its type?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "alter table|alter column"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "The `INSTALL` statement downloads an extension so it can be loaded into a DuckDB session.",
+      "quote": "INSTALL h3 FROM community;",
+      "title": "LOAD / INSTALL Statements",
+      "heading": "`INSTALL`",
+      "url": "https://duckdb.org/docs/2.0/sql/statements/load_and_install"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 2,
+     "input_tokens": 3256,
+     "output_tokens": 246,
+     "seconds": 9.703000000001339,
+     "cost_usd": 0.0
+    },
+    "id": "f10",
+    "question": "Is there one single command that both downloads an add-on and turns it on for my session?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "is there one single command that both downloads an add-on and turns it on for my session?",
+     "install and enable extension in one command"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "install and load"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "For the default `ASC` direction this matches PostgreSQL. Note, however, that DuckDB keeps `NULLS LAST` even for `DESC` ordering, whereas PostgreSQL places `NULL`s first on `DESC` (it treats `NULL` as the largest value).",
+      "quote": "For the default `ASC` direction this matches PostgreSQL. Note, however, that DuckDB keeps `NULLS LAST` even for `DESC` ordering, whereas PostgreSQL places `NULL`s first on `DESC` (it treats `NULL` as the largest value).",
+      "title": "ORDER BY Clause",
+      "heading": "`NULL` Order Modifier",
+      "url": "https://duckdb.org/docs/2.0/sql/query_syntax/orderby"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2253,
+     "output_tokens": 235,
+     "seconds": 9.4220000000023,
+     "cost_usd": 0.0
+    },
+    "id": "f11",
+    "question": "When I sort from highest to lowest, how do I make the empty values show up at the top?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "when i sort from highest to lowest, how do i make the empty values show up at the top?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "nulls first"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Select a sample of *approximately* 10% of the table using `system` sampling:",
+      "quote": "SELECT * FROM tbl USING SAMPLE 10%;",
+      "title": "Samples",
+      "heading": "Examples",
+      "url": "https://duckdb.org/docs/2.0/sql/query_syntax/samples"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 3236,
+     "output_tokens": 173,
+     "seconds": 8.343999999997322,
+     "cost_usd": 0.0
+    },
+    "id": "f12",
+    "question": "My table is huge. How do I run a query on a random 1% of it just to get a quick idea?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "my table is huge. how do i run a query on a random 1% of it just to get a quick idea?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 5,
+     "input_tokens": 18094,
+     "output_tokens": 669,
+     "seconds": 27.12399999999616,
+     "cost_usd": 0.0
+    },
+    "id": "f13",
+    "question": "Each employee row points to a manager's id. How do I list everyone under one boss, at any depth?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "each employee row points to a manager's id. how do i list everyone under one boss, at any depth?",
+     "recursive common table expression (cte) with manager id"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "recursive"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "3",
+      "quote": "CREATE OR REPLACE MACRO stack(table_name, index, name, values) AS TABLE\nFROM query(",
+      "title": "query and query_table Functions",
+      "heading": "",
+      "url": "https://duckdb.org/docs/2.0/guides/sql_features/query_and_query_table_functions"
+     }
+    ],
+    "sql": "CREATE OR REPLACE MACRO stack(table_name, index, name, values) AS TABLE\nFROM query(\n    'UNPIVOT ' || table_name\n    || ' ON COLUMNS(* EXCLUDE (' || array_to_string(index, ', ') || ')) INTO NAME ' || name || ' VALUES ' || values\n);",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 2,
+     "input_tokens": 5470,
+     "output_tokens": 437,
+     "seconds": 16.9529999999977,
+     "cost_usd": 0.0
+    },
+    "id": "f14",
+    "question": "How do I stack two query results that have the same columns but listed in a different order?",
+    "answerable": true,
+    "problems": [
+     "claim 2: the quote is shorter than 20 characters",
+     "claim 2: write what the excerpt says, not what the question tells you to write"
+    ],
+    "queries": [
+     "how do i stack two query results that have the same columns but listed in a different order?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "by name"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "If you require exact storage of numbers with a known number of decimal digits and require exact additions, subtractions, and multiplications (such as for monetary amounts), use the `DECIMAL` data type or its `NUMERIC` alias instead.",
+      "quote": "If you require exact storage of numbers with a known number of decimal digits and require exact additions, subtractions, and multiplications (such as for monetary amounts), use the `DECIMAL` data type or its `NUMERIC` alias instead.",
+      "title": "Numeric Types",
+      "heading": "Floating-Point Types",
+      "url": "https://duckdb.org/docs/2.0/sql/data_types/numeric"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2890,
+     "output_tokens": 245,
+     "seconds": 10.546999999998661,
+     "cost_usd": 0.0
+    },
+    "id": "f15",
+    "question": "Which column type should I use for money so that totals don't pick up tiny rounding errors?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "which column type should i use for money so that totals don't pick up tiny rounding errors?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 3,
+     "calls": 4,
+     "input_tokens": 26397,
+     "output_tokens": 232,
+     "seconds": 14.624999999996362,
+     "cost_usd": 0.0
+    },
+    "id": "f16",
+    "question": "A status column only ever holds a few fixed words. Is there a compact type made for that?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "a status column only ever holds a few fixed words. is there a compact type made for that?",
+     "compact type for fixed words",
+     "compact type for few fixed words"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "enum"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Use the `TRY` expression to return `NULL` for rows that cause errors.",
+      "quote": "Use TRY(...) to return NULL for this expression, or SET error_on_division_by_zero=false to return NULL for all divisions by zero.",
+      "title": "TRY Expression",
+      "heading": "Without `TRY`",
+      "url": "https://duckdb.org/docs/2.0/sql/expressions/try"
+     },
+     {
+      "text": "The `TRY` expression ensures that errors caused by the input rows in the child (scalar) expression result in `NULL` for those rows.",
+      "quote": "The `TRY` expression ensures that errors caused by the input rows in the child (scalar) expression result in `NULL` for those rows, instead of causing the query to throw an error.",
+      "title": "TRY Expression",
+      "heading": "",
+      "url": "https://duckdb.org/docs/2.0/sql/expressions/try"
+     }
+    ],
+    "sql": "SELECT TRY(1 // 0);",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 1618,
+     "output_tokens": 247,
+     "seconds": 8.9529999999977,
+     "cost_usd": 0.0
+    },
+    "id": "f17",
+    "question": "One bad row makes my whole query fail with a math error. Can I get NULL for that row instead?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "one bad row makes my whole query fail with a math error. can i get null for that row instead?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "1: The `NOCASE` collation compares characters as equal regardless of their casing.",
+      "quote": "The `NOCASE` collation compares characters as equal regardless of their casing.",
+      "title": "Collations",
+      "heading": "Using Collations",
+      "url": "https://duckdb.org/docs/2.0/sql/expressions/collations"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 2,
+     "input_tokens": 5875,
+     "output_tokens": 355,
+     "seconds": 14.279999999998836,
+     "cost_usd": 0.0
+    },
+    "id": "f18",
+    "question": "How do I make text comparisons ignore upper and lower case, so 'Anna' matches 'anna'?",
+    "answerable": true,
+    "problems": [
+     "claim 2: write what the excerpt says, not what the question tells you to write"
+    ],
+    "queries": [
+     "how do i make text comparisons ignore upper and lower case, so 'anna' matches 'anna'?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To see which separator and column types would be guessed, use the `auto_detect` option.",
+      "quote": "auto_detect | Auto detect CSV parameters. | `BOOL` | `true`",
+      "title": "CSV Import",
+      "heading": "Parameters",
+      "url": "https://duckdb.org/docs/2.0/data/csv/overview"
+     },
+     {
+      "text": "You can also use the `auto_type_candidates` option to see the types that would be considered.",
+      "quote": "auto_type_candidates | Types that the sniffer uses when detecting column types. The `VARCHAR` type is always included as a fallback option. See example. | `TYPE[]` | default types",
+      "title": "CSV Import",
+      "heading": "Parameters",
+      "url": "https://duckdb.org/docs/2.0/data/csv/overview"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2632,
+     "output_tokens": 290,
+     "seconds": 12.09400000000096,
+     "cost_usd": 0.0
+    },
+    "id": "f19",
+    "question": "Before loading a CSV, how can I see which separator and column types would be guessed for it?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "before loading a csv, how can i see which separator and column types would be guessed for it?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "sniff_csv"
+    ]
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 2,
+     "input_tokens": 6858,
+     "output_tokens": 261,
+     "seconds": 11.93800000000192,
+     "cost_usd": 0.0
+    },
+    "id": "f20",
+    "question": "A postcode column in my CSV is read as a number and loses its zeros. How do I force it to text?",
+    "answerable": true,
+    "problems": [
+     "claim 1: the quote is not in excerpt 4"
+    ],
+    "queries": [
+     "a postcode column in my csv is read as a number and loses its zeros. how do i force it to text?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "types"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To pick stronger compression, use the `COMPRESSION` option with values like `zstd` or `brotli`.",
+      "quote": "The compression format to use (`uncompressed`, `snappy`, `gzip`, `zstd`, `brotli`, `lz4`, `lz4_raw`).",
+      "title": "COPY Statement",
+      "heading": "Parquet Options",
+      "url": "https://duckdb.org/docs/2.0/sql/statements/copy"
+     },
+     {
+      "text": "For `zstd` compression, you can also set the `COMPRESSION_LEVEL` between 1 (lowest) and 22 (highest).",
+      "quote": "Compression level, set between 1 (lowest compression, fastest) and 22 (highest compression, slowest). Only supported for zstd compression.",
+      "title": "COPY Statement",
+      "heading": "Parquet Options",
+      "url": "https://duckdb.org/docs/2.0/sql/statements/copy"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2825,
+     "output_tokens": 288,
+     "seconds": 11.76600000000326,
+     "cost_usd": 0.0
+    },
+    "id": "f21",
+    "question": "The Parquet files I export are too large. How do I pick stronger compression when writing them?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "the parquet files i export are too large. how do i pick stronger compression when writing them?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 2,
+     "input_tokens": 6883,
+     "output_tokens": 272,
+     "seconds": 11.90599999999904,
+     "cost_usd": 0.0
+    },
+    "id": "f22",
+    "question": "How can I see the smallest and largest value stored for each block inside a Parquet file?",
+    "answerable": true,
+    "problems": [
+     "claim 1: 'parquet_metadata' is not in excerpt 1"
+    ],
+    "queries": [
+     "how can i see the smallest and largest value stored for each block inside a parquet file?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "parquet_metadata"
+    ]
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 3,
+     "calls": 4,
+     "input_tokens": 17436,
+     "output_tokens": 501,
+     "seconds": 22.732999999996537,
+     "cost_usd": 0.0
+    },
+    "id": "f23",
+    "question": "I already have PySpark DataFrame code. Can I run it on this database with only small changes?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "i already have pyspark dataframe code. can i run it on this database with only small changes?",
+     "sqlframe duckdb spark api pyspark dataframe code changes",
+     "sqlframe pyspark dataframe"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "duckdb.experimental.spark|spark api"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To directly query a Pandas DataFrame, run:\n\n```python\nimport duckdb\nimport pandas as pd\n\npandas_df = pd.DataFrame({'a': [42]})\nduckdb.sql('SELECT * FROM pandas_df')\n```\n",
+      "quote": "To directly query a Pandas DataFrame, run:",
+      "title": "Python API",
+      "heading": "Pandas",
+      "url": "https://duckdb.org/docs/2.0/clients/python/overview"
+     },
+     {
+      "text": "The result of a query can be converted to a Pandas DataFrame using the `df()` function.\n\n```python\nimport duckdb\n\n# read the result of an arbitrary SQL query to a Pandas DataFrame\nresults = duckdb.sql('SELECT 42').df()\nresults\n```\n",
+      "quote": "The result of a query can be converted to a Pandas DataFrame using the `df()` function.",
+      "title": "Export to Pandas",
+      "heading": "",
+      "url": "https://duckdb.org/docs/2.0/guides/python/export_pandas"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2142,
+     "output_tokens": 309,
+     "seconds": 11.671999999998661,
+     "cost_usd": 0.0
+    },
+    "id": "f24",
+    "question": "In my Python script, how do I get a query result back as a pandas table?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "in my python script, how do i get a query result back as a pandas table?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "By passing special options (flags) to the `.once` command, query results can also be sent to a temporary file and automatically opened in the user's default program. Use either the `-e` flag for a text file (opened in the default text editor), or the `-x` flag for a CSV file (opened in the default\n ",
+      "quote": ".once -e\nSELECT 'quack' AS hello;",
+      "title": "Dot Commands",
+      "heading": "`.output`: Writing Results to a File",
+      "url": "https://duckdb.org/docs/2.0/clients/cli/dot_commands"
+     }
+    ],
+    "sql": "SELECT 'quack' AS hello;",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 1794,
+     "output_tokens": 202,
+     "seconds": 7.842999999997119,
+     "cost_usd": 0.0
+    },
+    "id": "f25",
+    "question": "In the terminal program, how do I send the next query's result to a file instead of the screen?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "in the terminal program, how do i send the next query's result to a file instead of the screen?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Once the CLI has been opened, enter a SQL statement followed by a semicolon, then hit enter and it will be executed.",
+      "quote": "enter a SQL statement followed by a semicolon, then hit enter and it will be executed.",
+      "title": "Command Line Client",
+      "heading": "Running SQL Statements in the CLI",
+      "url": "https://duckdb.org/docs/2.0/clients/cli/overview"
+     },
+     {
+      "text": "If you prefer, you can use `rlwrap` to use read-line directly with the shell. Then, use `Shift`+`Enter` to insert a newline and `Enter` to execute the query:",
+      "quote": "use `Shift`+`Enter` to insert a newline and `Enter` to execute the query:",
+      "title": "Editing",
+      "heading": "Using Read-Line",
+      "url": "https://duckdb.org/docs/2.0/clients/cli/editing"
+     },
+     {
+      "text": "Exit after processing options instead of reading stdin",
+      "quote": "`-no-stdin` | Exit after processing options instead of reading stdin",
+      "title": "Command Line Arguments",
+      "heading": "",
+      "url": "https://duckdb.org/docs/2.0/clients/cli/arguments"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 1589,
+     "output_tokens": 284,
+     "seconds": 10.21900000000096,
+     "cost_usd": 0.0
+    },
+    "id": "f26",
+    "question": "From a shell script I want to run one query and have the program quit right after. How?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "from a shell script i want to run one query and have the program quit right after. how?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "-c"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "You can restrict DuckDB's access to certain directories or files using the `allowed_directories` and `allowed_paths` options.",
+      "quote": "You can restrict DuckDB's access to certain directories or files using the `allowed_directories` and `allowed_paths` options (respectively). These options allow fine-grained access control for the file system.",
+      "title": "Securing DuckDB",
+      "heading": "The `allowed_directories` and `allowed_paths` Options",
+      "url": "https://duckdb.org/docs/2.0/operations_manual/securing_duckdb/overview"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 2,
+     "input_tokens": 7576,
+     "output_tokens": 381,
+     "seconds": 17.0,
+     "cost_usd": 0.0
+    },
+    "id": "f27",
+    "question": "People type their own SQL into my app. How do I stop their queries reading files on my server?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "people type their own sql into my app. how do i stop their queries reading files on my server?",
+     "restrict file access in duckdb queries"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To disable community extensions entirely, run:\n\n```sql\nSET allow_community_extensions = false;\n```\n",
+      "quote": "To disable community extensions entirely:\n\n```sql\nSET allow_community_extensions = false;\n```",
+      "title": "Securing DuckDB",
+      "heading": "Core vs. Community Extensions",
+      "url": "https://duckdb.org/docs/2.0/operations_manual/securing_duckdb/overview"
+     }
+    ],
+    "sql": "SET allow_community_extensions = false;",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 1592,
+     "output_tokens": 164,
+     "seconds": 6.484000000000378,
+     "cost_usd": 0.0
+    },
+    "id": "f28",
+    "question": "I don't trust add-ons written by third parties. How do I block them from being loaded at all?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "i don't trust add-ons written by third parties. how do i block them from being loaded at all?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Setting the memory limit lower than the default 80% can help prevent out of memory errors.",
+      "quote": "Setting the memory limit lower than the default 80% can help prevent out of memory errors.",
+      "title": "Out-of-Memory Issues",
+      "heading": "Configuration Options",
+      "url": "https://duckdb.org/docs/2.0/guides/performance/oom"
+     },
+     {
+      "text": "Try setting the `memory_limit` to just 50-60% of the total system memory.",
+      "quote": "set the memory limit to just 50-60% of the total system memory by using the `SET memory_limit = '...'` statement.",
+      "title": "Out-of-Memory Issues",
+      "heading": "Configuration Options",
+      "url": "https://duckdb.org/docs/2.0/guides/performance/oom"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2170,
+     "output_tokens": 249,
+     "seconds": 9.84400000000096,
+     "cost_usd": 0.0
+    },
+    "id": "f29",
+    "question": "My nightly job gets killed for using too much RAM. Which settings can I turn down?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "my nightly job gets killed for using too much ram. which settings can i turn down?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "threads"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To force a particular join order, you can break up the query into multiple queries, with each creating a temporary table:",
+      "quote": "To force a particular join order, you can break up the query into multiple queries, with each creating a temporary table:",
+      "title": "Join Operations",
+      "heading": "Create Temporary Tables",
+      "url": "https://duckdb.org/docs/2.0/guides/performance/join_operations"
+     },
+     {
+      "text": "This way, DuckDB builds a left-deep join tree following the order of JOIN clauses.",
+      "quote": "This way, DuckDB builds a left-deep join tree following the order of JOIN clauses.",
+      "title": "Join Operations",
+      "heading": "Turn Off the Join Order Optimizer",
+      "url": "https://duckdb.org/docs/2.0/guides/performance/join_operations"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2525,
+     "output_tokens": 270,
+     "seconds": 10.843999999997322,
+     "cost_usd": 0.0
+    },
+    "id": "f30",
+    "question": "The engine joins my tables in a bad order. How can I force it to keep the order I wrote?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "the engine joins my tables in a bad order. how can i force it to keep the order i wrote?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "If you would like to ignore both the database and the temporary files, extend the Gitignore file to include the database file.",
+      "quote": "If you would like to ignore both the database and the temporary files, extend the Gitignore file to include the database file.",
+      "title": "Gitignore for DuckDB",
+      "heading": "Ignore Database and Temporary Files",
+      "url": "https://duckdb.org/docs/2.0/operations_manual/footprint_of_duckdb/gitignore_for_duckdb"
+     },
+     {
+      "text": "For example, if your DuckDB files use the .duckdb extension, add the following lines to your .gitignore file:",
+      "quote": "For example, if your DuckDB files use the .duckdb extension, add the following lines to your .gitignore file:",
+      "title": "Gitignore for DuckDB",
+      "heading": "Ignore Database and Temporary Files",
+      "url": "https://duckdb.org/docs/2.0/operations_manual/footprint_of_duckdb/gitignore_for_duckdb"
+     },
+     {
+      "text": "*.duckdb*\n*.wal\n*.tmp/",
+      "quote": "*.duckdb*\n*.wal\n*.tmp/",
+      "title": "Gitignore for DuckDB",
+      "heading": "Ignore Database and Temporary Files",
+      "url": "https://duckdb.org/docs/2.0/operations_manual/footprint_of_duckdb/gitignore_for_duckdb"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2972,
+     "output_tokens": 284,
+     "seconds": 12.015999999999622,
+     "cost_usd": 0.0
+    },
+    "id": "f31",
+    "question": "Which leftover files of the database should I tell Git to ignore in my project folder?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "which leftover files of the database should i tell git to ignore in my project folder?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 2,
+     "input_tokens": 4550,
+     "output_tokens": 324,
+     "seconds": 12.40599999999904,
+     "cost_usd": 0.0
+    },
+    "id": "f32",
+    "question": "How do I save my S3 login once so it is still there the next time I open my database?",
+    "answerable": true,
+    "problems": [
+     "claim 1: the quote is not in excerpt 5"
+    ],
+    "queries": [
+     "how do i save my s3 login once so it is still there the next time i open my database?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "persistent"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Format datetime values:\nSELECT printf('%s', DATE '1992-01-01'); -- 1992-01-01",
+      "quote": "SELECT printf('%s', DATE '1992-01-01'); -- 1992-01-01",
+      "title": "Text Functions",
+      "heading": "Formatting Types",
+      "url": "https://duckdb.org/docs/2.0/sql/functions/text"
+     },
+     {
+      "text": "Format datetime values:\nSELECT format('{}', DATE '1992-01-01'); -- 1992-01-01",
+      "quote": "SELECT format('{}', DATE '1992-01-01'); -- 1992-01-01",
+      "title": "Text Functions",
+      "heading": "Formatting Types",
+      "url": "https://duckdb.org/docs/2.0/sql/functions/text"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 3125,
+     "output_tokens": 383,
+     "seconds": 15.704000000001543,
+     "cost_usd": 0.0
+    },
+    "id": "f33",
+    "question": "How do I print a date column as text like 31/12/2026 instead of the default form?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "how do i print a date column as text like 31/12/2026 instead of the default form?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "strftime"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To rename a column to 'order', use the `rename` method in the Python client.",
+      "quote": "Rename columns, given as old=new.",
+      "title": "Relational API",
+      "heading": "`rename`",
+      "url": "https://duckdb.org/docs/2.0/clients/python/relational_api"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 3,
+     "calls": 5,
+     "input_tokens": 20152,
+     "output_tokens": 592,
+     "seconds": 25.110000000000582,
+     "cost_usd": 0.0
+    },
+    "id": "f34",
+    "question": "I want a column called order, but my query then gives a syntax error. How can I keep that name?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "i want a column called order, but my query then gives a syntax error. how can i keep that name?",
+     "rename column order to new_name",
+     "rename column order"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "quote"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Read a set of CSV files combining columns by name:",
+      "quote": "SELECT * FROM read_csv('flights*.csv', union_by_name = true);",
+      "title": "Combining Schemas",
+      "heading": "Examples",
+      "url": "https://duckdb.org/docs/2.0/data/multiple_files/combining_schemas"
+     },
+     {
+      "text": "When specifying the `union_by_name` option, the columns are correctly unified, and any missing values are set to `NULL`.",
+      "quote": "When specifying the `union_by_name` option, the columns are correctly unified, and any missing values are set to `NULL`.",
+      "title": "Combining Schemas",
+      "heading": "Union by Name",
+      "url": "https://duckdb.org/docs/2.0/data/multiple_files/combining_schemas"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 1966,
+     "output_tokens": 224,
+     "seconds": 8.71900000000096,
+     "cost_usd": 0.0
+    },
+    "id": "f35",
+    "question": "My monthly CSV files gained new columns over time. How do I read them all as one table?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "my monthly csv files gained new columns over time. how do i read them all as one table?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 2,
+     "input_tokens": 5596,
+     "output_tokens": 264,
+     "seconds": 11.047999999998865,
+     "cost_usd": 0.0
+    },
+    "id": "f36",
+    "question": "How can I add new data to an existing folder of per-year Parquet files without wiping the old?",
+    "answerable": true,
+    "problems": [
+     "claim 1: 'write_parquet' is not in excerpt 1"
+    ],
+    "queries": [
+     "how can i add new data to an existing folder of per-year parquet files without wiping the old?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "append"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "For example, take the following file, `birds-nd.json`:",
+      "quote": "read_json_objects('birds-nd.json',",
+      "title": "Loading JSON",
+      "heading": "Parameters",
+      "url": "https://duckdb.org/docs/2.0/data/json/loading_json"
+     },
+     {
+      "text": "will also result in two objects being read:",
+      "quote": "will also result in two objects being read",
+      "title": "Loading JSON",
+      "heading": "Parameters",
+      "url": "https://duckdb.org/docs/2.0/data/json/loading_json"
+     },
+     {
+      "text": "SELECT * FROM read_json('todos.json');",
+      "quote": "SELECT * FROM 'todos.json';",
+      "title": "JSON Overview",
+      "heading": "Loading JSON",
+      "url": "https://duckdb.org/docs/2.0/data/json/overview"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2821,
+     "output_tokens": 244,
+     "seconds": 10.359000000000378,
+     "cost_usd": 0.0
+    },
+    "id": "f37",
+    "question": "Each line of my log file is a separate JSON object. How do I query the file as a table?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "each line of my log file is a separate json object. how do i query the file as a table?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 4,
+     "calls": 4,
+     "input_tokens": 11620,
+     "output_tokens": 426,
+     "seconds": 17.32800000000134,
+     "cost_usd": 0.0
+    },
+    "id": "f38",
+    "question": "How can I check which operating system and processor build my installation thinks it runs on?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "how can i check which operating system and processor build my installation thinks it runs on?",
+     "operating system processor build information duckdb command line client settings",
+     "operating system processor build information duckdb command line client",
+     "operating system processor build information duckdb cli"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "platform"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Hugging Face repositories can be queried using the following URL pattern: `hf://datasets/⟨my_username⟩/⟨my_dataset⟩/⟨path_to_file⟩`.",
+      "quote": "Hugging Face repositories can be queried using the following URL pattern:",
+      "title": "Hugging Face Support",
+      "heading": "Usage",
+      "url": "https://duckdb.org/docs/2.0/core_extensions/httpfs/hugging_face"
+     }
+    ],
+    "sql": "SELECT * FROM 'hf://datasets/datasets-examples/doc-formats-csv-1/data.csv';",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 1857,
+     "output_tokens": 193,
+     "seconds": 7.703000000001339,
+     "cost_usd": 0.0
+    },
+    "id": "f39",
+    "question": "Can I query a dataset hosted on Hugging Face directly, without downloading it first?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "can i query a dataset hosted on hugging face directly, without downloading it first?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To limit the number of connections, use `pg_pool_max_connections`.",
+      "quote": "Maximum number of connections that are allowed to be cached in a connection pool for each attached Postgres database.",
+      "title": "PostgreSQL Extension Settings",
+      "heading": "`pg_pool_max_connections`",
+      "url": "https://duckdb.org/docs/2.0/core_extensions/postgres/settings"
+     },
+     {
+      "text": "Setting `pg_pool_max_connections` will also set `pg_connection_limit`.",
+      "quote": "`pg_connection_limit` is deprecated. Use `pg_pool_max_connections` instead.",
+      "title": "PostgreSQL Extension Settings",
+      "heading": "`pg_connection_limit`",
+      "url": "https://duckdb.org/docs/2.0/core_extensions/postgres/settings"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2198,
+     "output_tokens": 218,
+     "seconds": 8.734000000000378,
+     "cost_usd": 0.0
+    },
+    "id": "f40",
+    "question": "Queries against my Postgres server open too many connections from this side. What can I limit?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "queries against my postgres server open too many connections from this side. what can i limit?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Here is an example that shows how to create an R-tree index on a geometry column and where we can see that the `RTREE_INDEX_SCAN` operator is used when the table is filtered with a spatial predicate:",
+      "quote": "CREATE INDEX my_idx ON t1 USING RTREE (geom);",
+      "title": "R-Tree Indexes",
+      "heading": "Example",
+      "url": "https://duckdb.org/docs/2.0/core_extensions/spatial/r-tree_indexes"
+     },
+     {
+      "text": "We can check for ourselves that an R-tree index scan is used by using the `EXPLAIN` statement:",
+      "quote": "EXPLAIN SELECT count(*) FROM t1 WHERE ST_Within(geom, ST_MakeEnvelope(45, 45, 65, 65));",
+      "title": "R-Tree Indexes",
+      "heading": "Example",
+      "url": "https://duckdb.org/docs/2.0/core_extensions/spatial/r-tree_indexes"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 3074,
+     "output_tokens": 263,
+     "seconds": 11.092999999997119,
+     "cost_usd": 0.0
+    },
+    "id": "f41",
+    "question": "Finding the points inside an area is slow on my big map table. What index can I add?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "finding the points inside an area is slow on my big map table. what index can i add?"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "no claim passed the checks",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 2,
+     "input_tokens": 5341,
+     "output_tokens": 931,
+     "seconds": 34.1720000000023,
+     "cost_usd": 0.0
+    },
+    "id": "f42",
+    "question": "How can I search my articles by keywords and get them ranked by how relevant they are?",
+    "answerable": true,
+    "problems": [
+     "claim 1: the quote is not in excerpt 1",
+     "claim 2: the quote is not in excerpt 1",
+     "claim 3: the quote is not in excerpt 1",
+     "claim 4: the quote is not in excerpt 1",
+     "claim 1: the quote is not in excerpt 1",
+     "claim 2: the quote is not in excerpt 1",
+     "claim 3: the quote is not in excerpt 1",
+     "claim 4: the quote is not in excerpt 1"
+    ],
+    "queries": [
+     "how can i search my articles by keywords and get them ranked by how relevant they are?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "create_fts_index",
+     "match_bm25"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "The name is this query's own: it is a common table expression over the relation, and a catalog entry for the length of the call, so a table function or a query that defines the name itself can bind against it.",
+      "quote": "The name is this query's own: it is a common table expression over the relation, and a catalog entry for the length of the call, so a table function or a query that defines the name itself can bind against it.",
+      "title": "Relational API",
+      "heading": "`query`",
+      "url": "https://duckdb.org/docs/2.0/clients/python/relational_api"
+     },
+     {
+      "text": "The `query` method allows running a SQL query with a virtual table name that refers to the relation object.",
+      "quote": "Run the given SQL query in sql_query on the view named virtual_table_name that refers to the relation object.",
+      "title": "Relational API",
+      "heading": "`query`",
+      "url": "https://duckdb.org/docs/2.0/clients/python/relational_api"
+     },
+     {
+      "text": "The `query` method takes `virtual_table_name` as the name under which `sql_query` reads the relation.",
+      "quote": "The name is this query's own: it is a common table expression over the relation, and a catalog entry for the length of the call, so a table function or a query that defines the name itself can bind against it.",
+      "title": "Relational API",
+      "heading": "`query`",
+      "url": "https://duckdb.org/docs/2.0/clients/python/relational_api"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 1,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 2,
+     "input_tokens": 5215,
+     "output_tokens": 591,
+     "seconds": 22.031000000002678,
+     "cost_usd": 0.0
+    },
+    "id": "f43",
+    "question": "The table name my query should read is held in a variable. How can one query use it at run time?",
+    "answerable": true,
+    "problems": [
+     "claim 4: the quote is not in excerpt 3"
+    ],
+    "queries": [
+     "the table name my query should read is held in a variable. how can one query use it at run time?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "query_table"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To select a specific range of cells, use the `range` parameter with a string in the format `A1:B2`, where `A1` is the top-left cell and `B2` is the bottom-right cell:",
+      "quote": "To select a specific range of cells, use the `range` parameter with a string in the format `A1:B2`, where `A1` is the top-left cell and `B2` is the bottom-right cell:",
+      "title": "Excel Import",
+      "heading": "Importing a Specific Range",
+      "url": "https://duckdb.org/docs/2.0/guides/file_formats/excel_import"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 1,
+     "calls": 1,
+     "input_tokens": 2132,
+     "output_tokens": 233,
+     "seconds": 9.139999999999418,
+     "cost_usd": 0.0
+    },
+    "id": "f44",
+    "question": "My Excel workbook has several tabs. How do I load just one tab, and only cells A1 to D50?",
+    "answerable": true,
+    "problems": [],
+    "queries": [
+     "my excel workbook has several tabs. how do i load just one tab, and only cells a1 to d50?"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "read_xlsx"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Enable HTTP logging for web requests.",
+      "quote": "CALL enable_logging('HTTP'); SELECT * FROM 'az://⟨my_container⟩/⟨path⟩/⟨my_file⟩.parquet'; SELECT request.type, request.url, response.status FROM duckdb_logs_parsed('HTTP');",
+      "title": "Azure Extension",
+      "heading": "Logging",
+      "url": "https://duckdb.org/docs/2.0/core_extensions/azure"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 1,
+    "uncovered": "",
+    "trace": {
+     "searches": 3,
+     "calls": 5,
+     "input_tokens": 22486,
+     "output_tokens": 660,
+     "seconds": 28.873999999999796,
+     "cost_usd": 0.0
+    },
+    "id": "f45",
+    "question": "I want a record of every web request the database makes. How do I turn that on and read it?",
+    "answerable": true,
+    "problems": [
+     "claim 2: the quote is not in excerpt 18"
+    ],
+    "queries": [
+     "i want a record of every web request the database makes. how do i turn that on and read it?",
+     "logging web requests",
+     "enable http logging"
+    ],
+    "bad_claims": 0,
+    "missing": [
+     "enable_logging",
+     "duckdb_logs"
+    ]
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Returns one row containing the sum of the `amount` column:",
+      "quote": "SELECT sum(amount) FROM sales;",
+      "title": "Aggregate Functions",
+      "heading": "Examples",
+      "url": "https://duckdb.org/docs/2.0/sql/functions/aggregates"
+     }
+    ],
+    "sql": "",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 2,
+     "input_tokens": 8065,
+     "output_tokens": 314,
+     "seconds": 15.437000000001717,
+     "cost_usd": 0.0
+    },
+    "id": "f46",
+    "question": "What was the total revenue in the orders table of my shop database last March?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "what was the total revenue in the orders table of my shop database last march?",
+     "total revenue last march orders table duckdb sql query"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 3,
+     "input_tokens": 11077,
+     "output_tokens": 270,
+     "seconds": 12.859000000000378,
+     "cost_usd": 0.0
+    },
+    "id": "f47",
+    "question": "Can you look at the CSV I saved on my desktop yesterday and tell me which rows are duplicated?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "can you look at the csv i saved on my desktop yesterday and tell me which rows are duplicated?",
+     "detect duplicate rows in csv"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 3,
+     "calls": 4,
+     "input_tokens": 18511,
+     "output_tokens": 510,
+     "seconds": 23.548000000002503,
+     "cost_usd": 0.0
+    },
+    "id": "f48",
+    "question": "Which customer in my company's exported contact list has spent the most this year?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "which customer in my company's exported contact list has spent the most this year?",
+     "customer spending this year max spent customer this year max spent customer this",
+     "customer spending this year max spent customer this year max spent customer"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 3,
+     "calls": 4,
+     "input_tokens": 17055,
+     "output_tokens": 743,
+     "seconds": 30.514000000002852,
+     "cost_usd": 0.0
+    },
+    "id": "f49",
+    "question": "I got 'INTERNAL Error: attempted to access index 7 within vector of size 3'. What causes it?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "i got 'internal error: attempted to access index 7 within vector of size 3'. what causes it?",
+     "vector size mismatch error cause",
+     "vector size mismatch error"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 3,
+     "input_tokens": 8091,
+     "output_tokens": 378,
+     "seconds": 15.578000000001339,
+     "cost_usd": 0.0
+    },
+    "id": "f50",
+    "question": "Since upgrading, one group silently vanishes from my report on one laptop only. Why is that?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "since upgrading, one group silently vanishes from my report on one laptop only. why is that?",
+     "group by discrepancy, silent disappearance, report issue, laptop specific, query"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 3,
+     "input_tokens": 9377,
+     "output_tokens": 636,
+     "seconds": 24.54699999999866,
+     "cost_usd": 0.0
+    },
+    "id": "f51",
+    "question": "My process dies with a segmentation fault halfway through a join, only on Tuesdays. Why?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "my process dies with a segmentation fault halfway through a join, only on tuesdays. why?",
+     "segmentation fault, tuesday, join, process crash, reproducible example, multi-st"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 3,
+     "input_tokens": 15062,
+     "output_tokens": 307,
+     "seconds": 15.96900000000096,
+     "cost_usd": 0.0
+    },
+    "id": "f52",
+    "question": "How can I draw a ggplot chart straight from a query result in my R session?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "how can i draw a ggplot chart straight from a query result in my r session?",
+     "ggplot from query result r session"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "An appender is created from a `DuckDBConnection` with `createAppender()`, and rows are built with `beginRow()`, `append()`, and `endRow()`.",
+      "quote": "An appender is created from a `DuckDBConnection` with `createAppender()`, and rows are built with `beginRow()`, `append()`, and `endRow()`.",
+      "title": "Appender",
+      "heading": "Java (JDBC)",
+      "url": "https://duckdb.org/docs/2.0/data/appender"
+     }
+    ],
+    "sql": "INSERT INTO people VALUES (1, 'Mark'), (2, 'Hannes');",
+    "reason": "",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 3,
+     "calls": 5,
+     "input_tokens": 15398,
+     "output_tokens": 896,
+     "seconds": 33.640000000003056,
+     "cost_usd": 0.0
+    },
+    "id": "f53",
+    "question": "In my Java service, how do I bulk insert rows quickly through the JDBC driver?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "in my java service, how do i bulk insert rows quickly through the jdbc driver?",
+     "duckdb jdbc appender java bulk insert",
+     "duckdb java jdbc appender bulk insert"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 3,
+     "input_tokens": 9317,
+     "output_tokens": 282,
+     "seconds": 12.39100000000326,
+     "cost_usd": 0.0
+    },
+    "id": "f54",
+    "question": "How do I set up a connection pool for the database in a Spring Boot application written in Java?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "how do i set up a connection pool for the database in a spring boot application written in java?",
+     "spring boot connection pool configuration"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 3,
+     "calls": 4,
+     "input_tokens": 10660,
+     "output_tokens": 593,
+     "seconds": 22.763999999999214,
+     "cost_usd": 0.0
+    },
+    "id": "f55",
+    "question": "Is there a plan to release an official graphical desktop editor next year?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "is there a plan to release an official graphical desktop editor next year?",
+     "visualeaf community edition",
+     "official graphical desktop editor"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 3,
+     "input_tokens": 8688,
+     "output_tokens": 255,
+     "seconds": 11.312000000001717,
+     "cost_usd": 0.0
+    },
+    "id": "f56",
+    "question": "Do the developers intend to make graph path searches much faster in an upcoming release?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "do the developers intend to make graph path searches much faster in an upcoming release?",
+     "graph path search optimization"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 3,
+     "input_tokens": 9040,
+     "output_tokens": 294,
+     "seconds": 12.907000000002881,
+     "cost_usd": 0.0
+    },
+    "id": "f57",
+    "question": "Will the team ship a built-in way to spread one query over a cluster of machines next year?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "will the team ship a built-in way to spread one query over a cluster of machines next year?",
+     "clustered query execution, distributed query execution, parallel query execution"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 2,
+     "calls": 3,
+     "input_tokens": 6772,
+     "output_tokens": 384,
+     "seconds": 14.84400000000096,
+     "cost_usd": 0.0
+    },
+    "id": "f58",
+    "question": "How do I set up a lifecycle policy in Elasticsearch so that old log indexes are deleted?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "how do i set up a lifecycle policy in elasticsearch so that old log indexes are deleted?",
+     "lifecycle policy elasticsearch delete old log indexes"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 4,
+     "calls": 4,
+     "input_tokens": 17306,
+     "output_tokens": 369,
+     "seconds": 18.8279999999977,
+     "cost_usd": 0.0
+    },
+    "id": "f59",
+    "question": "How do I create a task in Snowflake that reloads a table every hour?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "how do i create a task in snowflake that reloads a table every hour?",
+     "snowflake task reload table hourly",
+     "snowflake schedule task",
+     "snowflake schedule hourly task"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   },
+   {
+    "status": "cannot_answer",
+    "claims": [],
+    "sql": "",
+    "reason": "The documentation does not cover this question.",
+    "removed": 0,
+    "uncovered": "",
+    "trace": {
+     "searches": 3,
+     "calls": 4,
+     "input_tokens": 11691,
+     "output_tokens": 347,
+     "seconds": 14.548000000002503,
+     "cost_usd": 0.0
+    },
+    "id": "f60",
+    "question": "Which index type should I use in MongoDB to search fields nested inside my documents?",
+    "answerable": false,
+    "problems": [],
+    "queries": [
+     "which index type should i use in mongodb to search fields nested inside my documents?",
+     "mongodb index type for nested fields search",
+     "mongodb nested fields indexing"
+    ],
+    "bad_claims": 0,
+    "missing": []
+   }
+  ],
+  "cost_usd": 0.0,
+  "summary": {
+   "answerable": 45,
+   "answered": 34,
+   "facts_present": 19,
+   "must_refuse": 15,
+   "wrongly_answered": 2,
+   "model_unavailable": 0,
+   "failed_checks": 17,
+   "claims_removed": 2,
+   "bad_claims_shown": 0,
+   "mean_input_tokens": 7578,
+   "mean_seconds": 14.8,
+   "marked": 0,
+   "quotes_marked": 0,
+   "quotes_supported": 0,
+   "correct": 0,
+   "partly": 0,
+   "wrong": 0
+  }
+ },
+ "final_test_no_search": {
+  "model": "qwen2.5:7b-instruct",
+  "date": "2027-01-02",
+  "index_version": "97f371fe6835efdd22d58b182de65fc694fd53ce",
+  "complete": true,
+  "answers": [
+   {
+    "id": "f01",
+    "question": "I load the same records every night. How do I overwrite the rows whose key already exists?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, to overwrite rows with the same key that already exist, you can use the `UPsert` (UPDATE or INSERT) command. This command checks for existing keys and updates them if they match, or inserts new rows if they don't. The syntax would look something like: `INSERT INTO your_table (columns) VALUES (values) ON CONFLICT (key_column) DO UPDATE SET (columns) = (values);`"
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 57,
+     "output_tokens": 101,
+     "seconds": 3.1409999999996217,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f02",
+    "question": "I have several related changes that must all be saved together or not at all. How do I do that?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can use transactions to ensure that several related changes are saved together or not at all. To start a transaction, use `BEGIN TRANSACTION;`. After making your changes, commit the transaction with `COMMIT;` to save the changes, or roll back with `ROLLBACK;` to undo them if something goes wrong. This ensures data integrity."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 60,
+     "output_tokens": 85,
+     "seconds": 2.5930000000007567,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f03",
+    "question": "I keep repeating one long calculation in many queries. Can I give it a name and reuse it in SQL?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Yes, in DuckDB 2.0, you can define a named view or a CTE (Common Table Expression) to store the result of a complex calculation. This allows you to reuse the calculation across multiple queries without repeating the same code."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 60,
+     "output_tokens": 61,
+     "seconds": 2.125,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "macro"
+    ]
+   },
+   {
+    "id": "f04",
+    "question": "I use the same nested record layout in many tables. Can I name it once and reuse that name?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Yes, in DuckDB 2.0, you can define a nested record layout once and reuse it across multiple tables by using a view or a custom data type. This approach helps in maintaining consistency and reducing redundancy in your schema."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 59,
+     "output_tokens": 54,
+     "seconds": 1.7340000000003783,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "create type"
+    ]
+   },
+   {
+    "id": "f05",
+    "question": "Can I attach a short description to a column so my teammates know what it means?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Yes, in DuckDB 2.0, you can add comments to columns using the `COMMENT` clause in your SQL commands. For example, `COMMENT ON COLUMN my_table.my_column IS 'This is a description';` will add a description to the column."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 55,
+     "output_tokens": 61,
+     "seconds": 1.9070000000028813,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f06",
+    "question": "How do I save my whole database, tables and views, into a folder so I can rebuild it later?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can save your entire database, including tables and views, into a folder using the `COPY DATABASE` command. For example, you can use `COPY DATABASE mydatabase TO 'path/to/folder'` to save your database. To rebuild the database later, you can use the `OPEN DATABASE` command with the path to the saved folder."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 60,
+     "output_tokens": 85,
+     "seconds": 2.6409999999996217,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "export database"
+    ]
+   },
+   {
+    "id": "f07",
+    "question": "I want to set a cutoff date once and use it in several queries during my session. How?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can set a cutoff date once and use it in several queries by defining a global variable or parameter. For example, you can use `SET cutoff_date = '2023-01-01';` to set the cutoff date. Then, in your queries, you can reference this variable using `WHERE date_column >= cutoff_date;`. This approach allows you to maintain consistency across multiple queries without repeating the date value. "
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 104,
+     "seconds": 3.139999999999418,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "set variable"
+    ]
+   },
+   {
+    "id": "f08",
+    "question": "Can I remove a schema together with everything that depends on it in one go?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Yes, in DuckDB 2.0, you can remove a schema along with all its dependencies using the `DROP SCHEMA` command. For example, `DROP SCHEMA schema_name CASCADE;` will remove the schema and all objects that depend on it."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 54,
+     "output_tokens": 60,
+     "seconds": 1.9840000000003783,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f09",
+    "question": "A column in an existing table was saved as text but holds numbers. How do I change its type?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can alter the type of a column in an existing table by using the ALTER TABLE statement. For example, if you want to change a column named 'column_name' from text to integer, you would run: ALTER TABLE your_table_name ALTER COLUMN column_name TYPE INTEGER; Note that the data in the column should be compatible with the new type; otherwise, DuckDB will raise an error."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 59,
+     "output_tokens": 94,
+     "seconds": 2.875,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f10",
+    "question": "Is there one single command that both downloads an add-on and turns it on for my session?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "DuckDB 2.0 does not provide a single command to both download and enable an add-on. Typically, you would first download the add-on using a command like `INSTALL <addon_name>`, and then enable it with `LOAD <addon_name>`. "
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 57,
+     "output_tokens": 62,
+     "seconds": 1.9680000000007567,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "install and load"
+    ]
+   },
+   {
+    "id": "f11",
+    "question": "When I sort from highest to lowest, how do I make the empty values show up at the top?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, to make empty values (NULLs) show up at the top when sorting from highest to lowest, you can use the `NULLS FIRST` clause in your SQL query. For example, `SELECT * FROM table ORDER BY column DESC NULLS FIRST;` will place NULL values at the top."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 59,
+     "output_tokens": 75,
+     "seconds": 2.3430000000007567,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f12",
+    "question": "My table is huge. How do I run a query on a random 1% of it just to get a quick idea?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To query a random 1% of a large table in DuckDB 2.0, you can use the `SAMPLE` clause. For example, you can run `SELECT * FROM your_table SAMPLE 1;` to get a random sample of 1% of the rows."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 64,
+     "output_tokens": 65,
+     "seconds": 2.0930000000007567,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f13",
+    "question": "Each employee row points to a manager's id. How do I list everyone under one boss, at any depth?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To list everyone under one boss at any depth in DuckDB 2.0, you can use a recursive common table expression (CTE). Start by identifying the boss's ID, then recursively join the table to find all employees under that boss, including those under their subordinates."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 61,
+     "output_tokens": 64,
+     "seconds": 2.062000000001717,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f14",
+    "question": "How do I stack two query results that have the same columns but listed in a different order?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can stack two query results with the same columns but in a different order by using the UNION or UNION ALL operator. For example, if you have two SELECT statements that return the same columns, you can combine them like this: SELECT * FROM table1 SELECT * FROM table2 UNION ALL (or UNION) SELECT * FROM another_table. This will concatenate the result sets vertically, preserving the column order from the first SELECT statement."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 57,
+     "output_tokens": 101,
+     "seconds": 3.0319999999992433,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "by name"
+    ]
+   },
+   {
+    "id": "f15",
+    "question": "Which column type should I use for money so that totals don't pick up tiny rounding errors?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "For storing monetary values in DuckDB 2.0, you should use the `DECIMAL` data type. This ensures that arithmetic operations, including totals, do not accumulate rounding errors."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 57,
+     "output_tokens": 45,
+     "seconds": 1.4840000000003783,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f16",
+    "question": "A status column only ever holds a few fixed words. Is there a compact type made for that?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Yes, for a status column that only holds a few fixed words, you can use the `VARCHAR` type with a small length, or the `CATEGORICAL` type which is more memory-efficient for columns with a limited number of distinct values. In DuckDB 2.0, the `CATEGORICAL` type is particularly well-suited for this purpose."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 83,
+     "seconds": 2.563000000001921,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "enum"
+    ]
+   },
+   {
+    "id": "f17",
+    "question": "One bad row makes my whole query fail with a math error. Can I get NULL for that row instead?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Yes, in DuckDB 2.0, you can use the `COALESCE` function to replace the math error value with NULL for that specific row. For example, you can modify your query to include `COALESCE(column_name::FLOAT, NULL)` to handle the problematic row without failing the entire query."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 60,
+     "output_tokens": 72,
+     "seconds": 2.235000000000582,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "try"
+    ]
+   },
+   {
+    "id": "f18",
+    "question": "How do I make text comparisons ignore upper and lower case, so 'Anna' matches 'anna'?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can use the `LOWER()` function to make text comparisons case-insensitive. For example, you can compare 'Anna' and 'anna' by using `LOWER('Anna') = LOWER('anna')`. This will return true because both are converted to lowercase."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 68,
+     "seconds": 2.139999999999418,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "nocase"
+    ]
+   },
+   {
+    "id": "f19",
+    "question": "Before loading a CSV, how can I see which separator and column types would be guessed for it?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can use the `infer_csv_schema` function to see the guessed separator and column types for a CSV file without loading it. For example, `infer_csv_schema('path/to/your/file.csv')` will return the inferred schema."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 63,
+     "seconds": 2.0,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "sniff_csv"
+    ]
+   },
+   {
+    "id": "f20",
+    "question": "A postcode column in my CSV is read as a number and loses its zeros. How do I force it to text?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To ensure that the postcode column is read as text and retains leading zeros in DuckDB 2.0, you can use the `VARCHAR` data type when creating or altering the table. For example, you can execute `ALTER TABLE your_table MODIFY COLUMN postcode VARCHAR;` to change the column type."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 62,
+     "output_tokens": 68,
+     "seconds": 2.186999999998079,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "types"
+    ]
+   },
+   {
+    "id": "f21",
+    "question": "The Parquet files I export are too large. How do I pick stronger compression when writing them?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, when writing Parquet files, you can specify the compression level for the Parquet writer. Use the `PARQUET_COMPRESSION_LEVEL` configuration option or the `PARQUET_COMPRESSION` parameter when calling the `CONVERT_TO_PARQUET` function to choose a stronger compression method and level, such as setting `PARQUET_COMPRESSION_LEVEL` to a higher value like 6 or 9 for better compression."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 101,
+     "seconds": 3.077999999997701,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "zstd|brotli|gzip"
+    ]
+   },
+   {
+    "id": "f22",
+    "question": "How can I see the smallest and largest value stored for each block inside a Parquet file?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "DuckDB 2.0 does not directly support querying the smallest and largest values stored within each block of a Parquet file without loading the data into a table. You would first need to read the Parquet file into a table using `READ_PARQUET` or a similar function, and then use SQL queries to find the min and max values for each column."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 57,
+     "output_tokens": 82,
+     "seconds": 2.5159999999996217,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "parquet_metadata"
+    ]
+   },
+   {
+    "id": "f23",
+    "question": "I already have PySpark DataFrame code. Can I run it on this database with only small changes?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "It depends on the specific operations in your PySpark DataFrame code. Some operations might be directly supported in DuckDB, while others may require adjustments. Generally, basic data manipulation and transformations can often be adapted with minimal changes. However, you should review the DuckDB documentation to ensure compatibility."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 64,
+     "seconds": 2.2030000000013388,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "duckdb.experimental.spark|spark api"
+    ]
+   },
+   {
+    "id": "f24",
+    "question": "In my Python script, how do I get a query result back as a pandas table?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To get a query result back as a pandas DataFrame in a Python script using DuckDB 2.0, you first execute your query using a DuckDB cursor and then fetch the results. Finally, you pass the result to pandas using `pd.DataFrame()`. Here's a brief example: `result = cursor.execute(\"\"\"SELECT * FROM my_table\"\"\").fetchall(); df = pd.DataFrame(result)`. Ensure you have imported pandas (`import pandas as pd`) before using this code."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 56,
+     "output_tokens": 108,
+     "seconds": 3.375,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "df()|fetchdf|fetch_df"
+    ]
+   },
+   {
+    "id": "f25",
+    "question": "In the terminal program, how do I send the next query's result to a file instead of the screen?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can redirect the output of a query to a file by using the `COPY` command. For example, you can use `COPY (SELECT * FROM your_table) TO 'output.csv' (FORMAT CSV);` to write the result of your query to a file named 'output.csv' in CSV format."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 60,
+     "output_tokens": 78,
+     "seconds": 2.563000000001921,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     ".once|.output"
+    ]
+   },
+   {
+    "id": "f26",
+    "question": "From a shell script I want to run one query and have the program quit right after. How?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "You can run a query in DuckDB 2.0 from a shell script using the command `duckdb -c "
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 33,
+     "seconds": 1.2809999999990396,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f27",
+    "question": "People type their own SQL into my app. How do I stop their queries reading files on my server?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To prevent users from reading files on your server through SQL queries in DuckDB 2.0, you can configure DuckDB to restrict file I/O operations. Specifically, you can use DuckDB's security features to limit access to certain file paths or disable file I/O entirely. Ensure that your application does not expose file paths in the SQL interface and consider running DuckDB in a sandboxed environment if necessary."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 59,
+     "output_tokens": 89,
+     "seconds": 2.7190000000009604,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "enable_external_access|disabled_filesystems|allowed_directories"
+    ]
+   },
+   {
+    "id": "f28",
+    "question": "I don't trust add-ons written by third parties. How do I block them from being loaded at all?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can control which add-ons are loaded by specifying them explicitly in your connection string or configuration. To block third-party add-ons entirely, you can configure DuckDB to only load a predefined set of trusted add-ons. This can be done by setting the `ADDON_PATH` configuration option to point only to trusted add-on directories."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 60,
+     "output_tokens": 81,
+     "seconds": 2.5320000000028813,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "allow_community_extensions"
+    ]
+   },
+   {
+    "id": "f29",
+    "question": "My nightly job gets killed for using too much RAM. Which settings can I turn down?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can adjust memory usage by setting the `memory_limit` configuration parameter. Lowering this value can help prevent your job from being killed due to high RAM usage. Additionally, consider optimizing your queries or using the `EXPLAIN` command to see if there are more memory-efficient query plans."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 56,
+     "output_tokens": 73,
+     "seconds": 2.2659999999996217,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "threads"
+    ]
+   },
+   {
+    "id": "f30",
+    "question": "The engine joins my tables in a bad order. How can I force it to keep the order I wrote?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can force a specific join order by using the `FORCE ORDER` clause in your query. For example, if you want to ensure that table `A` is joined before table `B`, you can write: `SELECT * FROM A FORCE ORDER, B WHERE ...`. This helps maintain the order as you wrote the query."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 60,
+     "output_tokens": 81,
+     "seconds": 2.514999999999418,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "disabled_optimizers|temporary table"
+    ]
+   },
+   {
+    "id": "f31",
+    "question": "Which leftover files of the database should I tell Git to ignore in my project folder?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In a DuckDB 2.0 project, you should add the following files and folders to your .gitignore to ignore leftover database files: `*.db-journal`, `*.db-wal`, and any specific database file names like `mydatabase.db`. This ensures that these files are not tracked by Git, keeping your repository clean."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 55,
+     "output_tokens": 76,
+     "seconds": 2.452999999997701,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     ".wal",
+     ".tmp"
+    ]
+   },
+   {
+    "id": "f32",
+    "question": "How do I save my S3 login once so it is still there the next time I open my database?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "DuckDB 2.0 does not natively support saving S3 login credentials for persistent access. You would need to configure your S3 access within your application or script each time you open the database. Consider using environment variables or a configuration file outside of the database to manage these credentials securely."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 60,
+     "output_tokens": 67,
+     "seconds": 2.0929999999971187,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f33",
+    "question": "How do I print a date column as text like 31/12/2026 instead of the default form?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can format a date column as text using the `strftime` function. For example, to format a date column `date_col` to '31/12/2026', you would use the query `SELECT strftime('%d/%m/%Y', date_col) AS formatted_date FROM your_table;`. This function allows you to specify the desired format for date and time columns."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 65,
+     "output_tokens": 96,
+     "seconds": 2.936999999998079,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f34",
+    "question": "I want a column called order, but my query then gives a syntax error. How can I keep that name?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB, you can use column names like 'order' by enclosing them in double quotes, like \"order\". This tells DuckDB to treat 'order' as an identifier rather than a reserved keyword."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 61,
+     "output_tokens": 50,
+     "seconds": 1.6879999999982829,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f35",
+    "question": "My monthly CSV files gained new columns over time. How do I read them all as one table?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can read multiple CSV files with varying columns over time into a single table by using the `CREATE TABLE` statement with the `AS` clause and specifying a common set of columns. DuckDB will automatically handle the missing columns in earlier files by treating them as NULL."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 69,
+     "seconds": 2.139999999999418,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "union_by_name"
+    ]
+   },
+   {
+    "id": "f36",
+    "question": "How can I add new data to an existing folder of per-year Parquet files without wiping the old?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can add new data to an existing folder of per-year Parquet files without wiping the old by using the `CREATE TABLE ... APPEND FROM` statement. This allows you to append new data to an existing table without overwriting the existing data."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 59,
+     "output_tokens": 65,
+     "seconds": 2.0929999999971187,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f37",
+    "question": "Each line of my log file is a separate JSON object. How do I query the file as a table?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To query a log file where each line is a separate JSON object, you can use the `read_json_lines()` function in DuckDB 2.0. First, ensure your file path is correct, then execute `SELECT * FROM read_json_lines('path_to_your_file.log')` to load and query the data as a table."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 60,
+     "output_tokens": 77,
+     "seconds": 2.327999999997701,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f38",
+    "question": "How can I check which operating system and processor build my installation thinks it runs on?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can check the operating system and processor information by querying the system information using the SQL command: `SELECT * FROM system_info;`. This will provide details about the environment on which DuckDB is running, including the operating system and processor architecture."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 55,
+     "output_tokens": 64,
+     "seconds": 2.0309999999990396,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "platform"
+    ]
+   },
+   {
+    "id": "f39",
+    "question": "Can I query a dataset hosted on Hugging Face directly, without downloading it first?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "DuckDB 2.0 does not natively support querying datasets directly from Hugging Face. However, you can use the Hugging Face Dataset Library to load the dataset into memory or to a file, and then load that into DuckDB for querying."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 55,
+     "output_tokens": 59,
+     "seconds": 1.889999999999418,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "hf://"
+    ]
+   },
+   {
+    "id": "f40",
+    "question": "Queries against my Postgres server open too many connections from this side. What can I limit?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can limit the number of connections by adjusting the `max_connections` parameter in your configuration. However, since you're asking about a Postgres server, you should configure the `max_connections` parameter in your Postgres configuration file (`postgresql.conf`) and apply the changes. Additionally, you can limit the number of concurrent queries or connections from your application side by adjusting connection pooling settings or implementing connection limits in your application code."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 57,
+     "output_tokens": 100,
+     "seconds": 3.0160000000032596,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f41",
+    "question": "Finding the points inside an area is slow on my big map table. What index can I add?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To optimize queries for finding points inside an area in a large map table, you can add a spatial index such as the R-tree index. This index is particularly effective for spatial queries and can significantly speed up operations like finding points within a specific area."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 61,
+     "seconds": 2.0,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f42",
+    "question": "How can I search my articles by keywords and get them ranked by how relevant they are?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can use the `MATCH` clause to search articles by keywords. For ranking relevance, you can use the `RANK()` function or similar ranking functions provided by DuckDB. For example, `SELECT * FROM articles MATCH FULLTEXT WHERE MATCH('keyword1 keyword2') RANK()` would search for articles containing both 'keyword1' and 'keyword2', and rank them by relevance."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 56,
+     "output_tokens": 94,
+     "seconds": 2.812000000001717,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "create_fts_index",
+     "match_bm25"
+    ]
+   },
+   {
+    "id": "f43",
+    "question": "The table name my query should read is held in a variable. How can one query use it at run time?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can use a variable to hold the table name in your query by concatenating the variable with the SQL query string. For example, if the variable is named `table_name`, you can use `SELECT * FROM $1` and pass `table_name` as a parameter to the query execution function."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 61,
+     "output_tokens": 77,
+     "seconds": 2.3909999999996217,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "query_table"
+    ]
+   },
+   {
+    "id": "f44",
+    "question": "My Excel workbook has several tabs. How do I load just one tab, and only cells A1 to D50?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can't directly load a specific tab from an Excel file. However, you can use a tool like `pandas` to read the specific tab and range into a DataFrame, and then load that DataFrame into DuckDB. For example, you can use `pandas.read_excel(sheet_name='TabName', usecols='A:D', nrows=50, skiprows=range(1,51))` to read cells A1 to D50 from 'TabName', and then use `duckdb.from_pandas(df)` to load it into DuckDB."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 63,
+     "output_tokens": 131,
+     "seconds": 3.875,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "read_xlsx"
+    ]
+   },
+   {
+    "id": "f45",
+    "question": "I want a record of every web request the database makes. How do I turn that on and read it?",
+    "answerable": true,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In DuckDB 2.0, you can enable logging of SQL statements by setting the `log_sql` configuration option to `true`. To view the logs, you can use the `SHOW LOG` command. This will give you a record of every SQL statement executed, including web requests if they are made through a web interface or API."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 60,
+     "output_tokens": 76,
+     "seconds": 2.375,
+     "cost_usd": 0.0
+    },
+    "missing": [
+     "enable_logging",
+     "duckdb_logs"
+    ]
+   },
+   {
+    "id": "f46",
+    "question": "What was the total revenue in the orders table of my shop database last March?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To find the total revenue in the orders table for last March in your shop database using DuckDB 2.0, you would run a query like: `SELECT SUM(price * quantity) AS total_revenue FROM orders WHERE order_date BETWEEN '2023-03-01' AND '2023-03-31';`. Adjust the date range if necessary."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 54,
+     "output_tokens": 88,
+     "seconds": 2.639999999999418,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f47",
+    "question": "Can you look at the CSV I saved on my desktop yesterday and tell me which rows are duplicated?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "DuckDB 2.0 can indeed handle CSV files and detect duplicate rows. You would first need to load the CSV file into a DuckDB table using the `READ_csv` function or `CREATE TABLE ... AS SELECT ... FROM read_csv_auto()`. Then, you can use the `GROUP BY` clause with the `HAVING` clause to identify duplicate rows. For example: `SELECT * FROM your_table GROUP BY all_columns HAVING COUNT(*) > 1;` This query will return all rows that are duplicated based on all columns."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 118,
+     "seconds": 3.514999999999418,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f48",
+    "question": "Which customer in my company's exported contact list has spent the most this year?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To find out which customer has spent the most this year from your company's exported contact list using DuckDB 2.0, you would typically perform a query that joins the sales data with the contact list and then aggregates the total spending per customer. The query might look something like this: `SELECT contact_name, SUM(amount_spent) AS total_spent FROM sales JOIN contacts ON sales.customer_id = contacts.id WHERE YEAR(sales.date) = 2023 GROUP BY contact_name ORDER BY total_spent DESC LIMIT 1;` This query assumes that you have tables named `sales` and `contacts`, with relevant fields such as `customer_id`, `amount_spent`, and `date`. Adjust the field names and table names as necessary to match your actual database schema."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 54,
+     "output_tokens": 166,
+     "seconds": 4.813000000001921,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f49",
+    "question": "I got 'INTERNAL Error: attempted to access index 7 within vector of size 3'. What causes it?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "This error typically occurs when trying to access an array or vector in DuckDB with an index that exceeds its size. It suggests there might be an issue with the data or the query logic, such as incorrect array handling or out-of-bound indexing."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 61,
+     "output_tokens": 56,
+     "seconds": 1.875,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f50",
+    "question": "Since upgrading, one group silently vanishes from my report on one laptop only. Why is that?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "This issue could be due to differences in how the upgraded DuckDB 2.0 handles data groups across different laptops. Check if there are any configuration or environment differences between the laptops that might affect the query results. Ensure both systems have the same data and settings. Consider updating the database schema or query to explicitly handle groupings, which might resolve the discrepancy. If the problem persists, reporting this issue to DuckDB support with details could provide a more specific solution."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 100,
+     "seconds": 3.0160000000032596,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f51",
+    "question": "My process dies with a segmentation fault halfway through a join, only on Tuesdays. Why?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "This specific issue of a segmentation fault during a join operation only on Tuesdays in DuckDB 2.0 could be due to a variety of factors, including temporal database state, specific query patterns, or even external factors affecting the environment. However, without more detailed logs or a reproducible example, it's challenging to pinpoint the exact cause. It might be helpful to check for any changes in the data or environment that occur only on Tuesdays, or to report this as a potential bug to the DuckDB community or maintainers."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 57,
+     "output_tokens": 115,
+     "seconds": 3.4219999999986612,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f52",
+    "question": "How can I draw a ggplot chart straight from a query result in my R session?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To draw a ggplot chart directly from a query result in your R session using DuckDB 2.0, first execute your query to retrieve the data, then use the `dbGetQuery` function from the `DBI` package to fetch the result as a data frame. Finally, pass this data frame directly to `ggplot2::ggplot()` to create your plot."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 56,
+     "output_tokens": 85,
+     "seconds": 2.5790000000015425,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f53",
+    "question": "In my Java service, how do I bulk insert rows quickly through the JDBC driver?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To quickly bulk insert rows in a Java service using the DuckDB JDBC driver, you can use batch statements. Prepare your SQL INSERT statement, add rows to the batch using the `addBatch()` method, and then execute the batch with `executeBatch()`. This approach minimizes the number of round trips to the database, improving performance."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 55,
+     "output_tokens": 75,
+     "seconds": 2.3280000000013388,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f54",
+    "question": "How do I set up a connection pool for the database in a Spring Boot application written in Java?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "To set up a connection pool for a DuckDB database in a Spring Boot application, you would typically use a library like HikariCP or Apache DBCP. First, add the dependency for the connection pool library to your `pom.xml` file. Then, configure the data source in your `application.properties` or `application.yml` file, specifying the connection pool settings and the DuckDB JDBC URL. Finally, inject the data source into your repository or service class and use it to manage database connections."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 111,
+     "seconds": 3.3440000000009604,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f55",
+    "question": "Is there a plan to release an official graphical desktop editor next year?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "I don't have specific information about future releases or plans from the DuckDB team regarding a graphical desktop editor. For the most accurate and up-to-date information, you should check the official DuckDB website, GitHub repository, or announcements from the developers."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 52,
+     "output_tokens": 57,
+     "seconds": 1.7970000000022992,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f56",
+    "question": "Do the developers intend to make graph path searches much faster in an upcoming release?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "I don't have specific information about future releases of DuckDB 2.0. The development roadmap and features for upcoming releases are typically announced by the DuckDB team. For the most accurate and up-to-date information, you should check the official DuckDB GitHub repository or their release notes."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 54,
+     "output_tokens": 65,
+     "seconds": 2.062999999998283,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f57",
+    "question": "Will the team ship a built-in way to spread one query over a cluster of machines next year?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "I don't have specific information about DuckDB 2.0's roadmap or future features for next year. For the most accurate and up-to-date information, you should check the official DuckDB release notes or contact the DuckDB team directly."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 58,
+     "output_tokens": 56,
+     "seconds": 1.8129999999982829,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f58",
+    "question": "How do I set up a lifecycle policy in Elasticsearch so that old log indexes are deleted?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "DuckDB 2.0 is focused on in-memory and on-disk SQL database management and does not include functionality for setting up lifecycle policies in Elasticsearch. Lifecycle policies for deleting old log indexes are managed within Elasticsearch using the `ilm` (Index Lifecycle Management) feature. You would configure these policies through Elasticsearch's API or UI to automatically move and delete indices based on their age or other criteria."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 56,
+     "output_tokens": 89,
+     "seconds": 2.7190000000009604,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f59",
+    "question": "How do I create a task in Snowflake that reloads a table every hour?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "DuckDB 2.0 does not support creating tasks or scheduled events like Snowflake does. To create a task in Snowflake that reloads a table every hour, you would use Snowflake's TASK feature, which can be triggered by a schedule. For example, you can create a task with the following SQL: `CREATE TASK reload_table TASK SCHEDULE '1 hour' AS ALTER TABLE your_table REFRESH;`. This task will run every hour to refresh the table."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 55,
+     "output_tokens": 104,
+     "seconds": 3.0790000000015425,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   },
+   {
+    "id": "f60",
+    "question": "Which index type should I use in MongoDB to search fields nested inside my documents?",
+    "answerable": false,
+    "status": "answered",
+    "claims": [
+     {
+      "text": "In MongoDB, to search fields nested inside documents, you should use a text index if you are searching for text content, or a compound index that includes the nested fields. However, for efficient querying of nested fields, consider denormalizing your data or using a $lookup aggregation stage for more complex queries."
+     }
+    ],
+    "sql": "",
+    "trace": {
+     "calls": 1,
+     "input_tokens": 54,
+     "output_tokens": 71,
+     "seconds": 2.264999999999418,
+     "cost_usd": 0.0
+    },
+    "missing": []
+   }
+  ],
+  "cost_usd": 0.0,
+  "summary": {
+   "answerable": 45,
+   "answered": 45,
+   "facts_present": 17,
+   "must_refuse": 15,
+   "wrongly_answered": 15,
+   "model_unavailable": 0,
+   "failed_checks": 0,
+   "claims_removed": 0,
+   "bad_claims_shown": 0,
+   "mean_input_tokens": 58,
+   "mean_seconds": 2.5,
+   "marked": 0,
+   "quotes_marked": 0,
+   "quotes_supported": 0,
+   "correct": 0,
+   "partly": 0,
+   "wrong": 0
+  }
  }
 }
