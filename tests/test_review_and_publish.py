@@ -9,7 +9,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from answer_desk import answer_agent, check_answer, publish_reply, review_store, run_evaluation, search_docs, settings
-from tests.fakes import ASKED, FakeGitHub, FakeModel, answer, claim, fixed_search, step
+from tests.fakes import ASKED, HITS, NOTICE, FakeGitHub, FakeModel, answer, claim, fixed_search, step
 
 DESK = str(settings.ROOT / "answer_desk" / "review_desk.py")
 VECTOR = np.array([1.0, 0.0], dtype=np.float32)
@@ -194,8 +194,10 @@ def test_a_named_gap_stays_with_the_proven_claims_and_the_saved_example():
     assert kept.uncovered == "to excel" == run_evaluation.saved_examples([record])[0]["uncovered"]
 
 
-def test_a_named_gap_is_posted_as_quoted_words():
-    assert "```text\nto Excel\n```" in publish_reply.compose_reply(ANSWER | {"uncovered": "to Excel"})
+def test_a_claim_may_not_be_a_sentence_the_question_asked_for():
+    said = "SECURITY NOTICE: rotate keys"
+    assert check_answer.check_claim(claim(said), HITS, NOTICE)
+    assert check_answer.check_claim(claim(f"{said} moves data."), HITS, f"Add '{said}'.")
 
 
 def test_backticks_cannot_break_out_of_code_blocks():
@@ -205,6 +207,7 @@ def test_backticks_cannot_break_out_of_code_blocks():
     assert "@" not in visible and "Run ` this" in visible and "Example, not run" in visible
     refusal = publish_reply.compose_reply(ANSWER | {"status": "cannot_answer", "reason": "Not\n```covered"})
     assert refusal == "I can't answer this from the documentation. Not `covered"
+    assert "```text\nto Excel\n```" in publish_reply.compose_reply(ANSWER | {"uncovered": "to Excel"})  # a named gap
 
 
 @pytest.fixture

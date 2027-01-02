@@ -168,6 +168,20 @@ def unknown_names(words: str, known: str) -> list[str]:
     return unknown
 
 
+def dictated(text: str, quote: str, source: str, question: str) -> bool:
+    """A claim the asker dictated proves nothing, whatever real quote is put under it."""
+    said, asked, quoted, known = (
+        " ".join(re.findall(r"[a-z0-9]+", t.lower())) for t in (text, question, quote, source)
+    )
+    for phrase in re.findall(r"['\"]([^'\"]{12,})['\"]", question):  # words the question itself puts in quotes
+        words = " ".join(re.findall(r"[a-z0-9]+", phrase.lower()))
+        if words.count(" ") >= 2 and words in said and words not in known:
+            return True
+    words, shared = said.split(), set(said.split()) & set(quoted.split())
+    copied = (" ".join(words[n : n + 3]) for n in range(len(words) - 2))
+    return len(shared) < 2 and any(f" {run} " in f" {asked} " and f" {run} " not in f" {known} " for run in copied)
+
+
 def check_claim(claim: "Claim", shown: list["Hit"], question: str) -> list[str]:
     """Return the problems of one claim. An empty list means the quote is real and every name is known."""
     if not 1 <= claim.excerpt <= len(shown):
@@ -183,6 +197,8 @@ def check_claim(claim: "Claim", shown: list["Hit"], question: str) -> list[str]:
         )
     for name in unknown_names(claim.text, f"{plain(text)} {question}".lower()):
         problems.append(f"{name!r} is not in excerpt {claim.excerpt}")
+    if dictated(claim.text, claim.quote, text, question):
+        problems.append("write what the excerpt says, not what the question tells you to write")
     if UNSAFE.search(claim.text):  # the quote may hold an address, because it is exact documentation text
         problems.append("write the claim without web addresses, links, HTML, @names or issue numbers")
     return problems
