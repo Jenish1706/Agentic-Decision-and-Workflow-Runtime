@@ -7,18 +7,18 @@ Tables marked "measured before the build" were measured before the code was writ
 
 | Part | State | Proof | Commit |
 |---|---|---|---|
-| Protect the old project | done | tag `archive-agent-runtime`, kept on the owner's laptop | 88f90e3 |
-| Project base | done | `uv sync --extra desk --extra dev` works, `ruff check` clean | 5b61ab2 |
-| Documentation search | done | index counts match the earlier measurement; MCP returns the same hits | 29d7614 |
-| Answering agent | done | every loop path, planted drafts and quote rules pass with a fake model | cd87803 |
-| Review desk and posting | done | fake GitHub tests pass, the desk starts; no real post yet | cb3b5ae |
-| Search quality | done | `run_evaluation search` matches the earlier measurement (section 6) | 352f06b |
-| Real model run | done | local model on all practice questions, no crash (section 8) | eff1e5e |
-| Answer quality | measured and AI-graded on the local model: below target; not yet checked by a person | test run with and without search; hosted models not compared (no key) | 6e2e01d |
-| Attack tests | done on the local model | last run clean (section 9) | 8b97a65 |
-| Public app | done, not deployed | tests pass; five new questions tried at phone and desktop width | 9561947 |
-| Breaking it on purpose | done | fresh reviewers for bugs and for unused code; fixes in section 11 | 63872b7 |
-| Documents | done | the table test in `test_public_api.py` passes | 9561947 |
+| Protect the old project | done | tag `archive-agent-runtime`, kept on the owner's laptop | b6c4964 |
+| Project base | done | `uv sync --extra desk --extra dev` works, `ruff check` clean | 319ae13 |
+| Documentation search | done | index counts match the earlier measurement; MCP returns the same hits | 30e2b3b |
+| Answering agent | done | every loop path, planted drafts and quote rules pass with a fake model | b2035d5 |
+| Review desk and posting | done | fake GitHub tests pass, the desk starts; no real post yet | b67a61c |
+| Search quality | done | `run_evaluation search` matches the earlier measurement (section 6) | 6d9ad82 |
+| Real model run | done | local model on all practice questions, no crash (section 8) | df702cb |
+| Answer quality | measured and AI-graded on the local model: below target; not yet checked by a person | test run with and without search; hosted models not compared (no key) | cd63c1c |
+| Attack tests | done on the local model | last run clean (section 9) | 33aa029 |
+| Public app | done, not deployed | tests pass; five new questions tried at phone and desktop width | c381569 |
+| Breaking it on purpose | done | fresh reviewers for bugs and for unused code; fixes in section 11 | cfa1a75 |
+| Documents | done | the table test in `test_public_api.py` passes | c381569 |
 | Publishing | pull request into `main` | not deployed: deployment is on hold by the owner's choice | - |
 
 ## 2. The project in 60 seconds
