@@ -127,6 +127,16 @@ EXAMPLES = [
 ]
 
 
+ASKED = "How do I write a table to Parquet, and to Excel? See https://x.example/y"
+# (question, words the model says no excerpt covers, what may be shown)
+GAPS = [
+    (ASKED, "to   excel", "to excel"),
+    (ASKED, "to Avro", ""),
+    (ASKED, "See https://x.example/y", ""),
+    (ASKED, "", ""),
+]
+
+
 def fixed_search(query: str) -> list[Hit]:
     return list(HITS)
 
@@ -136,7 +146,7 @@ def claim(text: str = "COPY moves data to files.", excerpt: int = 1, quote: str 
 
 
 def step(action: str, query: str = "", claims: list | None = None, sql: str = "", reason: str = "") -> Step:
-    return Step(action=action, query=query, claims=claims or [], sql=sql, reason=reason)
+    return Step(action=action, query=query, claims=claims or [], sql=sql, reason=reason, uncovered="")
 
 
 def answer(*claims: Claim, sql: str = "") -> Step:

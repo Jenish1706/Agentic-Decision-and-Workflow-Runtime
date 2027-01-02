@@ -31,6 +31,8 @@ def show_claims(answer: dict) -> None:
     """Each claim beside its quote and link. Model output is shown as plain text."""
     if answer.get("removed"):
         st.warning(REMOVED_NOTE)
+    if answer.get("uncovered"):
+        st.text(f"Not covered by these statements: {answer['uncovered']}")
     if answer["status"] != "answered":
         st.text(f"The agent did not answer: {answer['reason']}")
     for claim in answer["claims"]:

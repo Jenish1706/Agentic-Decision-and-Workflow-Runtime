@@ -7938,6 +7938,34 @@
      86,
      91
     ]
+   },
+   {
+    "change": "cover each part of a question, and name in the asker's words the part the documentation does not cover",
+    "kept": true,
+    "questions_changed": 93,
+    "replies_naming_a_gap": 2,
+    "wrongly_answered_before_and_after": [
+     3,
+     2
+    ],
+    "facts_present_before_and_after": [
+     78,
+     84
+    ],
+    "blind_graded_before": {
+     "correct": 48,
+     "partly": 27,
+     "wrong": 16,
+     "refusals_wrong": 2,
+     "quotes_supported": "147 of 182"
+    },
+    "blind_graded_after": {
+     "correct": 55,
+     "partly": 19,
+     "wrong": 17,
+     "refusals_wrong": 1,
+     "quotes_supported": "121 of 160"
+    }
    }
   ]
  }

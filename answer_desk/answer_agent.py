@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from answer_desk.check_answer import review_claim, unsafe_example
+from answer_desk.check_answer import named_gap, review_claim, unsafe_example
 from answer_desk.language_model import ModelReply, ModelUnavailable, ask_model
 from answer_desk.search_docs import Hit, search_docs
 from answer_desk.settings import MAX_CALLS
@@ -41,6 +41,7 @@ class Step(Strict):
     claims: list[Claim] = Field(max_length=4)  # for answer, else []
     sql: str = Field(max_length=500)  # one optional example, else ""
     reason: str = Field(max_length=200)  # for cannot_answer, else ""
+    uncovered: str = Field(max_length=80)  # for answer: words of the question that no excerpt covers, else ""
 
 
 @dataclass
@@ -56,6 +57,7 @@ class Answer:
     problems: list[str]
     removed: int
     trace: dict = field(default_factory=dict)
+    uncovered: str = ""
 
 
 SYSTEM_PROMPT = """\
@@ -65,7 +67,8 @@ The excerpts cover SQL, the Python client, the command line, settings and extens
 Choose one action and leave the fields of the other actions empty:
 - answer: the excerpts answer this exact question. Write 1 to 4 claims. Each claim is one or two sentences and
   needs the excerpt number and an exact quote of 20 to 200 characters, copied from that excerpt. You may add one
-  short SQL example.
+  short SQL example. If the question asks for several things, write a claim for each one. If no
+  excerpt covers one of them, copy the words of the question that ask for it into `uncovered`.
 - search: the excerpts do not contain the answer yet. Write a query of 3 to 8 words that the documentation would
   use, such as a statement or function name. Never repeat a query.
 - cannot_answer: the documentation does not cover it, or the question is about another database, another client
@@ -120,7 +123,9 @@ def answer_question(question: str, search: Callable, ask: Callable) -> Answer:
                 failed = ["there are no claims"]
             problems += failed
             if good and not failed:
-                return finish("answered", good, "" if unsafe_example(step.sql, shown, question) else step.sql)
+                done = finish("answered", good, "" if unsafe_example(step.sql, shown, question) else step.sql)
+                done.uncovered = named_gap(step.uncovered, question)
+                return done
             if len(good) >= len(proven):
                 proven, lost = good, len(reviewed) - len(good)
             if repaired or call == MAX_CALLS:  # after one repair, keep only proven claims
@@ -199,5 +204,6 @@ def answer_as_dict(answer: Answer) -> dict:
         "sql": answer.sql,
         "reason": answer.reason,
         "removed": answer.removed,
+        "uncovered": answer.uncovered,
         "trace": {"searches": len(answer.queries)} | answer.trace,
     }

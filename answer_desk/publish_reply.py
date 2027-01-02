@@ -46,6 +46,8 @@ def compose_reply(answer: dict) -> str:
         f"{one_line(claim['text'])}\n\n{fenced(claim['quote'], 'text')}\nSource: {claim['url']}"
         for claim in answer["claims"]
     ]
+    if answer.get("uncovered"):
+        parts.append(f"Not covered by the statements above:\n\n{fenced(answer['uncovered'], 'text')}")
     if answer["sql"]:
         parts.append(f"**Example, not run**\n\n{fenced(answer['sql'], 'sql')}")
     return "\n\n".join(parts)

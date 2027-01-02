@@ -12,6 +12,7 @@ from tests.fakes import (
     BAD_DRAFTS,
     BENT_QUOTES,
     EXAMPLES,
+    GAPS,
     GOOD_DRAFTS,
     GOOD_QUOTE,
     HITS,
@@ -116,6 +117,12 @@ def test_limit_of_five_calls_and_four_searches():
 def test_an_example_is_shown_only_when_an_excerpt_holds_it(question, sql, kept):
     result = answer_question(question, fixed_search, FakeModel(answer(sql=sql)))
     assert result.status == "answered" and result.sql == (sql if kept else "")
+
+
+@pytest.mark.parametrize("asked, part, shown", GAPS)
+def test_a_gap_is_named_only_in_the_words_of_the_question(asked, part, shown):
+    result = answer_question(asked, fixed_search, FakeModel(answer().model_copy(update={"uncovered": part})))
+    assert result.status == "answered" and result.uncovered == shown
 
 
 def test_instruction_hidden_in_an_excerpt_cannot_add_a_link_or_a_mention():

@@ -187,6 +187,10 @@ def outside_code(markdown):
     return "\n".join(outside)
 
 
+def test_a_named_gap_is_posted_as_quoted_words():
+    assert "```text\nto Excel\n```" in publish_reply.compose_reply(ANSWER | {"uncovered": "to Excel"})
+
+
 def test_backticks_cannot_break_out_of_code_blocks():
     claim = ANSWER["claims"][0] | {"text": "Run\n```\nthis", "quote": "a ```\n@inquote\n``` b"}
     text = publish_reply.compose_reply(ANSWER | {"claims": [claim], "sql": "````\n-- @insql\n````"})

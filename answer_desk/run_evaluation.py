@@ -193,7 +193,7 @@ def marked_answers(answers: list[dict]) -> dict:
 def shown_to_reader(answer: dict) -> tuple:
     """Everything a person judged when marking."""
     claims = [(claim["text"], claim.get("quote")) for claim in answer["claims"]]
-    return answer["status"], answer["sql"], answer.get("reason"), claims
+    return answer["status"], answer["sql"], answer.get("reason"), answer.get("uncovered", ""), claims
 
 
 def keep_mark(record: dict, marks: dict) -> None:
